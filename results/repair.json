@@ -1,0 +1,21 @@
+{
+  "replies": {
+    "Delhi-0": "delta echo lima",
+    "Delhi-1": "delta echolema",
+    "Mumbai-0": "bravo osker mike",
+    "Mumbai-1": "bravo oscar mike",
+    "Goa-0": "golf oscar india",
+    "Goa-1": "the golf oscar india",
+    "Chennai-0": "mike elpha alpha",
+    "Chennai-1": "make alpha alpha",
+    "Hyderabad-0": "hotel yankee delta",
+    "Hyderabad-1": "hotel yankee delta",
+    "Pune-0": "papa november quebec",
+    "Pune-1": "papa november quibac"
+  },
+  "attempts": {
+    "correct": 250,
+    "unresolved": 233,
+    "wrong": 18
+  }
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "type": "ready",
+    "at": 37,
+    "context": "phrase"
+  },
+  {
+    "type": "user",
+    "at": 587,
+    "turn": 1,
+    "text": "Book fifteen seats to Delhi on Tuesday"
+  },
+  {
+    "type": "tool",
+    "at": 587,
+    "text": "Reservation",
+    "state": {
+      "status": "reviewing",
+      "version": 1,
+      "destination": "Delhi",
+      "day": "Tuesday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": true
+    },
+    "risk": false
+  },
+  {
+    "type": "agent",
+    "at": 587,
+    "text": "15 seats to Delhi on Tuesday. Say confirm, or tell me what to change.",
+    "turn": 1,
+    "ms": 0
+  },
+  {
+    "type": "audio",
+    "at": 1707,
+    "turn": 1,
+    "seq": 0,
+    "rate": 24000,
+    "ms": 1119
+  },
+  {
+    "type": "interrupt",
+    "at": 2511,
+    "turn": 1,
+    "text": ""
+  },
+  {
+    "type": "user",
+    "at": 2989,
+    "turn": 2,
+    "text": "Actually Mumbai on Friday"
+  },
+  {
+    "type": "tool",
+    "at": 2989,
+    "text": "Reservation",
+    "state": {
+      "status": "reviewing",
+      "version": 2,
+      "destination": "Mumbai",
+      "day": "Friday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": true
+    },
+    "risk": false
+  },
+  {
+    "type": "agent",
+    "at": 2989,
+    "text": "15 seats to Mumbai on Friday. Say confirm, or tell me what to change.",
+    "turn": 2,
+    "ms": 0
+  },
+  {
+    "type": "audio",
+    "at": 4186,
+    "turn": 2,
+    "seq": 0,
+    "rate": 24000,
+    "ms": 1196
+  },
+  {
+    "type": "audio",
+    "at": 5339,
+    "turn": 2,
+    "seq": 1,
+    "rate": 24000,
+    "ms": 1150
+  },
+  {
+    "type": "complete",
+    "at": 5342,
+    "turn": 2
+  },
+  {
+    "type": "played",
+    "at": 6541,
+    "turn": 2,
+    "text": "15 seats to Mumbai on Friday. "
+  },
+  {
+    "type": "played",
+    "at": 8712,
+    "turn": 2,
+    "text": "15 seats to Mumbai on Friday. Say confirm, or tell me what to change."
+  },
+  {
+    "type": "receipt",
+    "at": 8712,
+    "state": {
+      "status": "ready",
+      "version": 2,
+      "destination": "Mumbai",
+      "day": "Friday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": true
+    }
+  },
+  {
+    "type": "user",
+    "at": 9568,
+    "turn": 3,
+    "text": "Confirm"
+  },
+  {
+    "type": "tool",
+    "at": 9568,
+    "text": "Reservation",
+    "state": {
+      "status": "confirmed",
+      "version": 2,
+      "destination": "Mumbai",
+      "day": "Friday",
+      "passengers": 15,
+      "count": 1,
+      "recovered": true,
+      "disclosed": true
+    },
+    "risk": false
+  },
+  {
+    "type": "agent",
+    "at": 9568,
+    "text": "The connection timed out, but 15 seats to Mumbai on Friday are booked.",
+    "turn": 3,
+    "ms": 0
+  },
+  {
+    "type": "audio",
+    "at": 11334,
+    "turn": 3,
+    "seq": 0,
+    "rate": 24000,
+    "ms": 1765
+  },
+  {
+    "type": "complete",
+    "at": 11339,
+    "turn": 3
+  },
+  {
+    "type": "played",
+    "at": 15301,
+    "turn": 3,
+    "text": "The connection timed out, but 15 seats to Mumbai on Friday are booked."
+  },
+  {
+    "type": "receipt",
+    "at": 15301,
+    "state": {
+      "status": "confirmed",
+      "version": 2,
+      "destination": "Mumbai",
+      "day": "Friday",
+      "passengers": 15,
+      "count": 1,
+      "recovered": true,
+      "disclosed": true
+    }
+  }
+]

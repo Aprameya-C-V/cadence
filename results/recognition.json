@@ -1,0 +1,866 @@
+[
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": null,
+    "transcript": "book fifteen seats to dully on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": null,
+    "transcript": "book fifteen seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": null,
+    "transcript": "book fifteen seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 20,
+    "transcript": "book fifteen seats to dully on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 20,
+    "transcript": "book fifteen seats to dully on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 20,
+    "transcript": "book fifteen seats to dully on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 10,
+    "transcript": "book fifteen seats to dully on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 10,
+    "transcript": "book fifteen seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 10,
+    "transcript": "book fifteen seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 5,
+    "transcript": "book fifteen seats to dollar on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 5,
+    "transcript": "book fifteen seats to dally on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 5,
+    "transcript": "book fifteen seats to dally on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 0,
+    "transcript": "but fifteen seats to dine on tues",
+    "words": 7,
+    "errors": 3
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 0,
+    "transcript": "for fifteen seats to dine trees",
+    "words": 7,
+    "errors": 4
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 0,
+    "transcript": "for fifteen seats to dine aren't she said",
+    "words": 7,
+    "errors": 5
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": -5,
+    "transcript": "what fifteen weeks to doctor",
+    "words": 7,
+    "errors": 5
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": -5,
+    "transcript": "what the thing to die",
+    "words": 7,
+    "errors": 6
+  },
+  {
+    "prompt": "Book fifteen seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": -5,
+    "transcript": "what the thing to die",
+    "words": 7,
+    "errors": 6
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "raw",
+    "snr": null,
+    "transcript": "actually wombai on friday",
+    "words": 4,
+    "errors": 1
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "wiener",
+    "snr": null,
+    "transcript": "actually wombai on friday",
+    "words": 4,
+    "errors": 1
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "spectral",
+    "snr": null,
+    "transcript": "actually wombai on friday",
+    "words": 4,
+    "errors": 1
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "raw",
+    "snr": 20,
+    "transcript": "actually mobye on friday",
+    "words": 4,
+    "errors": 1
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "wiener",
+    "snr": 20,
+    "transcript": "actually when by on friday",
+    "words": 4,
+    "errors": 2
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "spectral",
+    "snr": 20,
+    "transcript": "actually when by on friday",
+    "words": 4,
+    "errors": 2
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "raw",
+    "snr": 10,
+    "transcript": "actually moi on friday",
+    "words": 4,
+    "errors": 1
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "wiener",
+    "snr": 10,
+    "transcript": "actually one by on friday",
+    "words": 4,
+    "errors": 2
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "spectral",
+    "snr": 10,
+    "transcript": "actually one by on friday",
+    "words": 4,
+    "errors": 2
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "raw",
+    "snr": 5,
+    "transcript": "actually when by your friend",
+    "words": 4,
+    "errors": 4
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "wiener",
+    "snr": 5,
+    "transcript": "actually limband",
+    "words": 4,
+    "errors": 3
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "spectral",
+    "snr": 5,
+    "transcript": "actually limband",
+    "words": 4,
+    "errors": 3
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "raw",
+    "snr": 0,
+    "transcript": "actually when by him friend",
+    "words": 4,
+    "errors": 4
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "wiener",
+    "snr": 0,
+    "transcript": "absolute limbard",
+    "words": 4,
+    "errors": 4
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "spectral",
+    "snr": 0,
+    "transcript": "absolute limbia",
+    "words": 4,
+    "errors": 4
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "raw",
+    "snr": -5,
+    "transcript": "absolutely by",
+    "words": 4,
+    "errors": 4
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "wiener",
+    "snr": -5,
+    "transcript": "actually",
+    "words": 4,
+    "errors": 3
+  },
+  {
+    "prompt": "Actually Mumbai on Friday.",
+    "mode": "spectral",
+    "snr": -5,
+    "transcript": "actually",
+    "words": 4,
+    "errors": 3
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "raw",
+    "snr": null,
+    "transcript": "to confirm",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "wiener",
+    "snr": null,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "spectral",
+    "snr": null,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "raw",
+    "snr": 20,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "wiener",
+    "snr": 20,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "spectral",
+    "snr": 20,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "raw",
+    "snr": 10,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "wiener",
+    "snr": 10,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "spectral",
+    "snr": 10,
+    "transcript": "confirm",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "raw",
+    "snr": 5,
+    "transcript": "confine",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "wiener",
+    "snr": 5,
+    "transcript": "confine",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "spectral",
+    "snr": 5,
+    "transcript": "confine",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "raw",
+    "snr": 0,
+    "transcript": "confine",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "wiener",
+    "snr": 0,
+    "transcript": "confine",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "spectral",
+    "snr": 0,
+    "transcript": "confine",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "raw",
+    "snr": -5,
+    "transcript": "conformy",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "wiener",
+    "snr": -5,
+    "transcript": "",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Confirm.",
+    "mode": "spectral",
+    "snr": -5,
+    "transcript": "",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": null,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": null,
+    "transcript": "in a book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 3
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": null,
+    "transcript": "in a book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 3
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 20,
+    "transcript": "book fifty seats to delly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 20,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 20,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 10,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 10,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 10,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 5,
+    "transcript": "book fifty seats to dally on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 5,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 5,
+    "transcript": "book fifty seats to dolly on tuesday",
+    "words": 7,
+    "errors": 1
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": 0,
+    "transcript": "o fifty seats to dance",
+    "words": 7,
+    "errors": 4
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": 0,
+    "transcript": "but fifty seats to darling two seve",
+    "words": 7,
+    "errors": 4
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": 0,
+    "transcript": "but fifty seats to darling two seve",
+    "words": 7,
+    "errors": 4
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "raw",
+    "snr": -5,
+    "transcript": "what quickly seats the best",
+    "words": 7,
+    "errors": 6
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "wiener",
+    "snr": -5,
+    "transcript": "of christmas eat did not use",
+    "words": 7,
+    "errors": 7
+  },
+  {
+    "prompt": "Book fifty seats to Delhi on Tuesday.",
+    "mode": "spectral",
+    "snr": -5,
+    "transcript": "of christmas eat did not in",
+    "words": 7,
+    "errors": 7
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "raw",
+    "snr": null,
+    "transcript": "council and",
+    "words": 1,
+    "errors": 2
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "wiener",
+    "snr": null,
+    "transcript": "council",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "spectral",
+    "snr": null,
+    "transcript": "council",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "raw",
+    "snr": 20,
+    "transcript": "cancel",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "wiener",
+    "snr": 20,
+    "transcript": "cancel",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "spectral",
+    "snr": 20,
+    "transcript": "cancel",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "raw",
+    "snr": 10,
+    "transcript": "cancel",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "wiener",
+    "snr": 10,
+    "transcript": "counsel",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "spectral",
+    "snr": 10,
+    "transcript": "counsel",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "raw",
+    "snr": 5,
+    "transcript": "campson",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "wiener",
+    "snr": 5,
+    "transcript": "counsel",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "spectral",
+    "snr": 5,
+    "transcript": "counsel",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "raw",
+    "snr": 0,
+    "transcript": "handsome",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "wiener",
+    "snr": 0,
+    "transcript": "handsome",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "spectral",
+    "snr": 0,
+    "transcript": "handsome",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "raw",
+    "snr": -5,
+    "transcript": "once upon",
+    "words": 1,
+    "errors": 2
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "wiener",
+    "snr": -5,
+    "transcript": "handsome",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Cancel.",
+    "mode": "spectral",
+    "snr": -5,
+    "transcript": "handsome",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "raw",
+    "snr": null,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "wiener",
+    "snr": null,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "spectral",
+    "snr": null,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "raw",
+    "snr": 20,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "wiener",
+    "snr": 20,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "spectral",
+    "snr": 20,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "raw",
+    "snr": 10,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "wiener",
+    "snr": 10,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "spectral",
+    "snr": 10,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "raw",
+    "snr": 5,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "wiener",
+    "snr": 5,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "spectral",
+    "snr": 5,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "raw",
+    "snr": 0,
+    "transcript": "repeat",
+    "words": 1,
+    "errors": 0
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "wiener",
+    "snr": 0,
+    "transcript": "refut",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "spectral",
+    "snr": 0,
+    "transcript": "reproot",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "raw",
+    "snr": -5,
+    "transcript": "husband",
+    "words": 1,
+    "errors": 1
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "wiener",
+    "snr": -5,
+    "transcript": "the boots",
+    "words": 1,
+    "errors": 2
+  },
+  {
+    "prompt": "Repeat.",
+    "mode": "spectral",
+    "snr": -5,
+    "transcript": "the boots",
+    "words": 1,
+    "errors": 2
+  }
+]

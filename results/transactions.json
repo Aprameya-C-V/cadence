@@ -1,0 +1,50 @@
+[
+  {
+    "case": "cut",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  },
+  {
+    "case": "partial",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  },
+  {
+    "case": "revise",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  },
+  {
+    "case": "noise",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  },
+  {
+    "case": "backchannel",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  },
+  {
+    "case": "cancel",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  },
+  {
+    "case": "timeout",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  },
+  {
+    "case": "retry",
+    "total": 50,
+    "failures": [],
+    "passed": 50
+  }
+]

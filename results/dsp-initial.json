@@ -1,0 +1,581 @@
+{
+  "label": "synthetic controlled mixtures of a Kokoro speech fixture; not a field recording",
+  "fixture": "evidence/input.wav",
+  "speech_seconds": 2.1,
+  "sample_rate": 16000,
+  "frame": 512,
+  "lead_noise_ms": 300,
+  "snr_grid_db": [
+    20.0,
+    10.0,
+    5.0,
+    0.0,
+    -5.0
+  ],
+  "noises": [
+    "white",
+    "pink",
+    "hum",
+    "transient"
+  ],
+  "frontend": [
+    {
+      "condition": "synthetic/white/+20dB",
+      "mode": "raw",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.874,
+      "si_sdr_out_db": 6.28,
+      "improvement_db": -11.595,
+      "realtime_factor": 0.00641
+    },
+    {
+      "condition": "synthetic/white/+20dB",
+      "mode": "wiener",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.874,
+      "si_sdr_out_db": 6.092,
+      "improvement_db": -11.782,
+      "realtime_factor": 0.0068
+    },
+    {
+      "condition": "synthetic/white/+20dB",
+      "mode": "spectral",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.874,
+      "si_sdr_out_db": 6.12,
+      "improvement_db": -11.754,
+      "realtime_factor": 0.00973
+    },
+    {
+      "condition": "synthetic/white/+10dB",
+      "mode": "raw",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.886,
+      "si_sdr_out_db": 3.791,
+      "improvement_db": -4.095,
+      "realtime_factor": 0.00676
+    },
+    {
+      "condition": "synthetic/white/+10dB",
+      "mode": "wiener",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.886,
+      "si_sdr_out_db": 4.727,
+      "improvement_db": -3.158,
+      "realtime_factor": 0.00689
+    },
+    {
+      "condition": "synthetic/white/+10dB",
+      "mode": "spectral",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.886,
+      "si_sdr_out_db": 4.547,
+      "improvement_db": -3.339,
+      "realtime_factor": 0.00678
+    },
+    {
+      "condition": "synthetic/white/+5dB",
+      "mode": "raw",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.829,
+      "si_sdr_out_db": 0.654,
+      "improvement_db": -2.175,
+      "realtime_factor": 0.00832
+    },
+    {
+      "condition": "synthetic/white/+5dB",
+      "mode": "wiener",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.829,
+      "si_sdr_out_db": 2.586,
+      "improvement_db": -0.243,
+      "realtime_factor": 0.00676
+    },
+    {
+      "condition": "synthetic/white/+5dB",
+      "mode": "spectral",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.829,
+      "si_sdr_out_db": 2.181,
+      "improvement_db": -0.649,
+      "realtime_factor": 0.00684
+    },
+    {
+      "condition": "synthetic/white/+0dB",
+      "mode": "raw",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -2.019,
+      "si_sdr_out_db": -3.305,
+      "improvement_db": -1.286,
+      "realtime_factor": 0.00599
+    },
+    {
+      "condition": "synthetic/white/+0dB",
+      "mode": "wiener",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -2.019,
+      "si_sdr_out_db": -0.924,
+      "improvement_db": 1.095,
+      "realtime_factor": 0.00922
+    },
+    {
+      "condition": "synthetic/white/+0dB",
+      "mode": "spectral",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -2.019,
+      "si_sdr_out_db": -1.445,
+      "improvement_db": 0.574,
+      "realtime_factor": 0.00679
+    },
+    {
+      "condition": "synthetic/white/-5dB",
+      "mode": "raw",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.095,
+      "si_sdr_out_db": -8.14,
+      "improvement_db": -1.045,
+      "realtime_factor": 0.00709
+    },
+    {
+      "condition": "synthetic/white/-5dB",
+      "mode": "wiener",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.095,
+      "si_sdr_out_db": -5.882,
+      "improvement_db": 1.213,
+      "realtime_factor": 0.00786
+    },
+    {
+      "condition": "synthetic/white/-5dB",
+      "mode": "spectral",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.095,
+      "si_sdr_out_db": -6.448,
+      "improvement_db": 0.647,
+      "realtime_factor": 0.00675
+    },
+    {
+      "condition": "synthetic/pink/+20dB",
+      "mode": "raw",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.875,
+      "si_sdr_out_db": 6.501,
+      "improvement_db": -11.374,
+      "realtime_factor": 0.00602
+    },
+    {
+      "condition": "synthetic/pink/+20dB",
+      "mode": "wiener",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.875,
+      "si_sdr_out_db": 6.196,
+      "improvement_db": -11.679,
+      "realtime_factor": 0.00885
+    },
+    {
+      "condition": "synthetic/pink/+20dB",
+      "mode": "spectral",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.875,
+      "si_sdr_out_db": 6.244,
+      "improvement_db": -11.631,
+      "realtime_factor": 0.00678
+    },
+    {
+      "condition": "synthetic/pink/+10dB",
+      "mode": "raw",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.862,
+      "si_sdr_out_db": 5.138,
+      "improvement_db": -2.724,
+      "realtime_factor": 0.00593
+    },
+    {
+      "condition": "synthetic/pink/+10dB",
+      "mode": "wiener",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.862,
+      "si_sdr_out_db": 5.515,
+      "improvement_db": -2.347,
+      "realtime_factor": 0.00929
+    },
+    {
+      "condition": "synthetic/pink/+10dB",
+      "mode": "spectral",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.862,
+      "si_sdr_out_db": 5.482,
+      "improvement_db": -2.38,
+      "realtime_factor": 0.01001
+    },
+    {
+      "condition": "synthetic/pink/+5dB",
+      "mode": "raw",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.772,
+      "si_sdr_out_db": 2.611,
+      "improvement_db": -0.162,
+      "realtime_factor": 0.00724
+    },
+    {
+      "condition": "synthetic/pink/+5dB",
+      "mode": "wiener",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.772,
+      "si_sdr_out_db": 3.816,
+      "improvement_db": 1.043,
+      "realtime_factor": 0.00673
+    },
+    {
+      "condition": "synthetic/pink/+5dB",
+      "mode": "spectral",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.772,
+      "si_sdr_out_db": 3.595,
+      "improvement_db": 0.823,
+      "realtime_factor": 0.00921
+    },
+    {
+      "condition": "synthetic/pink/+0dB",
+      "mode": "raw",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -1.984,
+      "si_sdr_out_db": -0.323,
+      "improvement_db": 1.661,
+      "realtime_factor": 0.00841
+    },
+    {
+      "condition": "synthetic/pink/+0dB",
+      "mode": "wiener",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -1.984,
+      "si_sdr_out_db": 1.65,
+      "improvement_db": 3.634,
+      "realtime_factor": 0.00675
+    },
+    {
+      "condition": "synthetic/pink/+0dB",
+      "mode": "spectral",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -1.984,
+      "si_sdr_out_db": 1.259,
+      "improvement_db": 3.242,
+      "realtime_factor": 0.00802
+    },
+    {
+      "condition": "synthetic/pink/-5dB",
+      "mode": "raw",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.054,
+      "si_sdr_out_db": -5.331,
+      "improvement_db": 1.722,
+      "realtime_factor": 0.00881
+    },
+    {
+      "condition": "synthetic/pink/-5dB",
+      "mode": "wiener",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.054,
+      "si_sdr_out_db": -3.507,
+      "improvement_db": 3.547,
+      "realtime_factor": 0.0069
+    },
+    {
+      "condition": "synthetic/pink/-5dB",
+      "mode": "spectral",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.054,
+      "si_sdr_out_db": -3.927,
+      "improvement_db": 3.126,
+      "realtime_factor": 0.0094
+    },
+    {
+      "condition": "synthetic/hum/+20dB",
+      "mode": "raw",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.905,
+      "si_sdr_out_db": 6.373,
+      "improvement_db": -11.533,
+      "realtime_factor": 0.00833
+    },
+    {
+      "condition": "synthetic/hum/+20dB",
+      "mode": "wiener",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.905,
+      "si_sdr_out_db": 6.23,
+      "improvement_db": -11.676,
+      "realtime_factor": 0.00784
+    },
+    {
+      "condition": "synthetic/hum/+20dB",
+      "mode": "spectral",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.905,
+      "si_sdr_out_db": 6.252,
+      "improvement_db": -11.653,
+      "realtime_factor": 0.00863
+    },
+    {
+      "condition": "synthetic/hum/+10dB",
+      "mode": "raw",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.959,
+      "si_sdr_out_db": 4.227,
+      "improvement_db": -3.732,
+      "realtime_factor": 0.0113
+    },
+    {
+      "condition": "synthetic/hum/+10dB",
+      "mode": "wiener",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.959,
+      "si_sdr_out_db": 5.834,
+      "improvement_db": -2.125,
+      "realtime_factor": 0.01128
+    },
+    {
+      "condition": "synthetic/hum/+10dB",
+      "mode": "spectral",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.959,
+      "si_sdr_out_db": 5.745,
+      "improvement_db": -2.214,
+      "realtime_factor": 0.00939
+    },
+    {
+      "condition": "synthetic/hum/+5dB",
+      "mode": "raw",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 3.02,
+      "si_sdr_out_db": 1.364,
+      "improvement_db": -1.657,
+      "realtime_factor": 0.00711
+    },
+    {
+      "condition": "synthetic/hum/+5dB",
+      "mode": "wiener",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 3.02,
+      "si_sdr_out_db": 5.074,
+      "improvement_db": 2.054,
+      "realtime_factor": 0.00861
+    },
+    {
+      "condition": "synthetic/hum/+5dB",
+      "mode": "spectral",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 3.02,
+      "si_sdr_out_db": 4.843,
+      "improvement_db": 1.823,
+      "realtime_factor": 0.00974
+    },
+    {
+      "condition": "synthetic/hum/+0dB",
+      "mode": "raw",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -1.858,
+      "si_sdr_out_db": -2.582,
+      "improvement_db": -0.724,
+      "realtime_factor": 0.01079
+    },
+    {
+      "condition": "synthetic/hum/+0dB",
+      "mode": "wiener",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -1.858,
+      "si_sdr_out_db": 2.417,
+      "improvement_db": 4.276,
+      "realtime_factor": 0.0119
+    },
+    {
+      "condition": "synthetic/hum/+0dB",
+      "mode": "spectral",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -1.858,
+      "si_sdr_out_db": 1.641,
+      "improvement_db": 3.499,
+      "realtime_factor": 0.00969
+    },
+    {
+      "condition": "synthetic/hum/-5dB",
+      "mode": "raw",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -6.681,
+      "si_sdr_out_db": -6.981,
+      "improvement_db": -0.3,
+      "realtime_factor": 0.00805
+    },
+    {
+      "condition": "synthetic/hum/-5dB",
+      "mode": "wiener",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -6.681,
+      "si_sdr_out_db": -0.536,
+      "improvement_db": 6.145,
+      "realtime_factor": 0.01123
+    },
+    {
+      "condition": "synthetic/hum/-5dB",
+      "mode": "spectral",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -6.681,
+      "si_sdr_out_db": -1.413,
+      "improvement_db": 5.268,
+      "realtime_factor": 0.01004
+    },
+    {
+      "condition": "synthetic/transient/+20dB",
+      "mode": "raw",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.876,
+      "si_sdr_out_db": 6.275,
+      "improvement_db": -11.601,
+      "realtime_factor": 0.00689
+    },
+    {
+      "condition": "synthetic/transient/+20dB",
+      "mode": "wiener",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.876,
+      "si_sdr_out_db": 5.94,
+      "improvement_db": -11.936,
+      "realtime_factor": 0.01255
+    },
+    {
+      "condition": "synthetic/transient/+20dB",
+      "mode": "spectral",
+      "snr_db": 20.0,
+      "si_sdr_in_db": 17.876,
+      "si_sdr_out_db": 5.996,
+      "improvement_db": -11.88,
+      "realtime_factor": 0.01058
+    },
+    {
+      "condition": "synthetic/transient/+10dB",
+      "mode": "raw",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.873,
+      "si_sdr_out_db": 3.806,
+      "improvement_db": -4.067,
+      "realtime_factor": 0.01001
+    },
+    {
+      "condition": "synthetic/transient/+10dB",
+      "mode": "wiener",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.873,
+      "si_sdr_out_db": 3.364,
+      "improvement_db": -4.509,
+      "realtime_factor": 0.01454
+    },
+    {
+      "condition": "synthetic/transient/+10dB",
+      "mode": "spectral",
+      "snr_db": 10.0,
+      "si_sdr_in_db": 7.873,
+      "si_sdr_out_db": 3.41,
+      "improvement_db": -4.463,
+      "realtime_factor": 0.00864
+    },
+    {
+      "condition": "synthetic/transient/+5dB",
+      "mode": "raw",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.882,
+      "si_sdr_out_db": 0.758,
+      "improvement_db": -2.124,
+      "realtime_factor": 0.0061
+    },
+    {
+      "condition": "synthetic/transient/+5dB",
+      "mode": "wiener",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.882,
+      "si_sdr_out_db": 0.12,
+      "improvement_db": -2.761,
+      "realtime_factor": 0.00805
+    },
+    {
+      "condition": "synthetic/transient/+5dB",
+      "mode": "spectral",
+      "snr_db": 5.0,
+      "si_sdr_in_db": 2.882,
+      "si_sdr_out_db": 0.199,
+      "improvement_db": -2.683,
+      "realtime_factor": 0.00664
+    },
+    {
+      "condition": "synthetic/transient/+0dB",
+      "mode": "raw",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -2.114,
+      "si_sdr_out_db": -3.476,
+      "improvement_db": -1.362,
+      "realtime_factor": 0.00554
+    },
+    {
+      "condition": "synthetic/transient/+0dB",
+      "mode": "wiener",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -2.114,
+      "si_sdr_out_db": -3.571,
+      "improvement_db": -1.457,
+      "realtime_factor": 0.00633
+    },
+    {
+      "condition": "synthetic/transient/+0dB",
+      "mode": "spectral",
+      "snr_db": 0.0,
+      "si_sdr_in_db": -2.114,
+      "si_sdr_out_db": -3.503,
+      "improvement_db": -1.389,
+      "realtime_factor": 0.0079
+    },
+    {
+      "condition": "synthetic/transient/-5dB",
+      "mode": "raw",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.169,
+      "si_sdr_out_db": -8.27,
+      "improvement_db": -1.101,
+      "realtime_factor": 0.00592
+    },
+    {
+      "condition": "synthetic/transient/-5dB",
+      "mode": "wiener",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.169,
+      "si_sdr_out_db": -8.751,
+      "improvement_db": -1.582,
+      "realtime_factor": 0.00718
+    },
+    {
+      "condition": "synthetic/transient/-5dB",
+      "mode": "spectral",
+      "snr_db": -5.0,
+      "si_sdr_in_db": -7.169,
+      "si_sdr_out_db": -8.691,
+      "improvement_db": -1.522,
+      "realtime_factor": 0.00667
+    }
+  ],
+  "echo": [
+    {
+      "method": "lms",
+      "taps": 128,
+      "delay_ms": 3.0,
+      "erle_db": 13.57,
+      "double_talk_near_end_si_sdr_db": 13.18,
+      "note": "ERLE measured far-end only after 1.5 s; near-end SI-SDR during synthetic double-talk"
+    },
+    {
+      "method": "nlms",
+      "taps": 128,
+      "delay_ms": 3.0,
+      "erle_db": 26.73,
+      "double_talk_near_end_si_sdr_db": -5.95,
+      "note": "ERLE measured far-end only after 1.5 s; near-end SI-SDR during synthetic double-talk"
+    }
+  ]
+}

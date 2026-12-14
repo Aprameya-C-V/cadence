@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>*{margin:0}#root{width:1920px;height:1080px;background:#1c1d19;overflow:hidden}video{position:absolute;left:555px;top:135px;width:1216px;height:811px;border-radius:10px}</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="14.4" data-width="1920" data-height="1080">
+<video muted class="clip" id="session" src="assets/session.mp4" data-start="0" data-duration="14.4" data-track-index="0"></video>
+<div id="steps" class="clip" data-composition-id="steps" data-composition-src="compositions/steps.html" data-start="0" data-duration="14.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+<audio class="clip" id="readbacks" src="assets/mix.wav" data-start="0" data-duration="14.4" data-track-index="2"></audio>
+</div><script>window.__timelines=window.__timelines||{};window.__timelines.main=gsap.timeline({paused:true}).from('#session',{x:26,duration:.55,ease:'power3.out'},0)</script></body></html>

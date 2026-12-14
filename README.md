@@ -76,3 +76,37 @@ Run a local server and use the Python SDK with session(strategy="fixed", tune=Tr
 Run uv run --no-sync python -m benchmarks.revise against the local server to test stale confirmation handling with text input and real audio generation. The SDK deliberately withholds playback receipts.
 
 For a private provider test, run zsh scripts/private.zsh from this directory and visit http://127.0.0.1:7861. If no provider variable is exported, the script asks for a hidden Gemini key. GROQ_API_KEY enables optional Groq text generation with GROQ_MODEL defaulting to openai/gpt-oss-20b. No live hosted provider was tested. Stop the server with Ctrl-C.
+
+## Reservation lab
+
+Choose **Reservation lab** in the Runtime menu, enable **Timeout after write**, and select Voice or Text. Try the following sequence.
+
+1. Ask for fifteen seats to Delhi on Tuesday.
+2. Interrupt the readback and change it to Mumbai on Friday.
+3. Wait for Acknowledged, then say Confirm. Check the SQLite write count and timeout recovery.
+4. Repeat Confirm. The same reservation should still have one row.
+
+This is a deterministic English reservation sandbox. It has no flight inventory, prices, live airline API or payment processing. Each browser session uses a separate in-memory SQLite database. The Python Booking class can also use a local file for reconnect tests. A successful transaction reflects the database state. A playback receipt indicates the browser finished the scheduled audio buffer. It cannot prove comprehension. The state field disclosed means a readback was generated. The ready status requires a complete playback receipt.
+
+If the destination is missing, try an airport code spoken using the phonetic alphabet. The supported codes are Delhi (Delta Echo Lima), Mumbai (Bravo Oscar Mike), Goa (Golf Oscar India), Hyderabad (Hotel Yankee Delta), Chennai (Mike Alpha Alpha) and Pune (Papa November Quebec). After a code, include the number and weekday in your confirmation, for example “Confirm fifteen Friday”. This English grammar accepts a single number word or digits for the challenge. Endpointing and acoustic risk are experimental heuristics. Choose Prosody + adaptive to add a pitch contour and risk adjustment. Browser echo cancellation remains on. The server always high-pass filters the signal and can additionally apply Wiener filtering or spectral subtraction. The LMS and NLMS echo experiments use synchronized reference files offline.
+
+### Reproduce the experiments
+
+Run the browser commands against localhost with the runtime up. The others run offline after installing the models. The generated fixtures and results are local and rerunning an experiment replaces its result files. Run benchmarks without a concurrent render for cleaner timing.
+
+```sh
+uv run --no-sync python -m scripts.browser
+uv run --no-sync python -m benchmarks.fixtures
+uv run --no-sync python -m benchmarks.voice
+uv run --no-sync python -m scripts.reservation_demo
+uv run --no-sync python -m scripts.film
+# Stop the local server here
+uv run --no-sync python -m benchmarks.transactions
+uv run --no-sync python -m benchmarks.stress
+uv run --no-sync python -m benchmarks.recognition
+uv run --no-sync python -m benchmarks.corpus
+uv run --no-sync python -m benchmarks.matrix
+uv run --no-sync python -m benchmarks.repair
+```
+
+The recorded run is documented in [StressBench results](results/STRESS.md). The lab-film directory contains the HyperFrames composition. After a new capture adjust its timings to the new trace before rendering. The video and generated model/audio assets are excluded from Git.

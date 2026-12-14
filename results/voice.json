@@ -1,0 +1,270 @@
+[
+  {
+    "type": "partial",
+    "at": 1172,
+    "text": "book"
+  },
+  {
+    "type": "partial",
+    "at": 1505,
+    "text": "book fif"
+  },
+  {
+    "type": "partial",
+    "at": 1838,
+    "text": "book fifteen"
+  },
+  {
+    "type": "partial",
+    "at": 2169,
+    "text": "book fifteen seats to"
+  },
+  {
+    "type": "partial",
+    "at": 2501,
+    "text": "book fifteen seats to dully"
+  },
+  {
+    "type": "partial",
+    "at": 2831,
+    "text": "book fifteen seats to dully on"
+  },
+  {
+    "type": "partial",
+    "at": 3162,
+    "text": "book fifteen seats to dully on tuesd"
+  },
+  {
+    "type": "partial",
+    "at": 3494,
+    "text": "book fifteen seats to dully on tuesday"
+  },
+  {
+    "type": "endpoint",
+    "at": 3669,
+    "ms": 628,
+    "risk": false,
+    "overlap": false
+  },
+  {
+    "type": "user",
+    "at": 3669,
+    "turn": 1,
+    "text": "book fifteen seats to dully on tuesday"
+  },
+  {
+    "type": "tool",
+    "at": 3670,
+    "text": "Reservation",
+    "state": {
+      "status": "collecting",
+      "version": 1,
+      "destination": null,
+      "day": "Tuesday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": false
+    },
+    "risk": false
+  },
+  {
+    "type": "agent",
+    "at": 3670,
+    "text": "I still need the destination.",
+    "turn": 1,
+    "ms": 0
+  },
+  {
+    "type": "audio",
+    "at": 4686,
+    "turn": 1,
+    "seq": 0,
+    "rate": 24000,
+    "ms": 1016
+  },
+  {
+    "type": "complete",
+    "at": 4688,
+    "turn": 1
+  },
+  {
+    "type": "interrupt",
+    "at": 4689,
+    "turn": 1,
+    "text": ""
+  },
+  {
+    "type": "partial",
+    "at": 6158,
+    "text": "actual"
+  },
+  {
+    "type": "partial",
+    "at": 6489,
+    "text": "actually"
+  },
+  {
+    "type": "partial",
+    "at": 6821,
+    "text": "actually women by"
+  },
+  {
+    "type": "partial",
+    "at": 7153,
+    "text": "actually women by on"
+  },
+  {
+    "type": "partial",
+    "at": 7484,
+    "text": "actually women by on frida"
+  },
+  {
+    "type": "endpoint",
+    "at": 7791,
+    "ms": 500,
+    "risk": false,
+    "overlap": false
+  },
+  {
+    "type": "user",
+    "at": 7791,
+    "turn": 2,
+    "text": "actually women by on friday"
+  },
+  {
+    "type": "tool",
+    "at": 7792,
+    "text": "Reservation",
+    "state": {
+      "status": "collecting",
+      "version": 2,
+      "destination": null,
+      "day": "Friday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": false
+    },
+    "risk": false
+  },
+  {
+    "type": "agent",
+    "at": 7792,
+    "text": "I still need the destination.",
+    "turn": 2,
+    "ms": 0
+  },
+  {
+    "type": "audio",
+    "at": 8708,
+    "turn": 2,
+    "seq": 0,
+    "rate": 24000,
+    "ms": 916
+  },
+  {
+    "type": "complete",
+    "at": 8711,
+    "turn": 2
+  },
+  {
+    "type": "played",
+    "at": 8711,
+    "turn": 2,
+    "text": "I still need the destination."
+  },
+  {
+    "type": "receipt",
+    "at": 8711,
+    "state": {
+      "status": "collecting",
+      "version": 2,
+      "destination": null,
+      "day": "Friday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": false
+    }
+  },
+  {
+    "type": "partial",
+    "at": 10049,
+    "text": "con"
+  },
+  {
+    "type": "partial",
+    "at": 10380,
+    "text": "confirm"
+  },
+  {
+    "type": "endpoint",
+    "at": 10812,
+    "ms": 628,
+    "risk": false,
+    "overlap": false
+  },
+  {
+    "type": "user",
+    "at": 10812,
+    "turn": 3,
+    "text": "confirm"
+  },
+  {
+    "type": "tool",
+    "at": 10812,
+    "text": "Reservation",
+    "state": {
+      "status": "collecting",
+      "version": 2,
+      "destination": null,
+      "day": "Friday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": false
+    },
+    "risk": false
+  },
+  {
+    "type": "agent",
+    "at": 10812,
+    "text": "I still need the destination.",
+    "turn": 3,
+    "ms": 0
+  },
+  {
+    "type": "audio",
+    "at": 11727,
+    "turn": 3,
+    "seq": 0,
+    "rate": 24000,
+    "ms": 915
+  },
+  {
+    "type": "complete",
+    "at": 11730,
+    "turn": 3
+  },
+  {
+    "type": "played",
+    "at": 11730,
+    "turn": 3,
+    "text": "I still need the destination."
+  },
+  {
+    "type": "receipt",
+    "at": 11730,
+    "state": {
+      "status": "collecting",
+      "version": 2,
+      "destination": null,
+      "day": "Friday",
+      "passengers": 15,
+      "count": 0,
+      "recovered": false,
+      "disclosed": false
+    }
+  }
+]

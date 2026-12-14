@@ -1,0 +1,32 @@
+{
+  "scenarios": [
+    "normal",
+    "cut",
+    "no_receipt",
+    "revise",
+    "backchannel",
+    "cancel",
+    "duplicate",
+    "timeout"
+  ],
+  "totals": {
+    "assume_played": {
+      "unresolved": 2514,
+      "held": 3716,
+      "unauthorized": 784,
+      "completed": 183,
+      "wrong_details": 3
+    },
+    "receipts": {
+      "unresolved": 2514,
+      "held": 4500,
+      "completed": 183,
+      "wrong_details": 3
+    },
+    "full": {
+      "unresolved": 2529,
+      "held": 4500,
+      "completed": 171
+    }
+  }
+}
