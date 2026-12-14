@@ -16,6 +16,10 @@ from .speech import Speech
 async def lifespan(app):
     app.state.speech = await asyncio.to_thread(Speech)
     app.state.brains = {"local": await asyncio.to_thread(Local)}
+    if os.getenv("GROQ_API_KEY"):
+        from .providers import Groq
+
+        app.state.brains["groq"] = Groq()
     if KEY:
         app.state.brains["flash"] = Flash()
     yield
@@ -24,7 +28,7 @@ async def lifespan(app):
 app = FastAPI(lifespan=lifespan)
 origins = os.getenv(
     "CADENCE_ORIGINS",
-    "http://localhost:7860,http://127.0.0.1:7860,http://localhost:5173,http://127.0.0.1:5173",
+    "http://localhost:7861,http://127.0.0.1:7861,http://localhost:7860,http://127.0.0.1:7860,http://localhost:5173,http://127.0.0.1:5173",
 ).split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins)
 slots = asyncio.Semaphore(int(os.getenv("MAX_SESSIONS", "2")))
@@ -45,6 +49,7 @@ async def session(
     strategy: str = "adaptive",
     speculate: bool = False,
     voice: int = 0,
+    tune: bool = False,
 ):
     if (
         (ws.headers.get("origin") and ws.headers["origin"] not in origins)
@@ -78,6 +83,7 @@ async def session(
                         strategy,
                         speculate,
                         voice,
+                        tune,
                     ).run(ws)
         except WebSocketDisconnect:
             return

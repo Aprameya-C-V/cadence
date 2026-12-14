@@ -7,6 +7,7 @@ from collections import deque
 
 from .providers import SYSTEM, clock
 from .speech import Listener
+from .tuner import Choice, Tuner
 from .turns import Endpoint, Playback
 
 
@@ -21,7 +22,14 @@ def wants_time(text):
 
 class Session:
     def __init__(
-        self, speech, brain, emit, strategy="adaptive", speculate=False, voice=0
+        self,
+        speech,
+        brain,
+        emit,
+        strategy="adaptive",
+        speculate=False,
+        voice=0,
+        tune=False,
     ):
         self.speech, self.brain, self.emit = speech, brain, emit
         self.endpoint = Endpoint(strategy)
@@ -29,6 +37,8 @@ class Session:
         self.history = deque(maxlen=5)
         self.speculate = speculate
         self.voice = voice
+        self.tuner = Tuner(Choice(strategy, speculate)) if tune else None
+        self.tuning = tune
         self.turn = 0
         self.pending = None
         self.reply = None
@@ -61,6 +71,8 @@ class Session:
     async def interrupt(self):
         if self.active:
             self.active = False
+            if self.tuner and self.tuning:
+                self.tuner.pending = None
             if self.reply:
                 self.reply.cancel()
             await self.emit(
@@ -91,7 +103,33 @@ class Session:
         try:
             async with asyncio.timeout(35):
                 start = time.monotonic()
-                if wants_time(text):
+                if self.tuner and (
+                    self.tuning
+                    or text.lower().strip(" .?!")
+                    in ("tune", "undo", "roll back", "current settings", "confirm")
+                ):
+                    self.tuning = True
+                    revision = self.tuner.revision
+                    if text.lower().strip(" .?!") in (
+                        "resume",
+                        "resume conversation",
+                        "exit",
+                    ):
+                        self.tuning = False
+                        self.tuner.pending = None
+                        result = "Conversation resumed."
+                    else:
+                        result = self.tuner.handle(text)
+                    if self.tuner.revision != revision:
+                        self.endpoint = Endpoint(self.tuner.current.strategy)
+                        self.speculate = self.tuner.current.speculate
+                    await self.emit(
+                        "tool",
+                        text="Replay analysis",
+                        state=self.tuner.status(),
+                        tuning=self.tuning,
+                    )
+                elif wants_time(text):
                     await self.emit("tool", text="Clock · Asia/Kolkata")
                     result = await clock()
                 else:
@@ -130,6 +168,8 @@ class Session:
                     self.active = False
                 await self.emit("complete", turn=self.turn)
         except Exception as exc:  # noqa: BLE001 - isolate provider failures per session
+            if self.tuner:
+                self.tuner.pending = None
             await self.emit("error", text=f"Response failed ({type(exc).__name__})")
             self.active = False
 
@@ -156,6 +196,7 @@ class Session:
             if (
                 self.speculate
                 and not self.active
+                and not self.tuning
                 and not self.pending
                 and text
                 and not wants_time(text)

@@ -135,3 +135,23 @@ async def native(ws, emit):
             for job in jobs:
                 job.cancel()
             await asyncio.gather(*jobs, return_exceptions=True)
+
+
+class Groq:
+    """Optional text inference for modular sessions. No browser credentials."""
+
+    async def answer(self, messages):
+        import httpx
+
+        async with httpx.AsyncClient(timeout=20) as client:
+            response = await client.post(
+                "https://api.groq.com/openai/v1/chat/completions",
+                headers={"Authorization": "Bearer " + os.environ["GROQ_API_KEY"]},
+                json={
+                    "model": os.getenv("GROQ_MODEL", "openai/gpt-oss-20b"),
+                    "messages": messages,
+                    "max_completion_tokens": 768,
+                },
+            )
+            response.raise_for_status()
+            return response.json()["choices"][0]["message"]["content"] or ""

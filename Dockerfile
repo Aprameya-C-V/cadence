@@ -15,6 +15,7 @@ COPY --chown=cadence pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --extra local
 COPY --chown=cadence scripts/models.py scripts/models.py
 RUN uv run --no-sync python scripts/models.py
+COPY --chown=cadence results/ results/
 COPY --chown=cadence cadence/ cadence/
 COPY --from=ui /app/dist playground/dist
 EXPOSE 7860

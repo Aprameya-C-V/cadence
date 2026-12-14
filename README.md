@@ -59,7 +59,7 @@ The browser test generates a spoken fixture, uses Chromium's file-backed microph
 
 ## Hosting
 
-The Dockerfile builds the same playground and runtime. Use docker compose up --build for a local container. For a personal Hugging Face Docker Space use the root Dockerfile, CPU Basic, port 7860, MAX_SESSIONS=1 and CADENCE_ORIGINS set to a comma-separated list of allowed HTTPS origins, including the Pages frontend and the Space origin. No trailing slashes. For Cloudflare Pages use playground as root, npm run build, dist, Node 24 and VITE_API_URL set to the HTTPS Space origin. Validate WebSocket upgrade, speech latency, cold starts and microphone permissions before publishing. The container and hosted path are unverified.
+The Dockerfile builds the same playground and runtime. Use docker compose up --build for a local container. Creating a new personal Docker Space requires HF PRO even on CPU Basic. No hosted deployment is required for the demo. For an eligible personal Hugging Face Docker Space use the root Dockerfile, CPU Basic, port 7860, MAX_SESSIONS=1 and CADENCE_ORIGINS set to a comma-separated list of allowed HTTPS origins, including the Pages frontend and the Space origin. No trailing slashes. For Cloudflare Pages use playground as root, npm run build, dist, Node 24 and VITE_API_URL set to the HTTPS Space origin. Validate WebSocket upgrade, speech latency, cold starts and microphone permissions before publishing. The container and hosted path are unverified.
 
 Keep the public instance keyless. A private server may set GEMINI_API_KEY to expose flash and native. Override FLASH_MODEL and LIVE_MODEL for available models. These optional modes send transcripts or audio to Google and may incur costs. Do not put keys in Vite variables. Origin checks, a five-minute deadline and a session cap do not provide authentication or spending protection.
 
@@ -68,3 +68,11 @@ Keep the public instance keyless. A private server may set GEMINI_API_KEY to exp
 This is a development build. The modular runtime uses English heuristics and phrase-level reconciliation. Local generation and synthesis work on background threads. Cancellation drops stale results but may leave an active native calculation running. The clock tool is read-only. Gemini Live delegates endpointing and history to the provider and has not been exercised with a live credential.
 
 WebRTC, MCP and transactional tools, resumable sessions, multilingual validation, the public benchmark adapters and the full evaluation dashboard remain outside this build. No leaderboard or production readiness claim is made.
+
+## Experimental configuration assistant
+
+Run a local server and use the Python SDK with session(strategy="fixed", tune=True). Ask for a budget in milliseconds, say "compare both runs", "exclude speculation", "why", "confirm", "undo" or "resume". This is a deterministic command grammar over the two recorded local passes. In both-run mode it ranks the worst observed time per configuration. No performance guarantee follows from these samples. Changes are confined to the current session. Interrupting an outstanding spoken proposal clears it. The normal browser playground does not enable tuning mode by default.
+
+Run uv run --no-sync python -m benchmarks.revise against the local server to test stale confirmation handling with text input and real audio generation. The SDK deliberately withholds playback receipts.
+
+For a private provider test, run zsh scripts/private.zsh from this directory and visit http://127.0.0.1:7861. If no provider variable is exported, the script asks for a hidden Gemini key. GROQ_API_KEY enables optional Groq text generation with GROQ_MODEL defaulting to openai/gpt-oss-20b. No live hosted provider was tested. Stop the server with Ctrl-C.

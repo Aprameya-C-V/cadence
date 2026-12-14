@@ -1,0 +1,23 @@
+{"type": "user", "at": 32, "turn": 1, "text": "budget 1100 milliseconds"}
+{"type": "tool", "at": 32, "text": "Replay analysis", "state": {"budget": 1100, "both": false, "allow": true, "revision": 0, "selected": "fixed with speculation off", "proposal": "adaptive with speculation on"}, "tuning": true}
+{"type": "agent", "at": 32, "text": "adaptive with speculation on took 1056 milliseconds in the quiet run. Say confirm to apply.", "turn": 1, "ms": 0}
+{"type": "audio", "at": 2123, "turn": 1, "seq": 0, "rate": 24000, "ms": 2090}
+{"type": "interrupt", "at": 2132, "turn": 1, "text": ""}
+{"type": "user", "at": 2132, "turn": 2, "text": "confirm"}
+{"type": "tool", "at": 2132, "text": "Replay analysis", "state": {"budget": 1100, "both": false, "allow": true, "revision": 0, "selected": "fixed with speculation off", "proposal": null}, "tuning": true}
+{"type": "agent", "at": 2132, "text": "No pending change.", "turn": 2, "ms": 0}
+{"type": "audio", "at": 3659, "turn": 2, "seq": 0, "rate": 24000, "ms": 1526}
+{"type": "complete", "at": 3661, "turn": 2}
+{"type": "interrupt", "at": 3661, "turn": 2, "text": ""}
+{"type": "user", "at": 3661, "turn": 3, "text": "compare both runs"}
+{"type": "tool", "at": 3661, "text": "Replay analysis", "state": {"budget": 1100, "both": true, "allow": true, "revision": 0, "selected": "fixed with speculation off", "proposal": "adaptive with speculation off"}, "tuning": true}
+{"type": "agent", "at": 3661, "text": "adaptive with speculation off took 1087 milliseconds across both runs. Say confirm to apply.", "turn": 3, "ms": 0}
+{"type": "audio", "at": 5693, "turn": 3, "seq": 0, "rate": 24000, "ms": 2031}
+{"type": "audio", "at": 6573, "turn": 3, "seq": 1, "rate": 24000, "ms": 872}
+{"type": "complete", "at": 6575, "turn": 3}
+{"type": "interrupt", "at": 6576, "turn": 3, "text": ""}
+{"type": "user", "at": 6576, "turn": 4, "text": "confirm"}
+{"type": "tool", "at": 6576, "text": "Replay analysis", "state": {"budget": 1100, "both": true, "allow": true, "revision": 0, "selected": "fixed with speculation off", "proposal": null}, "tuning": true}
+{"type": "agent", "at": 6576, "text": "No pending change.", "turn": 4, "ms": 0}
+{"type": "audio", "at": 7373, "turn": 4, "seq": 0, "rate": 24000, "ms": 797}
+{"type": "complete", "at": 7375, "turn": 4}
