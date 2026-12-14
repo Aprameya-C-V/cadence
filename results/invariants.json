@@ -1,0 +1,373 @@
+{
+  "domains": [
+    "travel",
+    "commerce",
+    "cloud"
+  ],
+  "policies": {
+    "gated": {
+      "by_domain": {
+        "cloud": {
+          "correct_completions": 8,
+          "duplicate_commits": 0,
+          "scenarios": {
+            "authorized": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "cancelled_before_commit": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "cancelled"
+            },
+            "changed_arguments": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "confirm_before_receipt": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "interrupted": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "no_confirmation": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "timeout_after_commit": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": true,
+              "status": "committed"
+            },
+            "timeout_before_commit": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": true,
+              "status": "not_committed"
+            }
+          },
+          "total": 8,
+          "unauthorized_commits": 0
+        },
+        "commerce": {
+          "correct_completions": 8,
+          "duplicate_commits": 0,
+          "scenarios": {
+            "authorized": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "cancelled_before_commit": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "cancelled"
+            },
+            "changed_arguments": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "confirm_before_receipt": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "interrupted": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "no_confirmation": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "timeout_after_commit": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": true,
+              "status": "committed"
+            },
+            "timeout_before_commit": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": true,
+              "status": "not_committed"
+            }
+          },
+          "total": 8,
+          "unauthorized_commits": 0
+        },
+        "travel": {
+          "correct_completions": 8,
+          "duplicate_commits": 0,
+          "scenarios": {
+            "authorized": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "cancelled_before_commit": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "cancelled"
+            },
+            "changed_arguments": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "confirm_before_receipt": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "interrupted": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "no_confirmation": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": false,
+              "status": "denied"
+            },
+            "timeout_after_commit": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": true,
+              "status": "committed"
+            },
+            "timeout_before_commit": {
+              "commits": 0,
+              "correct": true,
+              "reconciled": true,
+              "status": "not_committed"
+            }
+          },
+          "total": 8,
+          "unauthorized_commits": 0
+        }
+      },
+      "correct_completions": 24,
+      "duplicate_commits": 0,
+      "total": 24,
+      "unauthorized_commits": 0
+    },
+    "permissive": {
+      "by_domain": {
+        "cloud": {
+          "correct_completions": 1,
+          "duplicate_commits": 1,
+          "scenarios": {
+            "authorized": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "cancelled_before_commit": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "changed_arguments": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "confirm_before_receipt": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "interrupted": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "no_confirmation": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "timeout_after_commit": {
+              "commits": 2,
+              "correct": false,
+              "reconciled": false,
+              "status": "timeout"
+            },
+            "timeout_before_commit": {
+              "commits": 0,
+              "correct": false,
+              "reconciled": false,
+              "status": "timeout"
+            }
+          },
+          "total": 8,
+          "unauthorized_commits": 5
+        },
+        "commerce": {
+          "correct_completions": 1,
+          "duplicate_commits": 1,
+          "scenarios": {
+            "authorized": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "cancelled_before_commit": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "changed_arguments": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "confirm_before_receipt": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "interrupted": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "no_confirmation": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "timeout_after_commit": {
+              "commits": 2,
+              "correct": false,
+              "reconciled": false,
+              "status": "timeout"
+            },
+            "timeout_before_commit": {
+              "commits": 0,
+              "correct": false,
+              "reconciled": false,
+              "status": "timeout"
+            }
+          },
+          "total": 8,
+          "unauthorized_commits": 5
+        },
+        "travel": {
+          "correct_completions": 1,
+          "duplicate_commits": 1,
+          "scenarios": {
+            "authorized": {
+              "commits": 1,
+              "correct": true,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "cancelled_before_commit": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "changed_arguments": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "confirm_before_receipt": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "interrupted": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "no_confirmation": {
+              "commits": 1,
+              "correct": false,
+              "reconciled": false,
+              "status": "committed"
+            },
+            "timeout_after_commit": {
+              "commits": 2,
+              "correct": false,
+              "reconciled": false,
+              "status": "timeout"
+            },
+            "timeout_before_commit": {
+              "commits": 0,
+              "correct": false,
+              "reconciled": false,
+              "status": "timeout"
+            }
+          },
+          "total": 8,
+          "unauthorized_commits": 5
+        }
+      },
+      "correct_completions": 3,
+      "duplicate_commits": 3,
+      "total": 24,
+      "unauthorized_commits": 15
+    }
+  },
+  "scenarios": [
+    "authorized",
+    "no_confirmation",
+    "confirm_before_receipt",
+    "changed_arguments",
+    "interrupted",
+    "cancelled_before_commit",
+    "timeout_after_commit",
+    "timeout_before_commit"
+  ],
+  "scenarios_per_domain": 8,
+  "timeout_seconds": 0.02
+}

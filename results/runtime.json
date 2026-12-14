@@ -1,0 +1,134 @@
+{
+  "turn_taking": {
+    "fixed": {
+      "complete_requests": 30,
+      "cut_before_end": 0,
+      "never_ended": 0,
+      "delay_p50_s": 0.694,
+      "delay_p95_s": 0.72,
+      "cutoffs_at_400ms_pause": "0/8",
+      "cutoffs_at_700ms_pause": "1/8",
+      "cutoffs_at_1000ms_pause": "8/8"
+    },
+    "vad": {
+      "complete_requests": 30,
+      "cut_before_end": 0,
+      "never_ended": 0,
+      "delay_p50_s": 0.63,
+      "delay_p95_s": 0.656,
+      "cutoffs_at_400ms_pause": "0/8",
+      "cutoffs_at_700ms_pause": "8/8",
+      "cutoffs_at_1000ms_pause": "8/8"
+    },
+    "adaptive": {
+      "complete_requests": 30,
+      "cut_before_end": 0,
+      "never_ended": 0,
+      "delay_p50_s": 0.694,
+      "delay_p95_s": 0.72,
+      "cutoffs_at_400ms_pause": "0/8",
+      "cutoffs_at_700ms_pause": "1/8",
+      "cutoffs_at_1000ms_pause": "8/8"
+    },
+    "learned": {
+      "complete_requests": 30,
+      "cut_before_end": 0,
+      "never_ended": 0,
+      "delay_p50_s": 0.817,
+      "delay_p95_s": 0.908,
+      "cutoffs_at_400ms_pause": "0/8",
+      "cutoffs_at_700ms_pause": "0/8",
+      "cutoffs_at_1000ms_pause": "6/8"
+    }
+  },
+  "interruption": {
+    "genuine_interruptions_detected": "9/10",
+    "onset_to_interrupt_p50_s": 0.82,
+    "onset_to_interrupt_p95_s": 1.332,
+    "false_interruptions_backchannel": "0/10",
+    "false_interruptions_noise": "0/9",
+    "false_interruptions_echo_without_browser_cancellation": {
+      "30dB_below_playback": "0/1",
+      "20dB_below_playback": "0/1",
+      "10dB_below_playback": "0/1"
+    }
+  },
+  "provider_failure": {
+    "error": {
+      "session_stayed_usable": true,
+      "seconds": 0.52
+    },
+    "hang": {
+      "session_stayed_usable": true,
+      "seconds": 0.2
+    }
+  },
+  "response_latency": {
+    "fixed": {
+      "turns": 8,
+      "answered": 8,
+      "p50_s": 1.946,
+      "p95_s": 2.9,
+      "speculating": 0,
+      "accepted": 0,
+      "discarded": 0
+    },
+    "adaptive": {
+      "turns": 8,
+      "answered": 8,
+      "p50_s": 1.748,
+      "p95_s": 2.001,
+      "speculating": 0,
+      "accepted": 0,
+      "discarded": 0
+    },
+    "adaptive+speculation": {
+      "turns": 8,
+      "answered": 8,
+      "p50_s": 1.764,
+      "p95_s": 1.901,
+      "speculating": 16,
+      "accepted": 3,
+      "discarded": 13
+    },
+    "learned": {
+      "turns": 8,
+      "answered": 8,
+      "p50_s": 1.92,
+      "p95_s": 2.651,
+      "speculating": 0,
+      "accepted": 0,
+      "discarded": 0
+    },
+    "learned+speculation": {
+      "turns": 8,
+      "answered": 8,
+      "p50_s": 1.785,
+      "p95_s": 1.949,
+      "speculating": 20,
+      "accepted": 7,
+      "discarded": 13
+    }
+  },
+  "concurrency": {
+    "1": {
+      "answered": "1/1",
+      "p50_s": 2.063,
+      "max_s": 2.063,
+      "cpu_seconds_per_wall_second": 1.35
+    },
+    "2": {
+      "answered": "2/2",
+      "p50_s": 2.699,
+      "max_s": 3.053,
+      "cpu_seconds_per_wall_second": 3.52
+    },
+    "4": {
+      "answered": "4/4",
+      "p50_s": 6.106,
+      "max_s": 7.937,
+      "cpu_seconds_per_wall_second": 6.31
+    },
+    "peak_rss_mb": 1812
+  }
+}

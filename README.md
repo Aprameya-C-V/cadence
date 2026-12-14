@@ -27,18 +27,21 @@ Local fixtures, generated speech, Apple M4 CPU. Every number below is measured i
 
 | Result | Value | Report |
 |---|---|---|
+| EOT-Bench English, delay at 5% false cutoffs | learned 1373 ms, rules 1569 ms, silence only 1600 ms, best published 810 ms | [Report](docs/report.md) |
+| Context features added to SmartTurn v3.2, offline, delay at 5% cutoffs | 1384 ms published, 1297 ms refit control, 1114 ms with features | [Report](docs/report.md) |
+| Interruption handling on generated speech | backchannel false stops 10/10 to 0/10, real interruptions 9/10 | [Report](docs/report.md) |
+| Schema-declared tools under injected faults | gated 0 unauthorised and 0 duplicate commits, 24/24 completions | [Tools](results/TOOLS.md) |
 | Clean first-attempt booking completion | 12/150 to 111/150 with the phonetic lexicon | [StressBench](results/STRESS.md) |
 | Wrong transaction outcomes, 7,200 control paths | 6 to 0 with the restatement gate, completions kept | [Failures](results/FAILURES.md) |
 | Unauthorised writes with the receipt gate | 0 of 4,500 | [StressBench](results/STRESS.md) |
 | Held-out destinations and phrasings | 14/18 clean fields, 95% CI 0.61 to 0.94, 0 wrong | [Held-out](results/UNSEEN.md) |
 | Recognition cascade | raw 422/750 fields to 462/750, 1.97x recognition cost | [DSP selection](results/ADAPTIVE-DSP.md) |
 | Clean word error, streaming Zipformer | 22.6% before lexicon, 4.6% faster-whisper, 1.1 to 3.1% Gemini | [Engines](results/ENGINES.md) |
-| Stage latency | recognition p50 95 ms, agent 0.30 s, synthesis 1.05 s, first audio 1.36 s | [Latency](results/LATENCY.md) |
 | Second recogniser as verifier | not adopted: 0 disagreements, trades 12 correct for at most 1 wrong | [Second opinion](results/VERIFY.md) |
 
 ## Protocol
 
-GET /health returns enabled modes and session availability. GET /docs opens FastAPI documentation. Connect to /session over WebSocket with mode=local, strategy=adaptive, voice=0 and speculate=false by default. Other strategies are fixed and vad, and dsp=raw, spectral, wiener or cascade selects the filter chain. cascade runs raw and Wiener in parallel, decodes both and keeps the transcript that fills more booking slots, at about twice the recognition cost. Voice IDs are 0 and 1. In booking mode lexicon and echo default to true; echo=0 disables the city-and-count restatement, lexicon=0 disables the phonetic matcher. See the reservation lab below. Wait for ready, then send binary mono signed 16-bit little-endian PCM, 512 samples at 16 kHz per message. The modular runtime also accepts text, interrupt and ack messages. Each audio event carries base64 PCM, rate, turn and seq. Send an acknowledgement only after the corresponding audio buffer has finished. Session timestamps are milliseconds since connection. The endpoint event's ms is a selected silence threshold. Agent and audio ms measure model wait and synthesis respectively.
+GET /health returns enabled modes and session availability. GET /docs opens FastAPI documentation. Connect to /session over WebSocket with mode=local, strategy=adaptive, voice=0 and speculate=false by default. Other strategies are learned (the playground default), fixed and vad, and dsp=raw, spectral, wiener or cascade selects the filter chain. cascade runs raw and Wiener in parallel, decodes both and keeps the transcript that fills more booking slots, at about twice the recognition cost. Voice IDs are 0 and 1. In booking mode lexicon and echo default to true; echo=0 disables the city-and-count restatement, lexicon=0 disables the phonetic matcher. See the reservation lab below. Wait for ready, then send binary mono signed 16-bit little-endian PCM, 512 samples at 16 kHz per message. The modular runtime also accepts text, interrupt and ack messages. Each audio event carries base64 PCM, rate, turn and seq. Send an acknowledgement only after the corresponding audio buffer has finished. Session timestamps are milliseconds since connection. The endpoint event's ms is a selected silence threshold. Agent and audio ms measure model wait and synthesis respectively.
 
 ```python
 import asyncio
@@ -57,6 +60,10 @@ asyncio.run(example())
 ```
 
 For a playback client, call await client.send("ack", turn=event["turn"], seq=event["seq"]) on completion. See playground/audio.ts for scheduling, queue flush and echo cancellation. Use client.audio(pcm) for real-time input.
+
+## Other interfaces
+
+WebRTC: install with `--extra webrtc`, then POST an SDP offer to /webrtc/offer. Events use a data channel and agent audio a track. MCP: install with `--extra mcp`; `cadence.mcp.MCPClient` exposes a stdio server's tools through `cadence.tools.ToolExecutor`. It is a Python API and is not yet called from the voice conversation. GET /metrics returns Prometheus counters and GET /benchmarks the saved results shown in the playground's Benchmarks tab. See [architecture](docs/architecture.md).
 
 ## Verification
 
@@ -82,7 +89,7 @@ Keep the public instance keyless. A private server may set GEMINI_API_KEY to exp
 
 This is a development build. The modular runtime uses English heuristics and phrase-level reconciliation, plus a closed-vocabulary phonetic destination matcher in booking mode that is measured in [StressBench](results/STRESS.md). Local generation and synthesis work on background threads. Cancellation drops stale results but may leave an active native calculation running. The clock tool is read-only. Gemini Live delegates endpointing and history to the provider; the native path was exercised with a personal key on gemini-4-live and is timed in [Engine comparison](results/ENGINES.md).
 
-WebRTC, MCP and transactional tools, resumable sessions, multilingual validation, the public benchmark adapters and the full evaluation dashboard remain outside this build. No leaderboard or production readiness claim is made.
+Resumable sessions, multilingual validation, the tau-Voice and Voice Agent Bench benchmarks, voice-driven tool calling and a hosted deployment remain outside this build. No leaderboard or production readiness claim is made.
 
 ## Experimental configuration assistant
 

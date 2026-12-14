@@ -357,3 +357,55 @@ canvas.spectrum {
     font-size: 13px;
   }
 }
+
+[hidden] {
+  display: none !important;
+}
+nav {
+  display: flex;
+  gap: 6px;
+}
+button.chosen {
+  border-color: var(--accent);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  border-bottom: 1px solid var(--line);
+  padding: 18px clamp(22px, 2.7vw, 46px);
+  gap: 16px;
+}
+.stats strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 560;
+  margin-top: 6px;
+}
+.results {
+  padding: 30px 4vw 60px;
+}
+.results h3 {
+  margin-top: 36px;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  border-collapse: collapse;
+  min-width: 520px;
+  width: 100%;
+  font-size: 13px;
+}
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 9px 12px;
+  text-align: left;
+}
+tr.ours td {
+  color: var(--accent);
+  font-weight: 560;
+}
+h3 button + button {
+  margin-left: 0;
+}

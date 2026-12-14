@@ -20,7 +20,7 @@ class Local:
         self.llm = Llama(
             model_path=str(MODEL),
             n_ctx=2048,
-            n_threads=2,
+            n_threads=min(4, os.cpu_count() or 2),
             verbose=False,
             chat_format="chatml",
             n_gpu_layers=0,

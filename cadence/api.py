@@ -7,6 +7,7 @@ from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from . import observe
 from .providers import KEY, Flash, Local, native
 from .runtime import Session
 from .speech import Speech
@@ -31,6 +32,7 @@ origins = os.getenv(
     "http://localhost:7861,http://127.0.0.1:7861,http://localhost:7860,http://127.0.0.1:7860,http://localhost:5173,http://127.0.0.1:5173",
 ).split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins)
+app.include_router(observe.router)
 slots = asyncio.Semaphore(int(os.getenv("MAX_SESSIONS", "2")))
 
 
@@ -58,7 +60,7 @@ async def session(
     if (
         (ws.headers.get("origin") and ws.headers["origin"] not in origins)
         or voice not in (0, 1)
-        or strategy not in ("adaptive", "fixed", "vad", "prosody")
+        or strategy not in ("adaptive", "fixed", "vad", "prosody", "learned")
         or dsp not in ("raw", "spectral", "wiener", "cascade")
         or (mode == "booking" and tune)
         or (mode not in app.state.brains and not (mode == "native" and KEY))
@@ -73,6 +75,7 @@ async def session(
         start = time.monotonic()
 
         async def emit(kind, **args):
+            observe.record(kind, args)
             await ws.send_json(
                 dict(type=kind, at=round((time.monotonic() - start) * 1000), **args)
             )
@@ -107,4 +110,12 @@ async def session(
             await ws.close(code=1011)
 
 
+try:  # optional: install with --extra webrtc
+    from .webrtc import router as webrtc_router
+except ImportError:
+    pass
+else:
+    app.include_router(
+        webrtc_router(slots, lambda: app.state.speech, lambda: app.state.brains)
+    )
 app.mount("/", StaticFiles(directory="playground/dist", html=True, check_dir=False))

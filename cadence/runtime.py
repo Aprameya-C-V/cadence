@@ -5,6 +5,9 @@ import re
 import time
 from collections import deque
 
+import numpy as np
+
+from .bargein import should_ignore, should_interrupt
 from .booking import parse_details
 from .providers import SYSTEM, clock
 from .speech import Listener
@@ -47,6 +50,18 @@ def choose_transcript(raw, raw_conf, alternative, alternative_conf):
     return raw, CASCADE_FRONTS[0], {"reason": "tie stays with unprocessed audio"}
 
 
+def phrases(text):
+    """Split a reply for synthesis. The pieces concatenate back to ``text``.
+
+    First audio waits for the first piece, so an opening clause of a long first
+    sentence is synthesized on its own.
+    """
+    pieces = re.findall(SPEECH_CHUNK_PATTERN, text, re.DOTALL)
+    if pieces and (clause := re.match(r"[^,;:]{18,}?[,;:]\s+(?=.{18})", pieces[0])):
+        pieces[0:1] = [clause.group(), pieces[0][clause.end() :]]
+    return pieces
+
+
 def wants_time(text):
     return bool(
         re.search(
@@ -74,7 +89,16 @@ class Session:
     ):
         self.speech, self.brain, self.emit = speech, brain, emit
         self.prosody = strategy == "prosody"
-        self.endpoint = Endpoint("adaptive" if self.prosody else strategy)
+        self.endpoint = Endpoint(
+            "adaptive" if strategy in ("prosody", "learned") else strategy
+        )
+        self.learned = None
+        if strategy == "learned":
+            from .eot_model import LearnedEndpoint
+
+            self.learned = LearnedEndpoint()
+        self.asked = False
+        self.saying = ""
         from .acoustics import Acoustics
 
         self.cascade = dsp == "cascade"
@@ -201,6 +225,7 @@ class Session:
                     result = await clock()
                 else:
                     result = await (draft or self.brain.answer(messages))
+                self.asked = "?" in result
                 if not result.strip():
                     raise ValueError("Empty response")
                 await self.emit(
@@ -209,11 +234,8 @@ class Session:
                     turn=self.turn,
                     ms=round((time.monotonic() - start) * 1000),
                 )
-                for seq, phrase in enumerate(
-                    re.findall(
-                        SPEECH_CHUNK_PATTERN, result, re.DOTALL
-                    )
-                ):
+                self.saying = result
+                for seq, phrase in enumerate(phrases(result)):
                     start = time.monotonic()
                     pcm, rate = await asyncio.to_thread(
                         self.speech.synth, phrase, self.voice
@@ -257,6 +279,9 @@ class Session:
         else:
             processed, metrics = self.acoustics.process(data)
             active, text = await asyncio.to_thread(listener.feed, processed)
+        if self.learned:
+            samples = np.frombuffer(data, dtype="<i2").astype(np.float32) / 32768
+            self.learned.accept(samples, active)
         if active:
             self.acoustics.features.append(metrics)
             if self.active:
@@ -265,23 +290,26 @@ class Session:
             await self.emit("signal", metrics=metrics, speech=bool(active))
         if active and pause and listener.voiced > 32:
             self.endpoint.observe_pause(pause)
+            if self.learned:
+                self.learned.resumed(pause)
         if self.pending and (active or self.pending[0] != text):
             await self.cancel_draft()
         if text and text != self.partial:
             self.partial = text
             await self.emit("partial", text=text)
-        backchannel = text in ("yeah", "uh huh", "mm hmm", "mhm", "okay")
         if (
             self.active
             and active
             and listener.voiced >= 160
-            and ((text and not backchannel) or listener.voiced >= 640)
+            and should_interrupt(text, listener.voiced, self.saying)
         ):
             await self.interrupt()
         if listener.voiced:
             delay = self.endpoint.delay_ms(text)
             if self.prosody:
                 delay = max(160, delay + self.acoustics.adjustment())
+            if self.learned:
+                delay = self.learned.delay_ms(text, listener.silence, self.asked)
             if (
                 self.speculate
                 and not self.active
@@ -298,6 +326,7 @@ class Session:
                 await self.emit("speculating")
             if listener.silence >= delay or listener.frames >= 900:
                 started = time.monotonic()
+                voiced = listener.voiced
                 if self.cascade:
                     raw, raw_confidence = await asyncio.to_thread(
                         listener.finish_scored
@@ -324,9 +353,11 @@ class Session:
                 risk = self.acoustics.risk
                 overlap = self.acoustics.overlap
                 self.acoustics.reset()
+                if self.learned:
+                    self.learned.reset()
                 await self.emit("endpoint", ms=delay, risk=risk, overlap=overlap)
                 if final and not (
-                    self.active and final in ("yeah", "uh huh", "mm hmm", "mhm", "okay")
+                    self.active and should_ignore(final, voiced, self.saying)
                 ):
                     await self.commit(
                         final,
@@ -342,6 +373,8 @@ class Session:
                     await self.emit("ignored")
         elif listener.frames > 300:
             listener.reset()
+            if self.learned:
+                self.learned.reset()
 
     async def run(self, ws):
         listeners = [

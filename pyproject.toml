@@ -17,14 +17,22 @@ dependencies = [
 local = [
     "llama-cpp-python>=0.3.16",
 ]
+mcp = [
+    "mcp>=1.2",
+]
+webrtc = [
+    "aiortc>=1.9",
+]
 [dependency-groups]
 dev = ["pytest","pytest-asyncio","ruff","playwright"]
 [tool.pytest.ini_options]
 pythonpath = ["."]
+testpaths = ["tests"]
 asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 target-version = "py312"
+extend-exclude = ["external"]
 
 [tool.ruff.lint]
 select = ["E4","E7","E9","F","I","B","ASYNC","BLE"]

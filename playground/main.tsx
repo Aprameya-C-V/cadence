@@ -16,6 +16,7 @@ import "@fontsource-variable/inter";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./style.css";
 import { Connection, base, type EventRow } from "./audio";
+import { Benchmarks, Performance } from "./Dashboard";
 
 function Scope({ conn }: { conn: React.RefObject<Connection | null> }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -104,7 +105,7 @@ function App() {
   const connection = useRef<Connection | null>(null);
   const [modes, setModes] = useState<string[]>([]),
     [mode, setMode] = useState("local"),
-    [strategy, setStrategy] = useState("adaptive"),
+    [strategy, setStrategy] = useState("learned"),
     [voice, setVoice] = useState("0");
   const [spec, setSpec] = useState(false),
     [mic, setMic] = useState(true),
@@ -116,6 +117,7 @@ function App() {
     [text, setText] = useState(""),
     [time, setTime] = useState(0);
   const log = useRef<HTMLDivElement>(null);
+  const [view, setView] = useState("live");
   function check() {
     setErr("");
     fetch(base + "/health")
@@ -216,12 +218,24 @@ function App() {
           Cadence
         </b>
         <span>Voice playground</span>
+        <nav>
+          {["live", "benchmarks"].map((v) => (
+            <button
+              key={v}
+              className={view === v ? "chosen" : ""}
+              onClick={() => setView(v)}
+            >
+              {v === "live" ? "Conversation" : "Benchmarks"}
+            </button>
+          ))}
+        </nav>
         <small>
           <i className={modes.length ? "on" : ""} />
           {modes.length ? "Runtime online" : "Checking runtime"}
         </small>
       </header>
-      <main>
+      {view === "benchmarks" && <Benchmarks />}
+      <main hidden={view !== "live"}>
         <aside>
           <h3>
             <SlidersHorizontal />
@@ -254,6 +268,7 @@ function App() {
                     value={strategy}
                     onChange={(e) => setStrategy(e.target.value)}
                   >
+                    <option value="learned">Learned · acoustic + words</option>
                     <option value="prosody">Prosody + adaptive</option>
                     <option value="adaptive">Adaptive</option>
                     <option value="vad">Voice activity</option>
@@ -427,6 +442,7 @@ function App() {
               </div>
             </div>
           )}
+          <Performance events={events} />
           <div className="bottom">
             <section>
               <h3>

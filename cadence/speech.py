@@ -1,3 +1,4 @@
+import os
 import threading
 from pathlib import Path
 
@@ -7,6 +8,8 @@ import sherpa_onnx as so
 ROOT = Path("models")
 ASR = ROOT / "sherpa-onnx-streaming-zipformer-en-2023-06-26"
 VOICE = ROOT / "kokoro-en-v0_19"
+# Four matches the performance cores of the measured machine.
+THREADS = min(4, os.cpu_count() or 2)
 
 
 class Speech:
@@ -31,7 +34,7 @@ class Speech:
         )
         self.tts = so.OfflineTts(
             so.OfflineTtsConfig(
-                model=so.OfflineTtsModelConfig(kokoro=model, num_threads=2)
+                model=so.OfflineTtsModelConfig(kokoro=model, num_threads=THREADS)
             )
         )
         self.lock = threading.Lock()

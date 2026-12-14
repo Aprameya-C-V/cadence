@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --frozen --python 3.12
+      - run: uv sync --frozen --python 3.12 --extra mcp --extra webrtc
       - run: uv run --no-sync pytest -q
       - run: uv run --no-sync ruff check cadence tests scripts benchmarks
       - uses: actions/setup-node@v4

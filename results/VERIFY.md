@@ -19,7 +19,7 @@ Run: `uv run --no-sync --with faster-whisper python -m benchmarks.verify` · Row
 | Quantity | Result |
 |---|---:|
 | Shared rows | 500 |
-| Rows where both engines named a destination | 380 |
+| Rows where both engines named a destination | 367 |
 | Rows where they agreed | 367 |
 | Rows where they disagreed | 0 |
 | Streaming destinations correct | 379 / 380 |
@@ -31,7 +31,7 @@ The single streaming error is the known phantom: "fifteen seeks to queen on thur
 
 ## What an agreement gate would cost
 
-Requiring both recognisers to agree before a destination is used would keep 367 rows (all correct) and discard 13, of which 12 were correct streaming matches. It would catch at most the one wrong row, and only by treating whisper silence as disagreement. Net effect: eleven correct destinations lost to remove one wrong one, before any clarification cost is counted.
+Requiring both recognisers to agree before a destination is used would keep 367 rows (all correct) and discard 13, of which 12 were correct streaming matches. It would catch at most the one wrong row, and only by treating whisper silence as disagreement. Net effect: twelve correct destinations lost to remove one wrong one, before any clarification cost is counted.
 
 A gate that consults whisper only when the streaming side is uncertain cannot be built on this evidence either, because the wrong row looked like every correct one: phonetic score 1.0 and margin 0.33, the same values as "poona", "chinai" and "go" rows that were right.
 

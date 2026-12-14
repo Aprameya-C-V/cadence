@@ -1,0 +1,142 @@
+[
+ {
+  "model": "LiveKit Turn Detector v1.1",
+  "cutoff_300ms": "13.4%",
+  "cutoff_600ms": "7.5%",
+  "latency_5pct": "810 ms",
+  "latency_10pct": "414 ms"
+ },
+ {
+  "model": "p99lab turn-1",
+  "cutoff_300ms": "19.3%",
+  "cutoff_600ms": "8.7%",
+  "latency_5pct": "912 ms",
+  "latency_10pct": "529 ms"
+ },
+ {
+  "model": "Cartesia Ink 2",
+  "cutoff_300ms": "-",
+  "cutoff_600ms": "-",
+  "latency_5pct": "1027 ms",
+  "latency_10pct": "968 ms"
+ },
+ {
+  "model": "JoinIn AI Baton",
+  "cutoff_300ms": "26.1%",
+  "cutoff_600ms": "13.6%",
+  "latency_5pct": "1111 ms",
+  "latency_10pct": "749 ms"
+ },
+ {
+  "model": "Gradium",
+  "cutoff_300ms": "79.3%",
+  "cutoff_600ms": "23.2%",
+  "latency_5pct": "1112 ms",
+  "latency_10pct": "785 ms"
+ },
+ {
+  "model": "LiveKit Turn Detector v1.1-mini",
+  "cutoff_300ms": "25.6%",
+  "cutoff_600ms": "12.9%",
+  "latency_5pct": "1124 ms",
+  "latency_10pct": "738 ms"
+ },
+ {
+  "model": "p99lab turn-1-mini",
+  "cutoff_300ms": "39.6%",
+  "cutoff_600ms": "18.7%",
+  "latency_5pct": "1169 ms",
+  "latency_10pct": "862 ms"
+ },
+ {
+  "model": "Inworld SAVA",
+  "cutoff_300ms": "43.0%",
+  "cutoff_600ms": "20.7%",
+  "latency_5pct": "1299 ms",
+  "latency_10pct": "885 ms"
+ },
+ {
+  "model": "ultraVAD",
+  "cutoff_300ms": "39.7%",
+  "cutoff_600ms": "20.8%",
+  "latency_5pct": "1321 ms",
+  "latency_10pct": "891 ms"
+ },
+ {
+  "model": "Cadence learned",
+  "cutoff_300ms": "64.7%",
+  "cutoff_600ms": "24.2%",
+  "latency_5pct": "1373 ms",
+  "latency_10pct": "959 ms"
+ },
+ {
+  "model": "AssemblyAI",
+  "cutoff_300ms": "-",
+  "cutoff_600ms": "21.7%",
+  "latency_5pct": "1381 ms",
+  "latency_10pct": "906 ms"
+ },
+ {
+  "model": "SmartTurn v3.2",
+  "cutoff_300ms": "46.8%",
+  "cutoff_600ms": "22.9%",
+  "latency_5pct": "1384 ms",
+  "latency_10pct": "956 ms"
+ },
+ {
+  "model": "Deepgram Flux",
+  "cutoff_300ms": "22.3%",
+  "cutoff_600ms": "13.5%",
+  "latency_5pct": "1409 ms",
+  "latency_10pct": "826 ms"
+ },
+ {
+  "model": "Cadence adaptive",
+  "cutoff_300ms": "79.3%",
+  "cutoff_600ms": "30.7%",
+  "latency_5pct": "1569 ms",
+  "latency_10pct": "1059 ms"
+ },
+ {
+  "model": "Cadence vad",
+  "cutoff_300ms": "79.3%",
+  "cutoff_600ms": "33.4%",
+  "latency_5pct": "1584 ms",
+  "latency_10pct": "1115 ms"
+ },
+ {
+  "model": "Cadence fixed",
+  "cutoff_300ms": "79.3%",
+  "cutoff_600ms": "33.4%",
+  "latency_5pct": "1692 ms",
+  "latency_10pct": "1200 ms"
+ },
+ {
+  "model": "VAP (silent agent)",
+  "cutoff_300ms": "63.5%",
+  "cutoff_600ms": "29.0%",
+  "latency_5pct": "1724 ms",
+  "latency_10pct": "1048 ms"
+ },
+ {
+  "model": "OpenAI GPT Realtime 2",
+  "cutoff_300ms": "-",
+  "cutoff_600ms": "-",
+  "latency_5pct": "2000 ms",
+  "latency_10pct": "959 ms"
+ },
+ {
+  "model": "Soniox",
+  "cutoff_300ms": "-",
+  "cutoff_600ms": "13.3%",
+  "latency_5pct": "2000 ms",
+  "latency_10pct": "789 ms"
+ },
+ {
+  "model": "VAD baseline",
+  "cutoff_300ms": "79.3%",
+  "cutoff_600ms": "33.4%",
+  "latency_5pct": "1600 ms",
+  "latency_10pct": "1130 ms"
+ }
+]
