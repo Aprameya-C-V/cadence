@@ -42,3 +42,11 @@ def test_phrases_split_an_opening_clause_and_lose_nothing():
     assert phrases(text)[0] == "If you book before Friday, "
     assert "".join(phrases(text)) == text
     assert phrases("Sure, done.") == ["Sure, done."]
+
+
+def test_count_homophones_apply_only_before_seats():
+    from cadence.booking import parse_details
+
+    assert parse_details("book too seats to pune on monday")["passengers"] == 2
+    assert parse_details("book eighth seats to goa on friday")["passengers"] == 8
+    assert "passengers" not in parse_details("that is too late for me")

@@ -1,0 +1,20 @@
+{
+  "hardware": "Apple M4, 16 GB, CPU only (arm64)",
+  "models": "Silero VAD, streaming Zipformer, Qwen2.5-0.5B Q4, Kokoro",
+  "threads": 4,
+  "note": "server-side first audio; client playback latency not included",
+  "learned": {
+    "turns": 20,
+    "answered": 20,
+    "p50_s": 1.702,
+    "p95_s": 2.297,
+    "p99_s": 2.644
+  },
+  "fused": {
+    "turns": 20,
+    "answered": 20,
+    "p50_s": 1.322,
+    "p95_s": 1.727,
+    "p99_s": 1.844
+  }
+}

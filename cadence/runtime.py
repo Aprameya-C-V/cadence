@@ -103,6 +103,7 @@ class Session:
             self.learned = FusedEndpoint()
         self.asked = False
         self.saying = ""
+        self.held = False
         from .acoustics import Acoustics
 
         self.cascade = dsp == "cascade"
@@ -155,7 +156,7 @@ class Session:
 
     async def interrupt(self):
         if self.active:
-            self.active = False
+            self.active = self.held = False
             if self.booking:
                 self.booking.interrupt()
             if self.tuner and self.tuning:
@@ -301,6 +302,19 @@ class Session:
         if text and text != self.partial:
             self.partial = text
             await self.emit("partial", text=text)
+        # Pause playback as soon as speech starts; decide what it was afterwards.
+        if self.active and active and listener.voiced >= 128 and not self.held:
+            self.held = True
+            await self.emit("hold")
+        if (
+            self.held
+            and self.active
+            and listener.silence >= 300
+            # The long silence is a safety net: never leave playback paused.
+            and (listener.silence >= 900 or should_ignore(text, listener.voiced, self.saying))
+        ):
+            self.held = False
+            await self.emit("resume")
         if (
             self.active
             and active
@@ -376,6 +390,9 @@ class Session:
                     )
                 else:
                     await self.cancel_draft()
+                    if self.held:
+                        self.held = False
+                        await self.emit("resume")
                     await self.emit("ignored")
         elif listener.frames > 300:
             listener.reset()

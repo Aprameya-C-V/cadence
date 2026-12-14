@@ -296,6 +296,9 @@ def _parse_count(tokens: list[str]) -> int | None:
     return None
 
 
+_COUNT_HOMOPHONES = {"too": "two", "ate": "eight", "eighth": "eight"}
+
+
 def _parse(text: str, lexicon: bool = False) -> dict[str, object]:
     """Extract whatever booking details the utterance carries.
 
@@ -329,7 +332,12 @@ def _parse(text: str, lexicon: bool = False) -> dict[str, object]:
             fields["day"] = _DAY_ALIASES[token]
             break
 
-    count = _parse_count(tokens)
+    # The recogniser writes these for a count; only directly before "seats".
+    heard = [
+        _COUNT_HOMOPHONES.get(token, token) if after in ("seat", "seats") else token
+        for token, after in zip(tokens, [*tokens[1:], ""], strict=True)
+    ]
+    count = _parse_count(heard)
     if count is not None:
         fields["passengers"] = count
     return fields

@@ -1,0 +1,54 @@
+{
+  "interruptions": {
+    "clips": 80,
+    "paused": 80,
+    "stopped": 77,
+    "paused_then_resumed": 2,
+    "pause_s": {
+      "p50": 0.276,
+      "p95": 0.439
+    },
+    "stop_s": {
+      "p50": 1.14,
+      "p95": 1.46
+    }
+  },
+  "acknowledgements": {
+    "clips": 40,
+    "paused": 38,
+    "stopped": 6,
+    "paused_then_resumed": 36,
+    "pause_s": {
+      "p50": 0.276,
+      "p95": 0.35
+    },
+    "stop_s": {
+      "p50": 1.284,
+      "p95": 1.324
+    }
+  },
+  "noise": {
+    "clips": 18,
+    "paused": 6,
+    "stopped": 0,
+    "paused_then_resumed": 6,
+    "pause_s": {
+      "p50": 0.244,
+      "p95": 0.244
+    }
+  },
+  "echo": {
+    "clips": 12,
+    "paused": 12,
+    "stopped": 2,
+    "paused_then_resumed": 10,
+    "pause_s": {
+      "p50": 0.292,
+      "p95": 0.418
+    },
+    "stop_s": {
+      "p50": 1.492,
+      "p95": 1.982
+    }
+  }
+}

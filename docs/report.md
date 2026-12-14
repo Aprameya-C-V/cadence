@@ -15,7 +15,7 @@ the best published detectors.
 | Target | Result | Met |
 |---|---|---|
 | Endpointing below 750 ms at 5% cutoffs | 1373 ms (learned, EOT-Bench English) | No |
-| End of speech to first audio, p50 below 800 ms | 1.75 to 1.95 s over five configurations, 8 turns each ([runtime results](../results/runtime.json)) | No |
+| End of speech to first audio, p50 below 800 ms | p50 1.32 s (fused) and 1.70 s (learned), 20 turns each ([results](../results/e2e.json)) | No |
 | Task completion 10 points over the unmodified baseline | +66 points on generated booking audio with the city matcher (8% to 74% clean); not a public benchmark | Internal only |
 | Public agent benchmark (tau-Voice) | not run: it needs a hosted model and user simulator | No |
 | Core tests with no GPU or external model | yes | Yes |
@@ -111,6 +111,55 @@ no gain at the median, so it stays off by default.
 
 Four concurrent sessions work but each then waits about 6 s, queued on the
 single synthesiser, so the default cap of two is kept.
+
+## Pause, then decide
+
+Playback now pauses as soon as speech is heard and resumes if it was only an
+acknowledgement or noise. On 150 generated clips
+([result](../results/interrupts.json), `benchmarks/interrupts.py`):
+
+| Clips | Paused | Reply dropped |
+|---|---:|---:|
+| 80 real interruptions | 80 | 77 (96%) |
+| 40 acknowledgements | 38 | 6 |
+| 18 noise | 6 | 0 |
+| 12 echo of the agent | 12 | 2 |
+
+- Onset to pause signal: p50 276 ms, p95 439 ms. Onset to dropping the reply:
+  p50 1.14 s, p95 1.46 s.
+- These are server-side times in audio time. Network and speaker latency are not
+  included, so when playback audibly stops has not been measured.
+- The earlier 0 of 10 false stops on acknowledgements does not hold on this
+  larger set: it is 6 of 40. Echo here bypasses the browser's echo cancellation.
+- The playground honours the pause. It has not been tried with a microphone, and
+  WebRTC clients do not act on it yet.
+
+## End of speech to first audio
+
+20 live turns each at real-time pace, Apple M4 16 GB, CPU only, Silero VAD,
+streaming Zipformer, Qwen2.5-0.5B Q4 and Kokoro ([result](../results/e2e.json),
+`benchmarks/e2e.py`). Server side; client playback latency is not included.
+
+| Strategy | p50 | p95 | p99 |
+|---|---:|---:|---:|
+| learned (default) | 1.70 s | 2.30 s | 2.64 s |
+| fused | 1.32 s | 1.73 s | 1.84 s |
+
+With 20 turns, p99 is effectively the slowest turn. Both miss the 800 ms target,
+and fused is faster partly because it waits less through pauses.
+
+## Booking failures
+
+Of 150 clean first tries (50 requests, three identical repeats), 39 failed
+(13 requests). All were recognition errors: 7 requests had only a misheard count
+("too", "eighth", "ate"), 4 only a misheard city ("moy" for Mumbai) and 2 both.
+None wrote a wrong booking.
+
+Counts directly before "seats" are now repaired. Rescoring the saved transcripts
+([result](../results/rescore.json)) gives 132 of 150 (88%, from 74%), with
+unauthorized writes still 0. The repair was chosen from these failures, so it
+needs a new set of requests to confirm. The same 6 wrong-detail writes at 0 dB
+noise exist before and after it: the scripted caller confirms without listening.
 
 ## Safeguards
 

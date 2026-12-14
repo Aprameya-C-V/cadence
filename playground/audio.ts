@@ -28,6 +28,8 @@ export class Connection {
   analyser = this.ctx.createAnalyser();
   sources = new Set<AudioBufferSourceNode>();
   stream?: MediaStream;
+  // Capture runs in its own context so pausing playback never pauses the mic.
+  micCtx?: AudioContext;
   node?: AudioWorkletNode;
   socket?: WebSocket;
   next = 0;
@@ -52,11 +54,15 @@ export class Connection {
           this.stream.getTracks().forEach((t) => t.stop());
           return;
         }
-        await this.ctx.audioWorklet.addModule("/capture.js");
-        const input = this.ctx.createMediaStreamSource(this.stream);
-        this.node = new AudioWorkletNode(this.ctx, "capture");
-        input.connect(this.node).connect(this.ctx.destination);
-        input.connect(this.analyser);
+        const capture = (this.micCtx = new AudioContext());
+        await capture.resume();
+        await capture.audioWorklet.addModule("/capture.js");
+        this.node = new AudioWorkletNode(capture, "capture");
+        capture
+          .createMediaStreamSource(this.stream)
+          .connect(this.node)
+          .connect(capture.destination);
+        this.ctx.createMediaStreamSource(this.stream).connect(this.analyser);
         this.node.port.onmessage = (e) => {
           if (this.ready && this.socket?.readyState === 1) {
             if (this.socket.bufferedAmount > 64000)
@@ -73,7 +79,12 @@ export class Connection {
         if (this.closed) return;
         const e: EventRow = JSON.parse(data);
         if (e.type === "ready") this.ready = true;
-        if (e.type === "interrupt") this.flush();
+        if (e.type === "hold") void this.ctx.suspend();
+        if (e.type === "resume") void this.ctx.resume();
+        if (e.type === "interrupt") {
+          this.flush();
+          void this.ctx.resume();
+        }
         if (e.data && e.rate) {
           const raw = Int16Array.from(
             new Int16Array(
@@ -134,6 +145,7 @@ export class Connection {
     this.node?.disconnect();
     this.socket?.close();
     void this.ctx.close();
+    void this.micCtx?.close();
     this.end(message);
   }
 }
