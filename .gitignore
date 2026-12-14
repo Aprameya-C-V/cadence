@@ -17,3 +17,7 @@ evidence/
 demo/assets/
 demo/.*/
 .*.hf-transaction-*/
+
+# HyperFrames local editor guidance
+/demo/AGENTS.md
+/demo/CLAUDE.md
