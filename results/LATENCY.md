@@ -38,3 +38,19 @@ n is 12 turns per strategy. p99 is not reported: twelve samples cannot support i
 - Streamed synthesis would start playback before the full answer is generated; the current runtime synthesizes phrase by phrase but sends audio only after each phrase completes, so first audio waits for the first phrase.
 - The streaming recogniser is not the bottleneck: 95 ms for a whole clip against 1.36 s to answer.
 - Endpointing, barge-in and hosted latency remain unmeasured, so no end-to-end conversational number should be quoted yet.
+## Recognition cascade cost
+
+The runtime now offers `dsp=cascade`, which streams the audio through the raw and Wiener front ends at the same time, decodes both, and keeps the transcript that fills more booking slots, ties going to raw. It uses no ground truth. Measured over the 50 clean clips:
+
+| Path | p50 per clip | p95 per clip |
+|---|---:|---:|
+| Single front end | 0.126 s | 0.141 s |
+| Raw + Wiener cascade | 0.249 s | 0.282 s |
+
+The cascade costs 1.97 times the recognition work per utterance. Decision time after the last frame is 23 ms in a live session, because both streams are already decoded; the steady cost is the doubled per-frame decode, not the decision.
+
+Verified through the WebSocket runtime on a live utterance: raw gave "book eighth seats to chinay on wednesday" (two slots), Wiener gave "book eight seats to chinai on wednesday" (three slots), the cascade chose Wiener and the readback became "8 seats to Chennai on Wednesday".
+
+## Synthesis chunking: measured, reverted
+
+First audio waits for the first synthesized sentence. Splitting replies into 60-character chunks was measured end to end and made first audio slightly worse, because the first sentence is already the chunk: p50 1.36 to 1.41 s, p90 1.38 to 1.74 s. Reverted. Cutting first audio further needs word-level streaming synthesis, which the offline Kokoro path here does not provide.

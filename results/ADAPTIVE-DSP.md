@@ -69,6 +69,10 @@ Confidence gate: at every threshold tested (-0.5 to 0) the fields score stayed b
 - Single sample per condition, no repeated trials or confidence intervals.
 - Decision thresholds for the acoustic router and the gate were tuned on half the prompts only. The cascades have no tuned thresholds; they compare per-utterance scores.
 
+## In the runtime
+
+`dsp=cascade` implements the two-mode slot cascade in the streaming path: one recogniser stream per front end, both fed every frame, decision at endpoint by slot count then token confidence with ties to raw, and a `dsp` event carrying the chosen mode, both transcripts, both confidence scores and the decision time. Measured cost is 1.97 times single-front-end recognition per clip (0.126 to 0.249 s p50) and 23 ms for the decision itself. See [Latency](LATENCY.md).
+
 ## Recommendation
 
 Keep raw as the default front end. Where a second decode fits the latency budget and the fields matter, use the slot-aware raw plus Wiener cascade; it recovers the oracle on held-out prompts. Do not ship blind acoustic routing on the current SNR estimate.

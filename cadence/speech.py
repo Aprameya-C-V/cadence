@@ -86,3 +86,18 @@ class Listener:
         text = self.decode(np.zeros(8000, dtype=np.float32))
         self.reset()
         return text
+
+    def finish_scored(self):
+        """Finish the utterance and return (text, mean token log probability)."""
+        tail = np.zeros(8000, dtype=np.float32)
+        with self.speech.decode_lock:
+            recognizer = self.speech.asr
+            self.stream.accept_waveform(16000, tail)
+            while recognizer.is_ready(self.stream):
+                recognizer.decode_stream(self.stream)
+            result = recognizer.get_result_all(self.stream)
+        text = result.text.strip().lower()
+        probs = list(result.ys_probs)
+        confidence = float(np.mean(probs)) if probs else -10.0
+        self.reset()
+        return text, confidence

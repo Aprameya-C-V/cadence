@@ -5,10 +5,46 @@ import re
 import time
 from collections import deque
 
+from .booking import parse_details
 from .providers import SYSTEM, clock
 from .speech import Listener
 from .tuner import Choice, Tuner
 from .turns import Endpoint, Playback
+
+CASCADE_FRONTS = ("raw", "wiener")
+# Replies are synthesized sentence-first so playback can start on the first
+# sentence. A 60-character variant was measured and reverted: it did not move
+# first audio because the first sentence is the chunk either way.
+SPEECH_CHUNK = 120
+SPEECH_CHUNK_PATTERN = rf".{{1,{SPEECH_CHUNK}}}?(?:[.!?]\s+|$)|.{{1,{SPEECH_CHUNK}}}(?:\s+|$)"
+
+
+def _slot_count(text):
+    fields = parse_details(text or "", lexicon=True)
+    return sum(fields.get(key) is not None for key in ("destination", "day", "passengers"))
+
+
+def choose_transcript(raw, raw_conf, alternative, alternative_conf):
+    """Pick the transcript that fills more booking slots, then the more confident.
+
+    Ties stay with the unprocessed audio. No ground truth or expected answer is
+    used; the decision only looks at the two transcripts and their token scores.
+    """
+    if not alternative:
+        return raw, CASCADE_FRONTS[0], {"reason": "alternative empty"}
+    raw_key = (_slot_count(raw), raw_conf)
+    alternative_key = (_slot_count(alternative), alternative_conf)
+    if alternative_key > raw_key:
+        return (
+            alternative,
+            CASCADE_FRONTS[1],
+            {
+                "reason": "more slots or higher confidence",
+                "raw_slots": _slot_count(raw),
+                "alternative_slots": _slot_count(alternative),
+            },
+        )
+    return raw, CASCADE_FRONTS[0], {"reason": "tie stays with unprocessed audio"}
 
 
 def wants_time(text):
@@ -41,7 +77,13 @@ class Session:
         self.endpoint = Endpoint("adaptive" if self.prosody else strategy)
         from .acoustics import Acoustics
 
-        self.acoustics = Acoustics(dsp)
+        self.cascade = dsp == "cascade"
+        if self.cascade:
+            self.fronts = [Acoustics(mode) for mode in CASCADE_FRONTS]
+            self.acoustics = self.fronts[0]
+        else:
+            self.fronts = None
+            self.acoustics = Acoustics(dsp)
         self.booking = None
         if booking:
             from .booking import Booking
@@ -169,7 +211,7 @@ class Session:
                 )
                 for seq, phrase in enumerate(
                     re.findall(
-                        r".{1,120}?(?:[.!?]\s+|$)|.{1,120}(?:\s+|$)", result, re.DOTALL
+                        SPEECH_CHUNK_PATTERN, result, re.DOTALL
                     )
                 ):
                     start = time.monotonic()
@@ -204,10 +246,17 @@ class Session:
             self.booking.ack()
             await self.emit("receipt", state=self.booking.state())
 
-    async def feed(self, listener, data):
+    async def feed(self, listeners, data):
+        listener = listeners[0]
         pause = listener.silence
-        data, metrics = self.acoustics.process(data)
-        active, text = await asyncio.to_thread(listener.feed, data)
+        if self.cascade:
+            processed, metrics = self.fronts[0].process(data)
+            alternative, _ = self.fronts[1].process(data)
+            active, text = await asyncio.to_thread(listener.feed, processed)
+            await asyncio.to_thread(listeners[1].feed, alternative)
+        else:
+            processed, metrics = self.acoustics.process(data)
+            active, text = await asyncio.to_thread(listener.feed, processed)
         if active:
             self.acoustics.features.append(metrics)
             if self.active:
@@ -248,7 +297,29 @@ class Session:
                 )
                 await self.emit("speculating")
             if listener.silence >= delay or listener.frames >= 900:
-                final = await asyncio.to_thread(listener.finish)
+                started = time.monotonic()
+                if self.cascade:
+                    raw, raw_confidence = await asyncio.to_thread(
+                        listener.finish_scored
+                    )
+                    alternative, alternative_confidence = await asyncio.to_thread(
+                        listeners[1].finish_scored
+                    )
+                    final, chosen, detail = choose_transcript(
+                        raw, raw_confidence, alternative, alternative_confidence
+                    )
+                    await self.emit(
+                        "dsp",
+                        chosen=chosen,
+                        reason=detail.get("reason"),
+                        raw=raw,
+                        alternative=alternative,
+                        raw_confidence=round(raw_confidence, 3),
+                        alternative_confidence=round(alternative_confidence, 3),
+                        decision_ms=round((time.monotonic() - started) * 1000),
+                    )
+                else:
+                    final = await asyncio.to_thread(listener.finish)
                 self.partial = ""
                 risk = self.acoustics.risk
                 overlap = self.acoustics.overlap
@@ -273,7 +344,10 @@ class Session:
             listener.reset()
 
     async def run(self, ws):
-        listener = await asyncio.to_thread(Listener, self.speech)
+        listeners = [
+            await asyncio.to_thread(Listener, self.speech)
+            for _ in (CASCADE_FRONTS if self.cascade else ("raw",))
+        ]
         await self.emit("ready", context="phrase")
         try:
             while True:
@@ -283,7 +357,7 @@ class Session:
                 if data := event.get("bytes"):
                     if len(data) != 1024:
                         raise ValueError("Expected 512 samples")
-                    await self.feed(listener, data)
+                    await self.feed(listeners, data)
                 elif raw := event.get("text"):
                     if len(raw) > 2048:
                         raise ValueError("Too long")
