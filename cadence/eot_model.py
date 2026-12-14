@@ -17,6 +17,7 @@ from .turns import _CONTINUATION_WORDS
 
 SR = 16000
 WEIGHTS = Path(__file__).with_name("eot_weights.json")
+TREES = Path(__file__).with_name("fused_trees.json")
 HOP = 160
 WINDOW = 640
 
@@ -204,4 +205,63 @@ class LearnedEndpoint:
             agent_question,
         )
         done = predict(self.beta, row) >= self.THRESHOLD
+        return int(silence_ms) if done else self.TIMEOUT_MS
+
+
+class FusedEndpoint(LearnedEndpoint):
+    """SmartTurn's score plus Cadence's context, judged by boosted trees.
+
+    Needs the SmartTurn model and the ``smartturn`` extra, and raises when a
+    session starts without them.
+    """
+
+    # EOT-Bench operating point at a 10% false-cutoff budget.
+    THRESHOLD = 0.75
+    MIN_SILENCE_MS = 200
+    TIMEOUT_MS = 2500
+    STEP_MS = 90
+
+    def __init__(self, trees: Path = TREES):
+        from .smart_turn import SmartTurn
+
+        saved = json.loads(trees.read_text())
+        self.base = saved["base"]
+        self.trees = saved["trees"]
+        self.model = SmartTurn()
+        self.reset()
+
+    def reset(self) -> None:
+        super().reset()
+        self.checked = -self.STEP_MS
+
+    def score(self, row: np.ndarray) -> float:
+        total = self.base
+        for tree in self.trees:
+            node = 0
+            while not tree["leaf"][node]:
+                below = row[tree["feature"][node]] <= tree["threshold"][node]
+                node = tree["left" if below else "right"][node]
+            total += tree["value"][node]
+        return float(1 / (1 + np.exp(-total)))
+
+    def delay_ms(self, text: str, silence_ms: float, agent_question: bool) -> int:
+        if silence_ms < self.MIN_SILENCE_MS or self.onset is None:
+            self.checked = -self.STEP_MS
+            return self.TIMEOUT_MS
+        if silence_ms - self.checked < self.STEP_MS:
+            return self.TIMEOUT_MS
+        self.checked = silence_ms
+        if self.tail is None:
+            end = len(self.audio) - (self.seen - self.speech_end)
+            self.tail = tail_features(self.audio[: max(end, 0)])
+        context = features(
+            text,
+            silence_ms / 1000,
+            self.tail,
+            self.holds,
+            (self.speech_end - self.onset) / SR,
+            agent_question,
+        )
+        row = np.concatenate([[self.model(self.audio)], context])
+        done = self.score(row) >= self.THRESHOLD
         return int(silence_ms) if done else self.TIMEOUT_MS

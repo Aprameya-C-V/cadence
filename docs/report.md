@@ -63,9 +63,25 @@ two columns is due to Cadence's pause, word and pitch features.
   against the control. SmartTurn with them is level with LiveKit v1.1-mini.
 - They add nothing to LiveKit v1.1. Its improvement comes from refitting alone
   and is not a Cadence result.
-- Offline only: the runtime does not yet run these detectors, the trees are not
-  saved for live use, no interval was estimated, and none of this is a
-  leaderboard entry.
+- No interval was estimated, and none of this is a leaderboard entry.
+
+### The version that runs live
+
+`strategy=fused` runs SmartTurn's 8.7 MB CPU model inside Cadence, about 36 ms
+per check, with the trees on top. Same benchmark, same method
+([table](../results/eot/smart/report.md)):
+
+| Delay at 5% / 10% cutoffs | |
+|---|---:|
+| SmartTurn CPU alone | 1372 / 946 ms |
+| + silence (control) | 1346 / 833 ms |
+| **+ Cadence features** | **1180 / 764 ms** |
+| LiveKit v1.1-mini, published | 1124 / 738 ms |
+
+On the 30 generated requests it commits 0.42 s after speech ends (learned
+0.82 s, fixed rule 0.69 s) with no request cut short, but it cut 3 of 8 paused
+requests at 700 ms where the learned score cut none. It is faster and less
+patient. The trees are fitted on EOT-Bench turns.
 
 ## Runtime behaviour
 
@@ -124,8 +140,7 @@ they say, not how often real callers hit these cases. See [tools](../results/TOO
 - Voice-driven calls to the general tools and MCP; the spoken flow is bookings only.
 - Booking over WebRTC, and resumable sessions.
 - Container build and hosted deployment are untested.
-- SmartTurn and the LiveKit detectors are used only through their published
-  scores; neither runs inside Cadence.
+- The LiveKit detectors are compared through published scores only.
 
 ## Reproduce
 

@@ -60,7 +60,7 @@ async def session(
     if (
         (ws.headers.get("origin") and ws.headers["origin"] not in origins)
         or voice not in (0, 1)
-        or strategy not in ("adaptive", "fixed", "vad", "prosody", "learned")
+        or strategy not in ("adaptive", "fixed", "vad", "prosody", "learned", "fused")
         or dsp not in ("raw", "spectral", "wiener", "cascade")
         or (mode == "booking" and tune)
         or (mode not in app.state.brains and not (mode == "native" and KEY))

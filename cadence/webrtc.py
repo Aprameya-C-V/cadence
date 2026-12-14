@@ -59,7 +59,7 @@ EVENT_QUEUE = 256
 MAX_SDP = 200_000
 # A peer that has not sent audio by then is dropped and its slot freed.
 CONNECT_SECONDS = 30.0
-STRATEGIES = ("adaptive", "fixed", "vad", "prosody", "learned")
+STRATEGIES = ("adaptive", "fixed", "vad", "prosody", "learned", "fused")
 
 
 class Offer(BaseModel):

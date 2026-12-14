@@ -90,13 +90,17 @@ class Session:
         self.speech, self.brain, self.emit = speech, brain, emit
         self.prosody = strategy == "prosody"
         self.endpoint = Endpoint(
-            "adaptive" if strategy in ("prosody", "learned") else strategy
+            "adaptive" if strategy in ("prosody", "learned", "fused") else strategy
         )
         self.learned = None
         if strategy == "learned":
             from .eot_model import LearnedEndpoint
 
             self.learned = LearnedEndpoint()
+        if strategy == "fused":
+            from .eot_model import FusedEndpoint
+
+            self.learned = FusedEndpoint()
         self.asked = False
         self.saying = ""
         from .acoustics import Acoustics
@@ -309,7 +313,9 @@ class Session:
             if self.prosody:
                 delay = max(160, delay + self.acoustics.adjustment())
             if self.learned:
-                delay = self.learned.delay_ms(text, listener.silence, self.asked)
+                delay = await asyncio.to_thread(
+                    self.learned.delay_ms, text, listener.silence, self.asked
+                )
             if (
                 self.speculate
                 and not self.active

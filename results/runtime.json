@@ -39,6 +39,16 @@
       "cutoffs_at_400ms_pause": "0/8",
       "cutoffs_at_700ms_pause": "0/8",
       "cutoffs_at_1000ms_pause": "6/8"
+    },
+    "fused": {
+      "complete_requests": 30,
+      "cut_before_end": 0,
+      "never_ended": 0,
+      "delay_p50_s": 0.423,
+      "delay_p95_s": 0.605,
+      "cutoffs_at_400ms_pause": "0/8",
+      "cutoffs_at_700ms_pause": "3/8",
+      "cutoffs_at_1000ms_pause": "7/8"
     }
   },
   "interruption": {

@@ -61,24 +61,45 @@ def context(frame, turns) -> np.ndarray:
     return np.stack(rows)
 
 
-def out_of_fold(x, y, weight, fold) -> np.ndarray:
+def classifier():
     from sklearn.ensemble import HistGradientBoostingClassifier
 
+    return HistGradientBoostingClassifier(
+        max_iter=200,
+        learning_rate=0.04,
+        max_leaf_nodes=15,
+        min_samples_leaf=200,
+        l2_regularization=2.0,
+        early_stopping=False,
+        random_state=0,
+    )
+
+
+def out_of_fold(x, y, weight, fold) -> np.ndarray:
     out = np.zeros(len(y))
     for held in range(eot.FOLDS):
         train = fold != held
-        model = HistGradientBoostingClassifier(
-            max_iter=200,
-            learning_rate=0.04,
-            max_leaf_nodes=15,
-            min_samples_leaf=200,
-            l2_regularization=2.0,
-            early_stopping=False,
-            random_state=0,
-        )
-        model.fit(x[train], y[train], sample_weight=weight[train])
+        model = classifier().fit(x[train], y[train], sample_weight=weight[train])
         out[~train] = model.predict_proba(x[~train])[:, 1]
     return out
+
+
+def add_run(target, reference, run_id, name, frame, values) -> None:
+    """Write one model's predictions and metrics where the harness looks."""
+    directory = target / run_id
+    directory.mkdir()
+    frame.assign(p_eot=values).to_parquet(directory / "predictions.parquet")
+    manifest = dict(reference, model_run_id=run_id, display_name=name)
+    manifest["model"] = {"display_name": name, "adapter_id": run_id}
+    manifest.pop("score_point", None)
+    (directory / "manifest.json").write_text(json.dumps(manifest))
+    eot.harness(
+        "compute-metrics",
+        "--predictions",
+        str((directory / "predictions.parquet").resolve()),
+        "--output-dir",
+        str((directory / "metrics").resolve()),
+    )
 
 
 def main() -> None:
@@ -119,20 +140,7 @@ def main() -> None:
     )
     reference = json.loads((eot.GRID.parent / "manifest.json").read_text())
     for number, (name, values) in enumerate(scores.items()):
-        directory = target / f"fusion_{number}"
-        directory.mkdir()
-        frame.assign(p_eot=values).to_parquet(directory / "predictions.parquet")
-        manifest = dict(reference, model_run_id=directory.name, display_name=name)
-        manifest["model"] = {"display_name": name, "adapter_id": directory.name}
-        manifest.pop("score_point", None)
-        (directory / "manifest.json").write_text(json.dumps(manifest))
-        eot.harness(
-            "compute-metrics",
-            "--predictions",
-            str((directory / "predictions.parquet").resolve()),
-            "--output-dir",
-            str((directory / "metrics").resolve()),
-        )
+        add_run(target, reference, f"fusion_{number}", name, frame, values)
     eot.harness("compare-models", str(target.resolve()))
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copy(target / "comparison/report.md", OUT / "report.md")

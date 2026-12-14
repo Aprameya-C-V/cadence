@@ -268,6 +268,7 @@ function App() {
                     value={strategy}
                     onChange={(e) => setStrategy(e.target.value)}
                   >
+                    <option value="fused">SmartTurn + Cadence</option>
                     <option value="learned">Learned · acoustic + words</option>
                     <option value="prosody">Prosody + adaptive</option>
                     <option value="adaptive">Adaptive</option>

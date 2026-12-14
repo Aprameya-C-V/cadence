@@ -28,3 +28,14 @@ def test_learned_endpoint_waits_for_the_minimum_and_for_speech():
     assert endpoint.delay_ms("yes", 1500, False) in (1500, endpoint.TIMEOUT_MS)
     endpoint.reset()
     assert endpoint.onset is None and not endpoint.holds
+
+
+def test_saved_trees_give_a_probability_without_the_audio_model():
+    import json
+
+    from cadence.eot_model import TREES, FusedEndpoint
+
+    saved = json.loads(TREES.read_text())
+    endpoint = FusedEndpoint.__new__(FusedEndpoint)
+    endpoint.base, endpoint.trees = saved["base"], saved["trees"]
+    assert 0 < endpoint.score(np.zeros(len(NAMES) + 1)) < 1
