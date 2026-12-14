@@ -1,0 +1,12 @@
+{"type": "complete", "at": 1833, "turn": 1}
+{"type": "partial", "at": 3045, "text": "what"}
+{"type": "interrupt", "at": 3045, "turn": 1, "text": ""}
+{"type": "partial", "at": 3349, "text": "what is the"}
+{"type": "partial", "at": 3688, "text": "what is the capit"}
+{"type": "partial", "at": 4031, "text": "what is the capital of"}
+{"type": "partial", "at": 4358, "text": "what is the capital of jap"}
+{"type": "partial", "at": 4684, "text": "what is the capital of japan"}
+{"type": "endpoint", "at": 4748, "ms": 500}
+{"type": "user", "at": 4748, "turn": 2, "text": "what is the capital of japan"}
+{"type": "agent", "at": 5135, "text": "The capital of Japan is Tokyo.", "turn": 2, "ms": 387}
+{"type": "audio", "at": 6308, "turn": 2, "seq": 0, "rate": 24000, "ms": 1172}

@@ -1,0 +1,11 @@
+.git
+.venv
+.uv-cache
+.env*
+models
+**/node_modules
+**/dist
+**/__pycache__
+evidence
+demo
+*.mp4

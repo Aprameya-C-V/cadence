@@ -1,0 +1,228 @@
+import asyncio
+import base64
+import json
+import re
+import time
+from collections import deque
+
+from .providers import SYSTEM, clock
+from .speech import Listener
+from .turns import Endpoint, Playback
+
+
+def wants_time(text):
+    return bool(
+        re.search(
+            r"\b(what time|time is it|current time|tell me the time|today.s date)\b",
+            text.lower(),
+        )
+    )
+
+
+class Session:
+    def __init__(
+        self, speech, brain, emit, strategy="adaptive", speculate=False, voice=0
+    ):
+        self.speech, self.brain, self.emit = speech, brain, emit
+        self.endpoint = Endpoint(strategy)
+        self.playback = Playback()
+        self.history = deque(maxlen=5)
+        self.speculate = speculate
+        self.voice = voice
+        self.turn = 0
+        self.pending = None
+        self.reply = None
+        self.active = False
+        self.partial = ""
+        self.last_seq = -1
+        self.acked = -1
+        self.done = False
+
+    def messages(self, text):
+        messages = [{"role": "system", "content": SYSTEM}]
+        for turn, user in self.history:
+            if heard := self.playback.heard(turn):
+                messages.extend(
+                    [
+                        {"role": "user", "content": user},
+                        {"role": "assistant", "content": heard},
+                    ]
+                )
+        return messages + [{"role": "user", "content": text}]
+
+    async def cancel_draft(self):
+        if self.pending:
+            _, task = self.pending
+            self.pending = None
+            task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+            await self.emit("discarded")
+
+    async def interrupt(self):
+        if self.active:
+            self.active = False
+            if self.reply:
+                self.reply.cancel()
+            await self.emit(
+                "interrupt", turn=self.turn, text=self.playback.interrupt(self.turn)
+            )
+            if self.reply:
+                await asyncio.gather(self.reply, return_exceptions=True)
+
+    async def commit(self, text):
+        await self.interrupt()
+        self.turn += 1
+        self.last_seq = self.acked = -1
+        self.done = False
+        self.active = True
+        await self.emit("user", turn=self.turn, text=text)
+        draft = None
+        if self.pending and self.pending[0] == text:
+            _, draft = self.pending
+            self.pending = None
+            await self.emit("accepted")
+        else:
+            await self.cancel_draft()
+        messages = self.messages(text)
+        self.history.append((self.turn, text))
+        self.reply = asyncio.create_task(self.respond(text, messages, draft))
+
+    async def respond(self, text, messages, draft):
+        try:
+            async with asyncio.timeout(35):
+                start = time.monotonic()
+                if wants_time(text):
+                    await self.emit("tool", text="Clock · Asia/Kolkata")
+                    result = await clock()
+                else:
+                    result = await (draft or self.brain.answer(messages))
+                if not result.strip():
+                    raise ValueError("Empty response")
+                await self.emit(
+                    "agent",
+                    text=result,
+                    turn=self.turn,
+                    ms=round((time.monotonic() - start) * 1000),
+                )
+                for seq, phrase in enumerate(
+                    re.findall(
+                        r".{1,120}?(?:[.!?]\s+|$)|.{1,120}(?:\s+|$)", result, re.DOTALL
+                    )
+                ):
+                    start = time.monotonic()
+                    pcm, rate = await asyncio.to_thread(
+                        self.speech.synth, phrase, self.voice
+                    )
+                    if not pcm:
+                        raise ValueError("No speech")
+                    self.last_seq = seq
+                    self.playback.sent(self.turn, seq, phrase)
+                    await self.emit(
+                        "audio",
+                        turn=self.turn,
+                        seq=seq,
+                        rate=rate,
+                        ms=round((time.monotonic() - start) * 1000),
+                        data=base64.b64encode(pcm).decode(),
+                    )
+                self.done = True
+                if self.acked == self.last_seq:
+                    self.active = False
+                await self.emit("complete", turn=self.turn)
+        except Exception as exc:  # noqa: BLE001 - isolate provider failures per session
+            await self.emit("error", text=f"Response failed ({type(exc).__name__})")
+            self.active = False
+
+    async def feed(self, listener, data):
+        pause = listener.silence
+        active, text = await asyncio.to_thread(listener.feed, data)
+        if active and pause and listener.voiced > 32:
+            self.endpoint.observe_pause(pause)
+        if self.pending and (active or self.pending[0] != text):
+            await self.cancel_draft()
+        if text and text != self.partial:
+            self.partial = text
+            await self.emit("partial", text=text)
+        backchannel = text in ("yeah", "uh huh", "mm hmm", "mhm", "okay")
+        if (
+            self.active
+            and active
+            and listener.voiced >= 160
+            and ((text and not backchannel) or listener.voiced >= 640)
+        ):
+            await self.interrupt()
+        if listener.voiced:
+            delay = self.endpoint.delay_ms(text)
+            if (
+                self.speculate
+                and not self.active
+                and not self.pending
+                and text
+                and not wants_time(text)
+                and 160 <= listener.silence < delay
+            ):
+                self.pending = (
+                    text,
+                    asyncio.create_task(self.brain.answer(self.messages(text))),
+                )
+                await self.emit("speculating")
+            if listener.silence >= delay or listener.frames >= 900:
+                final = await asyncio.to_thread(listener.finish)
+                self.partial = ""
+                await self.emit("endpoint", ms=delay)
+                if final and not (
+                    self.active and final in ("yeah", "uh huh", "mm hmm", "mhm", "okay")
+                ):
+                    await self.commit(final)
+                else:
+                    await self.cancel_draft()
+                    await self.emit("ignored")
+        elif listener.frames > 300:
+            listener.reset()
+
+    async def run(self, ws):
+        listener = await asyncio.to_thread(Listener, self.speech)
+        await self.emit("ready", context="phrase")
+        try:
+            while True:
+                event = await ws.receive()
+                if event["type"] == "websocket.disconnect":
+                    return
+                if data := event.get("bytes"):
+                    if len(data) != 1024:
+                        raise ValueError("Expected 512 samples")
+                    await self.feed(listener, data)
+                elif raw := event.get("text"):
+                    if len(raw) > 2048:
+                        raise ValueError("Too long")
+                    msg = json.loads(raw)
+                    if (
+                        msg["type"] == "ack"
+                        and msg["turn"] == self.turn
+                        and self.active
+                    ):
+                        seq = msg["seq"]
+                        if type(seq) is int and self.acked < seq <= self.last_seq:
+                            self.acked = seq
+                            self.playback.ack(self.turn, seq)
+                            await self.emit(
+                                "played",
+                                turn=self.turn,
+                                text=self.playback.heard(self.turn),
+                            )
+                            if self.done and seq == self.last_seq:
+                                self.active = False
+                    elif msg["type"] == "interrupt":
+                        await self.interrupt()
+                    elif (
+                        msg["type"] == "text"
+                        and isinstance(msg.get("text"), str)
+                        and msg["text"].strip()
+                    ):
+                        await self.cancel_draft()
+                        await self.commit(msg["text"].strip()[:320])
+        finally:
+            if self.reply:
+                self.reply.cancel()
+                await asyncio.gather(self.reply, return_exceptions=True)
+            await self.cancel_draft()
