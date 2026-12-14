@@ -13,11 +13,13 @@ so a misspelled city still counts as an error here.
 
 from __future__ import annotations
 
+import random
 import re
 from dataclasses import dataclass
 
 __all__ = [
     "Counts",
+    "bootstrap_ci",
     "cer",
     "corpus_wer",
     "normalize",
@@ -168,6 +170,36 @@ def corpus_wer(pairs) -> dict[str, float | int]:
         "deletions": total.deletions,
         "reference_words": total.reference_length,
     }
+
+
+def bootstrap_ci(
+    clusters: list[list[float]],
+    iterations: int = 2000,
+    seed: int = 0,
+    alpha: float = 0.05,
+) -> dict[str, float]:
+    """Percentile bootstrap over clusters, for a mean statistic.
+
+    Resamples whole clusters with replacement so repeated utterances from one
+    prompt or speaker do not count as independent evidence. Returns the point
+    estimate and the percentile interval of the mean.
+    """
+    if not clusters or not any(clusters):
+        return {"mean": 0.0, "low": 0.0, "high": 0.0}
+
+    def mean(flat: list[float]) -> float:
+        return sum(flat) / len(flat) if flat else 0.0
+
+    point = mean([value for cluster in clusters for value in cluster])
+    generator = random.Random(seed)
+    samples = []
+    for _ in range(iterations):
+        picked = [clusters[generator.randrange(len(clusters))] for _ in clusters]
+        samples.append(mean([value for cluster in picked for value in cluster]))
+    samples.sort()
+    low = samples[int(alpha / 2 * iterations)]
+    high = samples[min(iterations - 1, int((1 - alpha / 2) * iterations))]
+    return {"mean": round(point, 4), "low": round(low, 4), "high": round(high, 4)}
 
 
 def cer(reference: str, hypothesis: str) -> float:

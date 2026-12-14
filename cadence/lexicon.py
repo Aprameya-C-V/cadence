@@ -149,18 +149,26 @@ def _words(text: str) -> list[str]:
     return _LETTER_RE.findall((text or "").lower())
 
 
+_SLOT_MARKERS = ("to", "for", "at", "in")
+
+
 def _slot(words: list[str]) -> list[str]:
     """Return the likely destination slot of an utterance.
 
-    The booking grammar puts the destination after the last "to". A spoken
-    correction ("Actually Mumbai") has no "to", so the whole utterance is the
-    slot when it is short enough. Both are stripped of fillers, counts and
-    days.
+    The destination follows a preposition: "seats to Delhi", "tickets for
+    Delhi", "book in Delhi". The last marker wins, so "from Pune to Delhi"
+    resolves to Delhi. A spoken correction ("Actually Mumbai") has no marker,
+    so the whole utterance is the slot when it is short enough. Both are
+    stripped of fillers, counts and days.
     """
     if "to" in words:
-        slot = words[len(words) - words[::-1].index("to") :]
+        start = len(words) - words[::-1].index("to")
     else:
-        slot = words
+        marker = next(
+            (i for i, word in enumerate(words) if word in ("for", "at", "in")), None
+        )
+        start = marker + 1 if marker is not None else 0
+    slot = words[start:]
     kept = [w for w in slot if w not in _FILLER and w not in _COUNT_WORDS]
     return [w for w in kept if w not in _DAYS]
 

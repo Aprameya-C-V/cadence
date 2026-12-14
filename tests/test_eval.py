@@ -2,7 +2,14 @@
 
 import pytest
 
-from cadence.eval import cer, corpus_wer, normalize, score, utterance_wer
+from cadence.eval import (
+    bootstrap_ci,
+    cer,
+    corpus_wer,
+    normalize,
+    score,
+    utterance_wer,
+)
 
 
 def test_normalize_folds_case_and_punctuation():
@@ -63,3 +70,16 @@ def test_cer_is_character_level_and_bounded():
     assert cer("chennai", "chennai") == 0.0
     assert 0.0 < cer("chennai", "chinai") < 1.0
     assert cer("", "") == 0.0
+
+
+def test_bootstrap_ci_is_deterministic_and_brackets_the_point():
+    clusters = [[1.0, 0.0], [1.0], [0.0, 0.0], [1.0]]
+    first = bootstrap_ci(clusters, iterations=200, seed=7)
+    second = bootstrap_ci(clusters, iterations=200, seed=7)
+    assert first == second
+    assert first["low"] <= first["mean"] <= first["high"]
+    assert first["mean"] == pytest.approx(0.5)
+
+
+def test_bootstrap_ci_handles_empty_input():
+    assert bootstrap_ci([]) == {"mean": 0.0, "low": 0.0, "high": 0.0}
