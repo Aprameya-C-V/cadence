@@ -155,6 +155,36 @@ def score(text: str, n: int, city: str, day: str) -> dict[str, object]:
     }
 
 
+def summarize(rows: list[dict]) -> dict:
+    summary = {}
+    for engine in {row["engine"] for row in rows}:
+        for label, _snr in CONDITIONS:
+            subset = [
+                row
+                for row in rows
+                if row["engine"] == engine and row["noise"] == label
+            ]
+            if not subset:
+                continue
+            summary[f"{engine} {label}"] = {
+                "n": len(subset),
+                "wer": round(statistics.mean(row["wer"] for row in subset), 4),
+                "critical_fields": sum(
+                    row["tuned_city"] and row["day"] and row["count"]
+                    for row in subset
+                ),
+                "city_plain": sum(row["plain_city"] for row in subset),
+                "city_lexicon": sum(row["tuned_city"] for row in subset),
+                "day": sum(row["day"] for row in subset),
+                "count": sum(row["count"] for row in subset),
+                "seconds_median": round(
+                    statistics.median(row["seconds"] for row in subset), 3
+                ),
+                "failures": sum(1 for row in subset if row["failure"]),
+            }
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", default="", help="comma separated engine names")
@@ -199,32 +229,7 @@ def main() -> None:
                     heard,
                     flush=True,
                 )
-    summary = {}
-    for engine in {row["engine"] for row in rows}:
-        for label, _snr in CONDITIONS:
-            subset = [
-                row
-                for row in rows
-                if row["engine"] == engine and row["noise"] == label
-            ]
-            if not subset:
-                continue
-            summary[f"{engine} {label}"] = {
-                "n": len(subset),
-                "wer": round(statistics.mean(row["wer"] for row in subset), 4),
-                "critical_fields": sum(
-                    row["tuned_city"] and row["day"] and row["count"]
-                    for row in subset
-                ),
-                "city_plain": sum(row["plain_city"] for row in subset),
-                "city_lexicon": sum(row["tuned_city"] for row in subset),
-                "day": sum(row["day"] for row in subset),
-                "count": sum(row["count"] for row in subset),
-                "seconds_median": round(
-                    statistics.median(row["seconds"] for row in subset), 3
-                ),
-                "failures": sum(1 for row in subset if row["failure"]),
-            }
+    summary = summarize(rows)
     OUT.write_text(json.dumps({"summary": summary, "rows": rows}, indent=2))
     print(json.dumps(summary, indent=2))
 

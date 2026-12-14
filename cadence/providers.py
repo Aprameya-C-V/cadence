@@ -49,7 +49,7 @@ class Flash:
         ]
         async with genai.Client(api_key=KEY).aio as client:
             result = await client.models.generate_content(
-                model=os.getenv("FLASH_MODEL", "gemini-2.5-flash"),
+                model=os.getenv("FLASH_MODEL", "gemini-3.8-flash"),
                 contents=contents,
                 config=types.GenerateContentConfig(
                     system_instruction=messages[0]["content"], max_output_tokens=512
@@ -71,70 +71,72 @@ async def native(ws, emit):
         input_audio_transcription={},
         output_audio_transcription={},
     )
-    async with (
-        genai.Client(api_key=KEY).aio as api,
-        api.live.connect(
-            model=os.getenv("LIVE_MODEL", "gemini-3.1-flash-live-preview"),
+    async with genai.Client(
+        api_key=KEY, http_options=types.HttpOptions(api_version="v1alpha")
+    ).aio as api:
+        async with api.live.connect(
+            model=os.getenv("LIVE_MODEL", "gemini-4-live"),
             config=config,
-        ) as live,
-    ):
+        ) as live:
 
-        async def upstream():
-            while True:
-                event = await ws.receive()
-                if event["type"] == "websocket.disconnect":
-                    return
-                if data := event.get("bytes"):
-                    if len(data) != 1024:
+            async def upstream():
+                while True:
+                    event = await ws.receive()
+                    if event["type"] == "websocket.disconnect":
                         return
-                    await live.send_realtime_input(
-                        audio=types.Blob(data=data, mime_type="audio/pcm;rate=16000")
-                    )
+                    if data := event.get("bytes"):
+                        if len(data) != 1024:
+                            return
+                        await live.send_realtime_input(
+                            audio=types.Blob(
+                                data=data, mime_type="audio/pcm;rate=16000"
+                            )
+                        )
 
-        async def downstream():
-            import base64
+            async def downstream():
+                import base64
 
-            turn = 1
-            while True:
-                async for message in live.receive():
-                    c = message.server_content
-                    if not c:
-                        continue
-                    if c.interrupted:
-                        await emit("interrupt", turn=turn)
-                        turn += 1
-                        continue
-                    for side, transcript in [
-                        ("user", c.input_transcription),
-                        ("agent", c.output_transcription),
-                    ]:
-                        if transcript and transcript.text:
-                            await emit(side, text=transcript.text, turn=turn)
-                    if c.model_turn:
-                        for part in c.model_turn.parts or []:
-                            if part.inline_data and part.inline_data.data:
-                                await emit(
-                                    "audio",
-                                    turn=turn,
-                                    rate=24000,
-                                    data=base64.b64encode(
-                                        part.inline_data.data
-                                    ).decode(),
-                                )
-                    if c.turn_complete:
-                        await emit("complete", turn=turn)
-                        turn += 1
+                turn = 1
+                while True:
+                    async for message in live.receive():
+                        c = message.server_content
+                        if not c:
+                            continue
+                        if c.interrupted:
+                            await emit("interrupt", turn=turn)
+                            turn += 1
+                            continue
+                        for side, transcript in [
+                            ("user", c.input_transcription),
+                            ("agent", c.output_transcription),
+                        ]:
+                            if transcript and transcript.text:
+                                await emit(side, text=transcript.text, turn=turn)
+                        if c.model_turn:
+                            for part in c.model_turn.parts or []:
+                                if part.inline_data and part.inline_data.data:
+                                    await emit(
+                                        "audio",
+                                        turn=turn,
+                                        rate=24000,
+                                        data=base64.b64encode(
+                                            part.inline_data.data
+                                        ).decode(),
+                                    )
+                        if c.turn_complete:
+                            await emit("complete", turn=turn)
+                            turn += 1
 
-        await emit("ready", context="provider-managed")
-        jobs = [asyncio.create_task(f()) for f in (upstream, downstream)]
-        try:
-            done, _ = await asyncio.wait(jobs, return_when=asyncio.FIRST_COMPLETED)
-            for job in done:
-                job.result()
-        finally:
-            for job in jobs:
-                job.cancel()
-            await asyncio.gather(*jobs, return_exceptions=True)
+            await emit("ready", context="provider-managed")
+            jobs = [asyncio.create_task(f()) for f in (upstream, downstream)]
+            try:
+                done, _ = await asyncio.wait(jobs, return_when=asyncio.FIRST_COMPLETED)
+                for job in done:
+                    job.result()
+            finally:
+                for job in jobs:
+                    job.cancel()
+                await asyncio.gather(*jobs, return_exceptions=True)
 
 
 class Groq:
