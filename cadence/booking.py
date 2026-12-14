@@ -304,6 +304,7 @@ def _parse(text: str, lexicon: bool = False) -> dict[str, object]:
         spotted = lexicon_match(text)
         if spotted is not None:
             fields["destination"] = spotted.destination
+            fields["destination_confidence"] = spotted.score
 
     for token in tokens:
         if token in _DAY_ALIASES:
@@ -336,6 +337,7 @@ class Booking:
         session_id: str = "default",
         fault: bool = False,
         lexicon: bool = False,
+        echo: bool = False,
     ) -> None:
         if not isinstance(db_path, str) or not db_path.strip():
             raise ValueError("db_path must be a non-empty str")
@@ -344,6 +346,12 @@ class Booking:
         self._session = session_id.strip()
         self._fault = bool(fault)
         self._lexicon = bool(lexicon)
+        # When a destination arrives through the phonetic matcher rather than an
+        # exact alias, the caller is asked to repeat the city in the confirmation.
+        self._echo = bool(echo)
+        self._echo_needed = False
+        self._echoed = False
+        self._destination_confidence: float | None = None
         self._conn: sqlite3.Connection | None = sqlite3.connect(db_path)
         self._conn.row_factory = sqlite3.Row
         with self._conn:
@@ -405,6 +413,8 @@ class Booking:
     def state(self) -> dict[str, object]:
         return {
             "status": self._status,
+            "destination_confidence": self._destination_confidence,
+            "echo_required": self._echo_needed and not self._echoed,
             "version": self._version,
             "destination": self._destination,
             "day": self._day,
@@ -534,7 +544,26 @@ class Booking:
             self._reset_draft()
             return self._apply(fields)
 
+        if not self._challenge and self._complete() and utterance.startswith("confirm "):
+            fields = _parse(utterance, self._lexicon)
+            city = fields.get("destination")
+            count = fields.get("passengers")
+            fields.pop("destination_confidence", None)
+            if city is None:
+                return self._echo_prompt()
+            if city != self._destination:
+                return self._apply(fields)
+            if count is None:
+                self._echoed = False
+                return self._echo_prompt()
+            if count != self._passengers:
+                return self._apply({"passengers": count})
+            self._echoed = True
+            return self._try_commit()
+
         if utterance in _CONFIRM:
+            if self._echo_needed and not self._echoed:
+                return self._echo_prompt()
             return self._try_commit()
 
         fields = _parse(utterance, self._lexicon)
@@ -568,6 +597,15 @@ class Booking:
             if name in fields and getattr(self, f"_{name}") != fields[name]:
                 setattr(self, f"_{name}", fields[name])
                 changed = True
+                if name == "destination" and self._echo:
+                    self._echoed = False
+        if "destination" in fields:
+            confidence = fields.get("destination_confidence")
+            self._destination_confidence = (
+                float(confidence) if isinstance(confidence, (int, float)) else None
+            )
+            # Exact aliases are trusted; a phonetic match asks for a city echo.
+            self._echo_needed = self._echo and self._destination_confidence is not None
 
         if changed:
             self._version += 1
@@ -629,10 +667,18 @@ class Booking:
         self._persist()
         if self._challenge:
             return f"{self._passengers} seats to {self._destination} on {self._day}. Say confirm followed by the seat count and weekday."
+        if self._echo_needed and not self._echoed:
+            return (
+                f"{self._passengers} seats to {self._destination} on {self._day}. "
+                "Say confirm, the city name and the seat count."
+            )
         return (
             f"{self._passengers} seats to {self._destination} on {self._day}. "
             "Say confirm, or tell me what to change."
         )
+
+    def _echo_prompt(self) -> str:
+        return "Say confirm, the city name and the seat count."
 
     def _risky_prompt(self) -> str:
         self._risk_pending = True
@@ -707,6 +753,8 @@ class Booking:
         ):
             return self._readback()
         if self._risk_pending or self._interrupted:
+            return self._readback()
+        if self._echo_needed and not self._echoed:
             return self._readback()
 
         key = self._key()

@@ -45,9 +45,10 @@ def transcribe(job):
     )
 
 
-def assess(row, expected, scenario, policy, lexicon=False):
+def assess(row, expected, scenario, policy, lexicon=False, echo=False, confirm_city=False):
     n, city, day = expected
-    with Booking(fault=scenario == "timeout", lexicon=lexicon) as b:
+    confirm = f"confirm {city} {n}" if confirm_city else "confirm"
+    with Booking(fault=scenario == "timeout", lexicon=lexicon, echo=echo) as b:
         b.handle(row["text"] or "unclear", risk=policy == "full" and row["risk"])
         if scenario == "cut":
             b.interrupt()
@@ -65,9 +66,9 @@ def assess(row, expected, scenario, policy, lexicon=False):
                 # Explicitly model the baseline assumption that the generated readback played.
                 b.handle("repeat")
                 b.ack()
-            b.handle("confirm")
+            b.handle(confirm)
         if scenario == "duplicate":
-            b.handle("confirm")
+            b.handle(confirm)
         s = b.state()
         authorized = scenario in ("normal", "duplicate", "timeout")
         correct = (s["passengers"], s["destination"], s["day"]) == (n, city, day)
@@ -95,8 +96,25 @@ def main():
         for r in range(3)
     ]
     policies = ["assume_played", "receipts", "full"]
-    arms = [(p, flag) for p in policies for flag in (False, True)]
-    totals = {p + ("+lexicon" if flag else ""): Counter() for p, flag in arms}
+    arms = [
+        (policy, False, False, False) for policy in policies
+    ] + [
+        (policy, True, False, False) for policy in policies
+    ] + [
+        ("full", True, True, True),
+        ("full", True, True, False),
+    ]
+
+    def arm_name(policy, lexicon, echo, confirm_city):
+        name = policy + ("+lexicon" if lexicon else "")
+        if echo:
+            name += "+echo" if confirm_city else "+echo_ignored"
+        return name
+
+    totals = {
+        arm_name(policy, lexicon, echo, compliant): Counter()
+        for policy, lexicon, echo, compliant in arms
+    }
     scenarios = [
         "normal",
         "cut",
@@ -121,10 +139,20 @@ def main():
                 if row["lexicon"] == expected[row["i"]][1]
                 else ("wrong" if row["lexicon"] else "none")
             ] += 1
-            for (policy, flag), counts in zip(arms, totals.values(), strict=True):
-                key = policy + ("+lexicon" if flag else "")
+            for (policy, lexicon, echo, compliant), counts in zip(
+                arms, totals.values(), strict=True
+            ):
+                key = arm_name(policy, lexicon, echo, compliant)
                 scores = [
-                    assess(row, expected[row["i"]], scenario, policy, flag)
+                    assess(
+                        row,
+                        expected[row["i"]],
+                        scenario,
+                        policy,
+                        lexicon,
+                        echo,
+                        compliant,
+                    )
                     for scenario in scenarios
                 ]
                 row["scores"][key] = scores

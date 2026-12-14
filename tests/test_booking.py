@@ -42,6 +42,8 @@ class TestConstruction:
             "count": 0,
             "recovered": False,
             "disclosed": False,
+            "destination_confidence": None,
+            "echo_required": False,
         }
 
     def test_state_keys_are_exactly_the_contract(self, booking):
@@ -54,6 +56,8 @@ class TestConstruction:
             "count",
             "recovered",
             "disclosed",
+            "destination_confidence",
+            "echo_required",
         }
 
     def test_rejects_blank_db_path(self):

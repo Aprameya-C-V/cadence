@@ -71,6 +71,7 @@ def test_parse_details_is_public_and_matches_the_booking_parser():
         "destination": "Delhi",
         "day": "Monday",
         "passengers": 2,
+        "destination_confidence": 1.0,
     }
 
 
@@ -111,3 +112,57 @@ def test_lexicon_does_not_bypass_the_receipt_gate():
         session.interrupt()
         session.ack()
         assert session.state()["count"] == 0
+
+
+def test_echo_gate_demands_the_city_before_commit():
+    with Booking(lexicon=True, echo=True) as session:
+        reply = session.handle("book two seats to delly on monday")
+        assert "Say confirm, the city name and the seat count" in reply
+        session.ack()
+        assert session.state()["echo_required"] is True
+
+        reply = session.handle("confirm")
+        assert "Say confirm, the city name and the seat count" in reply
+        assert session.state()["count"] == 0
+
+        reply = session.handle("confirm Delhi")
+        assert "seat count" in reply
+        assert session.state()["count"] == 0
+
+        reply = session.handle("confirm Delhi two")
+        assert "Booked 2 seats to Delhi on Monday" in reply
+        assert session.state()["count"] == 1
+
+
+def test_echo_gate_treats_a_different_city_as_a_correction():
+    with Booking(lexicon=True, echo=True) as session:
+        session.handle("book two seats to delly on monday")
+        session.ack()
+        reply = session.handle("confirm Mumbai two")
+        assert "seats to Mumbai" in reply
+        assert session.state()["destination"] == "Mumbai"
+        assert session.state()["count"] == 0
+
+        session.ack()
+        reply = session.handle("confirm Mumbai two")
+        assert "Booked 2 seats to Mumbai on Monday" in reply
+        assert session.state()["count"] == 1
+
+
+def test_exact_alias_needs_no_echo():
+    with Booking(lexicon=True, echo=True) as session:
+        session.handle("book two seats to delhi on monday")
+        session.ack()
+        assert session.state()["echo_required"] is False
+        assert "Booked" in session.handle("confirm")
+        assert session.state()["count"] == 1
+
+
+def test_echo_gate_corrects_a_count_instead_of_committing_it():
+    with Booking(lexicon=True, echo=True) as session:
+        session.handle("book two seats to delly on monday")
+        session.ack()
+        reply = session.handle("confirm Delhi fifteen")
+        assert session.state()["passengers"] == 15
+        assert session.state()["count"] == 0
+        assert "seats to Delhi" in reply
