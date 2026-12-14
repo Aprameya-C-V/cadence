@@ -21,6 +21,21 @@ uv run --no-sync uvicorn cadence.api:app --host 127.0.0.1 --port 7860 --ws-max-q
 
 Open http://127.0.0.1:7860. Use headphones. Choose Voice or Text before connecting. Ask what time it is to call the India clock, then interrupt with another question. Export JSON downloads the last 500 non-partial events including text. The server keeps session history in memory. It does not save microphone audio. Browser playback callbacks acknowledge whole phrases and cannot establish what someone physically heard.
 
+## Results at a glance
+
+Local fixtures, generated speech, Apple M4 CPU. Every number below is measured in this repository; limits and failure cases are in the linked reports.
+
+| Result | Value | Report |
+|---|---|---|
+| Clean first-attempt booking completion | 12/150 to 111/150 with the phonetic lexicon | [StressBench](results/STRESS.md) |
+| Wrong transaction outcomes, 7,200 control paths | 6 to 0 with the restatement gate, completions kept | [Failures](results/FAILURES.md) |
+| Unauthorised writes with the receipt gate | 0 of 4,500 | [StressBench](results/STRESS.md) |
+| Held-out destinations and phrasings | 14/18 clean fields, 95% CI 0.61 to 0.94, 0 wrong | [Held-out](results/UNSEEN.md) |
+| Recognition cascade | raw 422/750 fields to 462/750, 1.97x recognition cost | [DSP selection](results/ADAPTIVE-DSP.md) |
+| Clean word error, streaming Zipformer | 22.6% before lexicon, 4.6% faster-whisper, 1.1 to 3.1% Gemini | [Engines](results/ENGINES.md) |
+| Stage latency | recognition p50 95 ms, agent 0.30 s, synthesis 1.05 s, first audio 1.36 s | [Latency](results/LATENCY.md) |
+| Second recogniser as verifier | not adopted: 0 disagreements, trades 12 correct for at most 1 wrong | [Second opinion](results/VERIFY.md) |
+
 ## Protocol
 
 GET /health returns enabled modes and session availability. GET /docs opens FastAPI documentation. Connect to /session over WebSocket with mode=local, strategy=adaptive, voice=0 and speculate=false by default. Other strategies are fixed and vad, and dsp=raw, spectral, wiener or cascade selects the filter chain. cascade runs raw and Wiener in parallel, decodes both and keeps the transcript that fills more booking slots, at about twice the recognition cost. Voice IDs are 0 and 1. In booking mode lexicon and echo default to true; echo=0 disables the city-and-count restatement, lexicon=0 disables the phonetic matcher. See the reservation lab below. Wait for ready, then send binary mono signed 16-bit little-endian PCM, 512 samples at 16 kHz per message. The modular runtime also accepts text, interrupt and ack messages. Each audio event carries base64 PCM, rate, turn and seq. Send an acknowledgement only after the corresponding audio buffer has finished. Session timestamps are milliseconds since connection. The endpoint event's ms is a selected silence threshold. Agent and audio ms measure model wait and synthesis respectively.
