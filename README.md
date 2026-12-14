@@ -1,14 +1,48 @@
----
-title: Cadence
-sdk: docker
-app_port: 7860
----
+<div align="center">
 
 # Cadence
 
-A local-first, full-duplex voice agent runtime that runs entirely on CPU with no API key. It exists to test two ideas: end a turn sooner without cutting the speaker off, and never act on something the caller has not heard and confirmed.
+**A local-first, full-duplex voice agent runtime.** Runs on CPU with local models and needs no API key.
+
+[![CI](https://github.com/Aprameya-C-V/cadence/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Aprameya-C-V/cadence/actions/workflows/test.yml)
+[![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![uv](https://img.shields.io/badge/managed%20with-uv-DE5FE9)](pyproject.toml)
+[![Tests](https://img.shields.io/badge/tests-326%20passing-brightgreen)](tests/)
+[![Inference](https://img.shields.io/badge/inference-CPU%20only-orange)](docs/architecture.md)
+[![API key](https://img.shields.io/badge/API%20key-not%20required-blue)](#quick-start)
+[![Status](https://img.shields.io/badge/status-research%20prototype-yellow)](docs/report.md)
+
+</div>
+
+> **Two ideas drive Cadence:** end a turn sooner without cutting the speaker off, and never act on something the caller has not heard and confirmed.
 
 All numbers below are measured on generated speech on an Apple M4 (16 GB, CPU only), not on human speakers. The full technical report is in [docs/report.md](docs/report.md).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Microphone<br/>16 kHz PCM] --> B[High-pass / Wiener / Spectral]
+    B --> C[Silero VAD + streaming Zipformer]
+    C --> D{Endpoint strategy}
+    D --> E[Qwen 2.5 0.5B / Gemini / Groq]
+    E --> F[Kokoro TTS, phrase by phrase]
+    F --> G[Playback with phrase receipts]
+    G -. receipt .-> H[Transaction gate]
+    H --> I[(SQLite commit)]
+```
+
+```mermaid
+stateDiagram-v2
+    [*] --> Collecting
+    Collecting --> Reviewing: readback generated
+    Reviewing --> Ready: playback receipt
+    Ready --> Confirmed: confirmation bound to the draft version
+    Ready --> Reviewing: correction, new readback or interrupt
+    Confirmed --> [*]: one row, idempotent by key
+```
+
+The modular pipeline is where Cadence's behaviour lives, because every stage is observable and cancellable. A native Gemini Live path is also available as a thin relay. More detail in [docs/architecture.md](docs/architecture.md).
 
 ## Results at a glance
 
@@ -176,7 +210,22 @@ Benchmark reports: [StressBench](results/STRESS.md), [Failures](results/FAILURES
 
 The Dockerfile builds the playground and runtime for CPU only. `docker compose up --build` runs it locally. Creating a new personal Docker Space needs Hugging Face PRO even on CPU Basic, and no hosted deployment is required for the demo.
 
-For an eligible personal Hugging Face Docker Space: root Dockerfile, CPU Basic, port 7860, `MAX_SESSIONS=1`, and `CADENCE_ORIGINS` set to comma-separated HTTPS origins including the Pages frontend and the Space origin. For Cloudflare Pages: root `playground`, `npm run build`, output `dist`, Node 24, `VITE_API_URL` set to the Space origin. Validate WebSocket upgrade, speech latency, cold starts and microphone permissions before publishing. The container and hosted path are unverified.
+<details>
+<summary>Hugging Face Docker Space and Cloudflare Pages notes</summary>
+
+For an eligible personal Hugging Face Docker Space, the Space README needs this frontmatter block at the very top, then CPU Basic, port 7860 and `MAX_SESSIONS=1`:
+
+```yaml
+---
+title: Cadence
+sdk: docker
+app_port: 7860
+---
+```
+
+Set `CADENCE_ORIGINS` to comma-separated HTTPS origins including the Pages frontend and the Space origin. For Cloudflare Pages: root `playground`, `npm run build`, output `dist`, Node 24, `VITE_API_URL` set to the Space origin. Validate WebSocket upgrade, speech latency, cold starts and microphone permissions before publishing. The container and hosted path are unverified.
+
+</details>
 
 ## Limits
 
