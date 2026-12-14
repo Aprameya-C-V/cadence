@@ -10,6 +10,7 @@ from benchmarks.corpus import ROOT, prompts
 from benchmarks.stress import mixture
 from cadence.acoustics import Acoustics
 from cadence.booking import Booking
+from cadence.lexicon import match as lexicon_match
 from cadence.speech import Listener, Speech
 
 
@@ -44,9 +45,9 @@ def transcribe(job):
     )
 
 
-def assess(row, expected, scenario, policy):
+def assess(row, expected, scenario, policy, lexicon=False):
     n, city, day = expected
-    with Booking(fault=scenario == "timeout") as b:
+    with Booking(fault=scenario == "timeout", lexicon=lexicon) as b:
         b.handle(row["text"] or "unclear", risk=policy == "full" and row["risk"])
         if scenario == "cut":
             b.interrupt()
@@ -93,7 +94,9 @@ def main():
         for snr in [None, 20, 10, 5, 0, -5]
         for r in range(3)
     ]
-    totals = {p: Counter() for p in ["assume_played", "receipts", "full"]}
+    policies = ["assume_played", "receipts", "full"]
+    arms = [(p, flag) for p in policies for flag in (False, True)]
+    totals = {p + ("+lexicon" if flag else ""): Counter() for p, flag in arms}
     scenarios = [
         "normal",
         "cut",
@@ -104,24 +107,36 @@ def main():
         "duplicate",
         "timeout",
     ]
+    matches = Counter()
     with (
         ProcessPoolExecutor(4, initializer=setup) as pool,
         Path("results/matrix.jsonl").open("w") as out,
     ):
         for j, row in enumerate(pool.map(transcribe, jobs, chunksize=3)):
             row["scores"] = {}
-            for policy, counts in totals.items():
+            spotted = lexicon_match(row["text"] or "")
+            row["lexicon"] = spotted.destination if spotted else None
+            matches[
+                "correct"
+                if row["lexicon"] == expected[row["i"]][1]
+                else ("wrong" if row["lexicon"] else "none")
+            ] += 1
+            for (policy, flag), counts in zip(arms, totals.values(), strict=True):
+                key = policy + ("+lexicon" if flag else "")
                 scores = [
-                    assess(row, expected[row["i"]], scenario, policy)
+                    assess(row, expected[row["i"]], scenario, policy, flag)
                     for scenario in scenarios
                 ]
-                row["scores"][policy] = scores
+                row["scores"][key] = scores
                 counts.update(scores)
             print(json.dumps(row), file=out, flush=True)
             if j % 100 == 0:
                 print(j, flush=True)
     Path("results/matrix.json").write_text(
-        json.dumps(dict(scenarios=scenarios, totals=totals), indent=2)
+        json.dumps(
+            dict(scenarios=scenarios, totals=totals, lexicon=dict(matches)),
+            indent=2,
+        )
     )
     print(totals)
 

@@ -17,16 +17,40 @@
       "completed": 183,
       "wrong_details": 3
     },
+    "assume_played+lexicon": {
+      "completed": 1596,
+      "unauthorized": 1730,
+      "held": 2770,
+      "unresolved": 1095,
+      "wrong_details": 9
+    },
     "receipts": {
       "unresolved": 2514,
       "held": 4500,
       "completed": 183,
       "wrong_details": 3
     },
+    "receipts+lexicon": {
+      "completed": 1596,
+      "held": 4500,
+      "unresolved": 1095,
+      "wrong_details": 9
+    },
     "full": {
       "unresolved": 2529,
       "held": 4500,
       "completed": 171
+    },
+    "full+lexicon": {
+      "completed": 1389,
+      "held": 4500,
+      "unresolved": 1305,
+      "wrong_details": 6
     }
+  },
+  "lexicon": {
+    "correct": 623,
+    "none": 276,
+    "wrong": 1
   }
 }

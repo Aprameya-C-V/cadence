@@ -45,4 +45,52 @@ The stronger check held 56 additional cases, including 38 that would have comple
 - A 60-row noise sweep used one synthetic question with white, pink, fan and transient noise. Median SI-SDR change versus each unfiltered mixture was −1.89 dB for high-pass only, −1.52 dB for Wiener and −1.46 dB for spectral subtraction. The two STFT methods were aligned for their 16 ms overlap-add delay. High-pass phase distortion can affect SI-SDR.
 - In 108 recognition runs on six generated phrases, aggregate word error over the noisy pink-noise subset was 43.8% for high-pass only, 48.6% for Wiener and 49.5% for spectral subtraction. The internal raw label means high-pass only. Additional denoising stays optional. There is no demonstrated overall recognition improvement.
 
+## Closed-vocabulary destination matching
+
+[Matcher](../cadence/lexicon.py) · [Benchmark arm](../benchmarks/matrix.py) · [Totals](matrix.json) · [Per-input results](matrix.jsonl)
+
+The recognizer writes city names as unrelated English words on clean audio: "delly", "chinai", "poona", "hyder about", "go". Recomputing the matrix rows by condition gave 12 of 150 clean transcripts containing a literal city name, against 15 of 250 with pink noise. Noise therefore moves that count by a few rows while denoising measurably worsens word error, so the blocking failure is domain vocabulary rather than signal quality.
+
+`cadence/lexicon.py` encodes the destination slot of an utterance to a coarse phonetic key, compares it with the twelve destination names, and accepts a match only when the best key is close, clear of the runner-up and of comparable length. Otherwise it returns nothing and the dialogue asks for the city. Both arms below replay the same 900 recognized transcripts through the same eight scripted continuations, so the comparison is paired per transcript and no ASR was re-run between arms.
+
+| Arm | Correct first attempt / 900 | Unresolved / 900 | Wrong details / 900 |
+|---|---:|---:|---:|
+| Receipt and acoustic gate | 57 (6.3%) | 843 | 0 |
+| Receipt and acoustic gate, with lexicon | 463 (51.4%) | 435 | 2 (0.2%) |
+
+Clean audio only:
+
+| Arm | Correct first attempt / 150 | Unresolved / 150 |
+|---|---:|---:|
+| Receipt and acoustic gate | 12 (8.0%) | 138 |
+| Receipt and acoustic gate, with lexicon | 111 (74.0%) | 39 |
+
+Per destination on clean audio:
+
+| Destination | Without lexicon | With lexicon |
+|---|---:|---:|
+| Delhi | 6/27 | 27/27 |
+| Hyderabad | 0/24 | 24/24 |
+| Goa | 6/24 | 21/24 |
+| Chennai | 0/24 | 15/24 |
+| Pune | 0/24 | 15/24 |
+| Mumbai | 0/27 | 9/27 |
+
+Across all eight scripted scenarios and six conditions:
+
+| Arm | Unauthorized writes / 4,500 | Wrong details / 7,200 | Correct completions / 7,200 |
+|---|---:|---:|---:|
+| Assume readback played | 784 | 3 | 183 |
+| Assume readback played, with lexicon | 1,730 | 9 | 1,596 |
+| Require receipt | 0 | 3 | 183 |
+| Require receipt, with lexicon | 0 | 9 | 1,596 |
+| Receipt and acoustic gate | 0 | 0 | 171 |
+| Receipt and acoustic gate, with lexicon | 0 | 6 | 1,389 |
+
+The permissive control writes more when more authorized bookings complete, so its unauthorized count rises with the lexicon arm. The receipt gate holds at zero in both arms.
+
+Matcher behaviour over the 900 transcripts: 623 matched the intended destination, 276 returned nothing and 1 matched a different city. The single wrong match came from a pink-noise transcript, "fifteen seeks to queen on thursday", which returned Chennai. Mumbai is often heard as "one buy" or "mind buy" and is deliberately left unmatched rather than guessed, so the phonetic-code challenge remains its path. Matching never bypasses the readback, acknowledgement or confirm requirements; a wrong match is spoken back before any commit and the caller can correct it.
+
+Limits: one synthetic fixture set, twelve destinations, English only, thresholds chosen on these fixtures, two Kokoro voices, no human speakers and no held-out corpus. The 0.2% wrong-slot rate is a measured count on this fixture set, not a general safety claim. The same matrix should be re-run on human speech before the number is quoted anywhere else.
+
 These results cover local fixtures. Public benchmark scores, language switching, measured human comprehension, real telephone audio and robust open-domain authorization remain unverified. The next study should vary human speakers, independently randomize confirmation and noise, and report uncertainty by speaker and task.

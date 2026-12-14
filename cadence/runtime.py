@@ -33,6 +33,7 @@ class Session:
         booking=False,
         fault=False,
         dsp="raw",
+        lexicon=True,
     ):
         self.speech, self.brain, self.emit = speech, brain, emit
         self.prosody = strategy == "prosody"
@@ -44,7 +45,7 @@ class Session:
         if booking:
             from .booking import Booking
 
-            self.booking = Booking(fault=fault)
+            self.booking = Booking(fault=fault, lexicon=lexicon)
             speculate = False
         self.playback = Playback()
         self.history = deque(maxlen=5)

@@ -1,0 +1,94 @@
+"""Closed-vocabulary destination matcher and its dialogue integration."""
+
+import pytest
+
+from cadence.booking import Booking
+from cadence.lexicon import DESTINATIONS, match, phone_code, similarity
+
+
+@pytest.mark.parametrize(
+    ("utterance", "expected"),
+    [
+        ("book two seats to delly on monday", "Delhi"),
+        ("book fifty seats to chinai on thursday", "Chennai"),
+        ("book too seats to poona on saturday", "Pune"),
+        ("the book eight seats to hyder about on friday", "Hyderabad"),
+        ("book fifteen seats to goa on wednesday", "Goa"),
+        ("book fifteen seats to go on wednesday", "Goa"),
+        ("actually mumbai", "Mumbai"),
+        ("mumbi", "Mumbai"),
+        ("book two seats to pune on friday", "Pune"),
+    ],
+)
+def test_recovers_city_variants(utterance, expected):
+    spotted = match(utterance)
+    assert spotted is not None
+    assert spotted.destination == expected
+
+
+@pytest.mark.parametrize(
+    "utterance",
+    [
+        "book three seats to one buy on tuesday",
+        "book three seats to mind buy on tuesday",
+        "yeah",
+        "go ahead",
+        "what too seeks to mind for him",
+        "book two seats to 806 on monday",
+        "",
+    ],
+)
+def test_returns_none_instead_of_guessing(utterance):
+    assert match(utterance) is None
+
+
+def test_does_not_take_a_weekday_or_count_as_a_city():
+    assert match("book two seats to monday on friday") is None
+    assert match("fifteen") is None
+
+
+def test_phone_code_folds_spelling_variants():
+    assert phone_code("delly") == phone_code("delhi")
+    assert phone_code("poona") == phone_code("pune")
+    assert phone_code("chinai") == phone_code("chennai")
+    assert similarity("", "abc") == 0.0
+    assert similarity("kAn", "kAn") == 1.0
+
+
+def test_destination_pool_is_the_booking_pool():
+    from cadence.booking import DESTINATIONS as BOOKING
+
+    assert DESTINATIONS == BOOKING
+
+
+def test_booking_with_lexicon_commits_a_misheard_city():
+    with Booking(lexicon=True) as session:
+        session.handle("book two seats to delly on monday")
+        assert session.state()["destination"] == "Delhi"
+        session.ack()
+        reply = session.handle("confirm")
+        assert "Booked 2 seats to Delhi on Monday" in reply
+        assert session.state()["count"] == 1
+
+
+def test_booking_without_lexicon_still_asks_for_the_city():
+    with Booking() as session:
+        reply = session.handle("book two seats to delly on monday")
+        assert "Which city" in reply
+        assert session.state()["destination"] is None
+
+
+def test_exact_alias_still_wins_over_the_matcher():
+    with Booking(lexicon=True) as session:
+        session.handle("book two seats to bombay on monday")
+        assert session.state()["destination"] == "Mumbai"
+
+
+def test_lexicon_does_not_bypass_the_receipt_gate():
+    with Booking(lexicon=True) as session:
+        session.handle("book two seats to delly on monday")
+        session.handle("confirm")
+        assert session.state()["count"] == 0
+        session.interrupt()
+        session.ack()
+        assert session.state()["count"] == 0

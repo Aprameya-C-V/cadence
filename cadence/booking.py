@@ -9,7 +9,7 @@ effect is one row per confirmed booking in a local SQLite file.
 
 Public API (exact)::
 
-    Booking(db_path=":memory:", session_id="default", fault=False)
+    Booking(db_path=":memory:", session_id="default", fault=False, lexicon=False)
     .handle(text: str, risk: bool = False) -> str
     .state() -> dict
     .ack() -> bool
@@ -35,6 +35,13 @@ Status lifecycle::
     ready       -> readback acknowledged, explicit confirm still required
     confirmed   -> one row committed (idempotent per session/version/key)
     cancelled   -> draft abandoned before any commit
+
+The optional ``lexicon`` flag adds the closed-vocabulary phonetic destination
+matcher from :mod:`cadence.lexicon` behind the alias tables. It only fills a
+destination the aliases missed. The runtime enables it for the browser lab; the
+default here stays off so the baseline stays reproducible. A wrong match remains
+possible on corrupted transcripts, so the spoken readback is still the only
+defence and is not bypassed.
 
 Commit gate: details complete, ``disclosed`` for the current version, ``ack()``
 for the current version, then an explicit confirm utterance.  Correcting a
@@ -74,6 +81,8 @@ import hashlib
 import re
 import sqlite3
 from datetime import datetime, timezone
+
+from cadence.lexicon import match as lexicon_match
 
 __all__ = ["Booking", "DAY_NAMES", "DESTINATIONS", "MAX_PASSENGERS", "MIN_PASSENGERS"]
 
@@ -262,8 +271,13 @@ def _parse_count(tokens: list[str]) -> int | None:
     return None
 
 
-def _parse(text: str) -> dict[str, object]:
-    """Extract whatever booking details the utterance carries."""
+def _parse(text: str, lexicon: bool = False) -> dict[str, object]:
+    """Extract whatever booking details the utterance carries.
+
+    The optional lexicon flag adds the closed-vocabulary phonetic slot matcher
+    from cadence.lexicon. It only fills a destination the alias tables missed, so
+    the default behaviour is unchanged.
+    """
     tokens = _TOKEN_RE.findall(_normalize(text))
     fields: dict[str, object] = {}
     if text in CITY_CODES:
@@ -279,6 +293,10 @@ def _parse(text: str) -> dict[str, object]:
             if token in _DEST_ALIASES:
                 fields["destination"] = _DEST_ALIASES[token]
                 break
+    if "destination" not in fields and lexicon:
+        spotted = lexicon_match(text)
+        if spotted is not None:
+            fields["destination"] = spotted.destination
 
     for token in tokens:
         if token in _DAY_ALIASES:
@@ -305,6 +323,7 @@ class Booking:
         db_path: str = ":memory:",
         session_id: str = "default",
         fault: bool = False,
+        lexicon: bool = False,
     ) -> None:
         if not isinstance(db_path, str) or not db_path.strip():
             raise ValueError("db_path must be a non-empty str")
@@ -312,6 +331,7 @@ class Booking:
             raise ValueError("session_id must be a non-empty str")
         self._session = session_id.strip()
         self._fault = bool(fault)
+        self._lexicon = bool(lexicon)
         self._conn: sqlite3.Connection | None = sqlite3.connect(db_path)
         self._conn.row_factory = sqlite3.Row
         with self._conn:
@@ -487,7 +507,7 @@ class Booking:
             return self._readback() if self._complete() else self._missing()
 
         if self._risk_pending:
-            fields = _parse(utterance)
+            fields = _parse(utterance, self._lexicon)
             if "destination" not in fields or "passengers" not in fields:
                 return "I still need the destination and the seat count repeated."
             self._risk_pending = False
@@ -496,7 +516,7 @@ class Booking:
             return self._apply(fields)
 
         if self._status == "cancelled":
-            fields = _parse(utterance)
+            fields = _parse(utterance, self._lexicon)
             if not fields:
                 return "Cancelled. Nothing was booked."
             self._reset_draft()
@@ -505,7 +525,7 @@ class Booking:
         if utterance in _CONFIRM:
             return self._try_commit()
 
-        fields = _parse(utterance)
+        fields = _parse(utterance, self._lexicon)
         if not fields:
             return f"Sorry, I did not catch that. {self._prompt()}"
         return self._apply(fields)
