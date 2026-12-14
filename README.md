@@ -6,11 +6,31 @@ app_port: 7860
 
 # Cadence
 
-A local-first, full-duplex voice playground and Python runtime. The working path runs English speech through Silero VAD, streaming Zipformer, Qwen 2.5 0.5B and Kokoro on the server. It needs no API key. The default model is small and can give incorrect answers.
+A local-first, full-duplex voice agent runtime that runs entirely on CPU with no API key. It exists to test two ideas: end a turn sooner without cutting the speaker off, and never act on something the caller has not heard and confirmed.
 
-## Run on a Mac
+All numbers below are measured on generated speech on an Apple M4 (16 GB, CPU only), not on human speakers. The full technical report is in [docs/report.md](docs/report.md).
 
-Install uv, Node 24 or newer, FFmpeg and the Xcode command-line tools. Run from the repository root. The first sync may compile llama.cpp. The model installer downloads about 1.1 GB before extraction and checks the downloaded files against SHA-256 digests. Model licenses are separate from the source code.
+## Results at a glance
+
+| Result | Value | Report |
+|---|---|---|
+| EOT-Bench English, delay at 5% false cutoffs | learned 1373 ms, rules 1569 ms, silence only 1600 ms, best published 810 ms | [Report](docs/report.md) |
+| SmartTurn CPU plus Cadence features (`strategy=fused`) | 1372 ms alone, 1346 ms refit control, 1180 ms with features | [Report](docs/report.md) |
+| Interruption handling on generated speech | backchannel false stops 10/10 to 0/10, real interruptions 9/10 | [Report](docs/report.md) |
+| Schema-declared tools under injected faults | gated 0 unauthorised and 0 duplicate commits, 24/24 completions | [Tools](results/TOOLS.md) |
+| Clean first-attempt booking completion | 12/150 to 111/150 with the phonetic lexicon | [StressBench](results/STRESS.md) |
+| Wrong outcomes across 7,200 booking control paths | 6 to 0 with the restatement gate, completions kept | [Failures](results/FAILURES.md) |
+| Unauthorised writes with the receipt gate | 0 of 4,500 | [StressBench](results/STRESS.md) |
+| Held-out destinations and phrasings | 14/18 clean fields, 95% CI 0.61 to 0.94, 0 wrong | [Held-out](results/UNSEEN.md) |
+| Recognition cascade (`dsp=cascade`) | raw 422/750 fields to 462/750, 1.97x recognition cost | [DSP selection](results/ADAPTIVE-DSP.md) |
+| Clean word error | Zipformer 22.6%, faster-whisper 4.6%, Gemini 1.1 to 3.1% | [Engines](results/ENGINES.md) |
+| Second recogniser as verifier | not adopted: 0 disagreements, would trade 12 correct for at most 1 wrong | [Second opinion](results/VERIFY.md) |
+
+What did not work is kept in the reports too: noise suppression hurt recognition on its own, the second recogniser never disagreed, and splitting replies into smaller synthesis chunks did not move first audio.
+
+## Quick start
+
+You need `uv`, Node 24 or newer, FFmpeg and the Xcode command-line tools. The first sync may compile `llama.cpp`. The model installer downloads about 1.1 GB (VAD, streaming Zipformer, Kokoro, Qwen GGUF, SmartTurn) and checks each file against its SHA-256 digest.
 
 ```sh
 uv sync --frozen --extra local --python 3.12
@@ -19,29 +39,24 @@ uv run --no-sync python scripts/models.py
 uv run --no-sync uvicorn cadence.api:app --host 127.0.0.1 --port 7860 --ws-max-queue 16 --ws-max-size 8192
 ```
 
-Open http://127.0.0.1:7860. Use headphones. Choose Voice or Text before connecting. Ask what time it is to call the India clock, then interrupt with another question. Export JSON downloads the last 500 non-partial events including text. The server keeps session history in memory. It does not save microphone audio. Browser playback callbacks acknowledge whole phrases and cannot establish what someone physically heard.
+Open http://127.0.0.1:7860 and use headphones. Choose Voice or Text before connecting. Ask what time it is to call the India clock, then interrupt with another question. Export JSON downloads the last 500 non-partial events including text. The server keeps session history in memory and does not save microphone audio. A playback callback acknowledges a phrase buffer; it cannot prove that a person heard it.
 
-## Results at a glance
+## What is in the build
 
-Local fixtures, generated speech, Apple M4 CPU. Every number below is measured in this repository; limits and failure cases are in the linked reports.
+| Area | Capabilities |
+|---|---|
+| Voice loop | High-pass or optional Wiener / spectral front end, Silero VAD, streaming Zipformer, Qwen 2.5 0.5B, Kokoro synthesis in two voices |
+| Endpointing | `learned` (default), `fused` (SmartTurn CPU plus Cadence features), `adaptive`, `prosody`, `vad`, `fixed` |
+| Barge-in | Playback pauses on speech and resumes for acknowledgements or noise; stop rules separate real interruptions from backchannels |
+| Speculation | Drafts a reply during silence and drops it if the caller continues (off by default) |
+| Transactions | Playback-gated reservation sandbox, schema-declared tools with the same safeguards, MCP adapter |
+| Transports | WebSocket `/session`, WebRTC `/webrtc/offer`, Python SDK |
+| Observability | `/metrics` Prometheus counters, `/benchmarks` saved results, playground Benchmarks tab and session performance strip |
+| Optional providers | Gemini Flash and Groq text, Gemini Live native relay (private server only) |
 
-| Result | Value | Report |
-|---|---|---|
-| EOT-Bench English, delay at 5% false cutoffs | learned 1373 ms, rules 1569 ms, silence only 1600 ms, best published 810 ms | [Report](docs/report.md) |
-| SmartTurn CPU plus Cadence features (`strategy=fused`), EOT-Bench delay at 5% cutoffs | 1372 ms alone, 1346 ms refit control, 1180 ms with features; best published 810 ms | [Report](docs/report.md) |
-| Interruption handling on generated speech | backchannel false stops 10/10 to 0/10, real interruptions 9/10 | [Report](docs/report.md) |
-| Schema-declared tools under injected faults | gated 0 unauthorised and 0 duplicate commits, 24/24 completions | [Tools](results/TOOLS.md) |
-| Clean first-attempt booking completion | 12/150 to 111/150 with the phonetic lexicon | [StressBench](results/STRESS.md) |
-| Wrong transaction outcomes, 7,200 control paths | 6 to 0 with the restatement gate, completions kept | [Failures](results/FAILURES.md) |
-| Unauthorised writes with the receipt gate | 0 of 4,500 | [StressBench](results/STRESS.md) |
-| Held-out destinations and phrasings | 14/18 clean fields, 95% CI 0.61 to 0.94, 0 wrong | [Held-out](results/UNSEEN.md) |
-| Recognition cascade | raw 422/750 fields to 462/750, 1.97x recognition cost | [DSP selection](results/ADAPTIVE-DSP.md) |
-| Clean word error, streaming Zipformer | 22.6% before lexicon, 4.6% faster-whisper, 1.1 to 3.1% Gemini | [Engines](results/ENGINES.md) |
-| Second recogniser as verifier | not adopted: 0 disagreements, trades 12 correct for at most 1 wrong | [Second opinion](results/VERIFY.md) |
+## Interfaces
 
-## Protocol
-
-GET /health returns enabled modes and session availability. GET /docs opens FastAPI documentation. Connect to /session over WebSocket with mode=local, strategy=adaptive, voice=0 and speculate=false by default. Other strategies are learned (the playground default), fused (needs `--extra smartturn` and the model from scripts/models.py), fixed and vad, and dsp=raw, spectral, wiener or cascade selects the filter chain. cascade runs raw and Wiener in parallel, decodes both and keeps the transcript that fills more booking slots, at about twice the recognition cost. Voice IDs are 0 and 1. In booking mode lexicon and echo default to true; echo=0 disables the city-and-count restatement, lexicon=0 disables the phonetic matcher. See the reservation lab below. Wait for ready, then send binary mono signed 16-bit little-endian PCM, 512 samples at 16 kHz per message. The modular runtime also accepts text, interrupt and ack messages. Each audio event carries base64 PCM, rate, turn and seq. Send an acknowledgement only after the corresponding audio buffer has finished. Session timestamps are milliseconds since connection. The endpoint event's ms is a selected silence threshold. Agent and audio ms measure model wait and synthesis respectively.
+### Python SDK
 
 ```python
 import asyncio
@@ -59,80 +74,135 @@ async def example():
 asyncio.run(example())
 ```
 
-For a playback client, call await client.send("ack", turn=event["turn"], seq=event["seq"]) on completion. See playground/audio.ts for scheduling, queue flush and echo cancellation. Use client.audio(pcm) for real-time input.
+For a playback client, call `await client.send("ack", turn=event["turn"], seq=event["seq"])` after the audio buffer finishes playing. Use `client.audio(pcm)` for real-time input of 512 signed 16-bit samples.
 
-## Other interfaces
+### WebSocket
 
-WebRTC: install with `--extra webrtc`, then POST an SDP offer to /webrtc/offer. Events use a data channel and agent audio a track. MCP: install with `--extra mcp`; `cadence.mcp.MCPClient` exposes a stdio server's tools through `cadence.tools.ToolExecutor`. It is a Python API and is not yet called from the voice conversation. GET /metrics returns Prometheus counters and GET /benchmarks the saved results shown in the playground's Benchmarks tab. See [architecture](docs/architecture.md).
+Connect to `/session` with query parameters:
 
-## Verification
+| Parameter | Default | Meaning |
+|---|---|---|
+| `mode` | `local` | `local`, `booking`, `flash`, `groq`, `native` |
+| `strategy` | `adaptive` | `learned`, `fused`, `adaptive`, `prosody`, `vad`, `fixed` |
+| `dsp` | `raw` | `raw`, `wiener`, `spectral`, `cascade` (raw and Wiener decoded in parallel) |
+| `voice` | `0` | `0` or `1` |
+| `speculate` | `false` | draft replies during silence |
+| `tune` | `false` | session configuration assistant |
+| `fault` | `false` | inject a timeout after commit in booking mode |
+| `lexicon` | `true` | phonetic destination matcher in booking mode |
+| `echo` | `true` | city and seat count restatement in booking mode |
 
-```sh
-uv run --no-sync pytest -q
-uv run --no-sync ruff check cadence scripts tests benchmarks
-uv run --no-sync playwright install chromium
-# Start the server in a second terminal before running the next commands
-uv run --no-sync python -m scripts.browser
-uv run --no-sync python -m benchmarks.barge
-uv run --no-sync python -m benchmarks.run
-```
+Wait for `ready`, then send binary mono signed 16-bit little-endian PCM, 512 samples at 16 kHz per message. JSON messages are `text`, `interrupt` and `ack`. Each audio event carries base64 PCM, rate, turn and seq. Session timestamps are milliseconds since connection; the `endpoint` event reports the chosen silence threshold, and `agent` and `audio` events report model wait and synthesis time. `dsp=cascade` adds a `dsp` event with the chosen front end, both transcripts and both confidence scores.
 
-The browser test generates a spoken fixture, uses Chromium's file-backed microphone and saves a local recording and returned audio under evidence/. The replay scripts require that fixture. Unit tests use no live provider. See [measurements](results/README.md) for the initial observations.
+`/health` lists enabled modes and availability, `/docs` opens the FastAPI reference, and `/benchmarks` returns the saved results.
 
-## Hosting
+### Other interfaces
 
-The Dockerfile builds the same playground and runtime. Use docker compose up --build for a local container. Creating a new personal Docker Space requires HF PRO even on CPU Basic. No hosted deployment is required for the demo. For an eligible personal Hugging Face Docker Space use the root Dockerfile, CPU Basic, port 7860, MAX_SESSIONS=1 and CADENCE_ORIGINS set to a comma-separated list of allowed HTTPS origins, including the Pages frontend and the Space origin. No trailing slashes. For Cloudflare Pages use playground as root, npm run build, dist, Node 24 and VITE_API_URL set to the HTTPS Space origin. Validate WebSocket upgrade, speech latency, cold starts and microphone permissions before publishing. The container and hosted path are unverified.
+- **WebRTC**: install with `--extra webrtc`, POST an SDP offer to `/webrtc/offer`. Events use a data channel and agent audio a track.
+- **MCP**: install with `--extra mcp`. `cadence.mcp.MCPClient` exposes a stdio server's tools through `cadence.tools.ToolExecutor`. It is a Python API and not yet called from the voice conversation.
+- **Fused endpointing**: install with `--extra smartturn` and the model from `scripts/models.py`.
 
-Keep the public instance keyless. A private server may set GEMINI_API_KEY to expose flash and native. Defaults are FLASH_MODEL gemini-3.8-flash and LIVE_MODEL gemini-4-live; the native path connects with API version v1alpha because the Live endpoint answers 404 on v1beta for this key. Override either variable for other models. These optional modes send transcripts or audio to Google and may incur costs. Do not put keys in Vite variables. Origin checks, a five-minute deadline and a session cap do not provide authentication or spending protection.
+### Private providers
 
-## Release status
+Keep a public instance keyless. A private server can set `GEMINI_API_KEY` to enable Flash and native modes, and `GROQ_API_KEY` for Groq text generation. Run `zsh scripts/private.zsh` and visit http://127.0.0.1:7861; it asks for a hidden key when none is exported.
 
-This is a development build. The modular runtime uses English heuristics and phrase-level reconciliation, plus a closed-vocabulary phonetic destination matcher in booking mode that is measured in [StressBench](results/STRESS.md). Local generation and synthesis work on background threads. Cancellation drops stale results but may leave an active native calculation running. The clock tool is read-only. Gemini Live delegates endpointing and history to the provider; the native path was exercised with a personal key on gemini-4-live and is timed in [Engine comparison](results/ENGINES.md).
+| Variable | Default | Meaning |
+|---|---|---|
+| `GEMINI_API_KEY` | unset | enables Flash and native modes |
+| `FLASH_MODEL` | `gemini-3.8-flash` | text model for Flash mode |
+| `LIVE_MODEL` | `gemini-4-live` | native relay model (connects with API version v1alpha) |
+| `GROQ_API_KEY` | unset | enables Groq text mode |
+| `GROQ_MODEL` | `openai/gpt-oss-20b` | Groq model |
+| `MAX_SESSIONS` | `2` | concurrent session cap |
+| `CADENCE_ORIGINS` | localhost list | allowed HTTPS origins, comma separated |
+| `VITE_API_URL` | same origin | frontend to backend origin |
 
-Resumable sessions, multilingual validation, the tau-Voice and Voice Agent Bench benchmarks, voice-driven tool calling and a hosted deployment remain outside this build. No leaderboard or production readiness claim is made.
-
-## Experimental configuration assistant
-
-Run a local server and use the Python SDK with session(strategy="fixed", tune=True). Ask for a budget in milliseconds, say "compare both runs", "exclude speculation", "why", "confirm", "undo" or "resume". This is a deterministic command grammar over the two recorded local passes. In both-run mode it ranks the worst observed time per configuration. No performance guarantee follows from these samples. Changes are confined to the current session. Interrupting an outstanding spoken proposal clears it. The normal browser playground does not enable tuning mode by default.
-
-Run uv run --no-sync python -m benchmarks.revise against the local server to test stale confirmation handling with text input and real audio generation. The SDK deliberately withholds playback receipts.
-
-For a private provider test, run zsh scripts/private.zsh from this directory and visit http://127.0.0.1:7861. If no provider variable is exported, the script asks for a hidden Gemini key. GROQ_API_KEY enables optional Groq text generation with GROQ_MODEL defaulting to openai/gpt-oss-20b. No live hosted provider was tested. Stop the server with Ctrl-C.
+Provider modes send transcripts or audio to the provider and may incur cost. Never put keys in Vite variables.
 
 ## Reservation lab
 
-Choose **Reservation lab** in the Runtime menu, enable **Timeout after write**, and select Voice or Text. Try the following sequence.
+Choose **Reservation lab** in the Runtime menu, optionally enable **Timeout after write**, and select Voice or Text.
 
 1. Ask for fifteen seats to Delhi on Tuesday.
 2. Interrupt the readback and change it to Mumbai on Friday.
 3. Wait for Acknowledged, then say Confirm. Check the SQLite write count and timeout recovery.
 4. Repeat Confirm. The same reservation should still have one row.
 
-This is a deterministic English reservation sandbox. It has no flight inventory, prices, live airline API or payment processing. Each browser session uses a separate in-memory SQLite database. The Python Booking class can also use a local file for reconnect tests. A successful transaction reflects the database state. A playback receipt indicates the browser finished the scheduled audio buffer. It cannot prove comprehension. The state field disclosed means a readback was generated. The ready status requires a complete playback receipt.
+This is a deterministic English sandbox with no inventory, prices, airline API or payment. Each browser session uses an in-memory SQLite database; the Python `Booking` class can use a file for reconnect tests.
 
-Spoken city names are matched by sound inside the destination slot, so a transcript such as "delly" or "poona" still fills Delhi or Pune. The matcher refuses when the sound is ambiguous or short, in which case the agent asks which city, and it never bypasses the readback, acknowledgement or confirm requirements. Pass lexicon=0 on the session URL to compare against the alias-only parser. A destination that came from the matcher is conditional: the readback asks for the city and the seat count, a different city, count or weekday is applied as a correction, and any retraction word in the confirmation forces a fresh readback. Receipts, new readbacks and interruptions all clear an earlier restatement, and the requirement is restored after a reconnect. Pass echo=0 to disable that gate. Measured effect on the fixtures is in [StressBench](results/STRESS.md): clean first-attempt completion went from 12 of 150 to 111 of 150, with one wrong destination match in 900 transcripts.
+How the gate works:
 
-If the destination is still missing, try an airport code spoken using the phonetic alphabet. The supported codes are Delhi (Delta Echo Lima), Mumbai (Bravo Oscar Mike), Goa (Golf Oscar India), Hyderabad (Hotel Yankee Delta), Chennai (Mike Alpha Alpha) and Pune (Papa November Quebec). After a code, include the number and weekday in your confirmation, for example “Confirm fifteen Friday”. This English grammar accepts a single number word or digits for the challenge. Endpointing and acoustic risk are experimental heuristics. Choose Prosody + adaptive to add a pitch contour and risk adjustment. Browser echo cancellation remains on. The server always high-pass filters the signal and can additionally apply Wiener filtering or spectral subtraction. The LMS and NLMS echo experiments use synchronized reference files offline.
+- A write needs a generated readback, a playback receipt for that version, and an explicit confirmation bound to it. Changing a detail or interrupting invalidates the acknowledgement; a stale confirmation never commits.
+- Spoken city names are matched by sound inside the destination slot, so "delly" or "poona" still fill Delhi or Pune. The matcher refuses when the sound is ambiguous or short and asks which city instead.
+- A destination from the matcher is conditional: the readback asks for the city and the seat count. A different city, count or weekday is applied as a correction, and any retraction word forces a fresh readback. Receipts, new readbacks and interruptions clear an earlier restatement, and the requirement survives a reconnect.
+- If no city is recognised, an airport code spoken in the phonetic alphabet works: Delhi (Delta Echo Lima), Mumbai (Bravo Oscar Mike), Goa (Golf Oscar India), Hyderabad (Hotel Yankee Delta), Chennai (Mike Alpha Alpha), Pune (Papa November Quebec). After a code, confirm with the number and weekday, for example "Confirm fifteen Friday".
+- `lexicon=0` disables the matcher and `echo=0` disables the restatement gate on the session URL.
 
-### Reproduce the experiments
+## Reproduce the experiments
 
-Run the browser commands against localhost with the runtime up. The others run offline after installing the models. The generated fixtures and results are local and rerunning an experiment replaces its result files. Run benchmarks without a concurrent render for cleaner timing.
+Run browser-driven commands against a local server. Offline benchmarks need the models installed. Rerunning an experiment replaces its result file, and benchmarks run cleaner without a concurrent render.
 
 ```sh
+# Server up on 127.0.0.1:7860
 uv run --no-sync python -m scripts.browser
 uv run --no-sync python -m benchmarks.fixtures
 uv run --no-sync python -m benchmarks.voice
 uv run --no-sync python -m scripts.reservation_demo
 uv run --no-sync python -m scripts.film
-# Stop the local server here
+# Server can be stopped here
 uv run --no-sync python -m benchmarks.transactions
-uv run --no-sync python -m benchmarks.stress
-uv run --no-sync python -m benchmarks.recognition
-uv run --no-sync python -m benchmarks.adaptive_dsp
-uv run --no-sync --with faster-whisper python -m benchmarks.engines
-uv run --no-sync python -m benchmarks.corpus
 uv run --no-sync python -m benchmarks.matrix
 uv run --no-sync python -m benchmarks.repair
+uv run --no-sync python -m benchmarks.adaptive_dsp
+uv run --no-sync --with faster-whisper python -m benchmarks.engines
+uv run --no-sync python -m benchmarks.unseen
+uv run --no-sync python -m benchmarks.verify
+uv run --no-sync python -m benchmarks.latency
+uv run --no-sync python -m benchmarks.runtime_bench
+uv run --no-sync python -m benchmarks.invariants
+uv run --no-sync python -m benchmarks.rescore
 ```
 
-The recorded run is documented in [StressBench results](results/STRESS.md), the engine comparison is in [Engine comparison](results/ENGINES.md), the per-utterance DSP selection study is in [Recognition-aware DSP selection](results/ADAPTIVE-DSP.md), the held-out destination check is in [Held-out destinations](results/UNSEEN.md), the incorrect-commit investigation and restatement gate are in [Incorrect commits](results/FAILURES.md), stage latency is in [Latency](results/LATENCY.md), and the second-recogniser experiment is in [Second opinion](results/VERIFY.md). The lab-film directory contains the HyperFrames composition. After a new capture adjust its timings to the new trace before rendering. The video and generated model/audio assets are excluded from Git.
+Tests and lint:
+
+```sh
+uv run --no-sync pytest -q
+uv run --no-sync ruff check cadence scripts tests benchmarks
+```
+
+Benchmark reports: [StressBench](results/STRESS.md), [Failures](results/FAILURES.md), [Engines](results/ENGINES.md), [DSP selection](results/ADAPTIVE-DSP.md), [Held-out](results/UNSEEN.md), [Latency](results/LATENCY.md), [Second opinion](results/VERIFY.md), [Tools](results/TOOLS.md), and the [technical report](docs/report.md). EOT-Bench scripts are in `benchmarks/eot.py`, `benchmarks/eot_fusion.py` and `benchmarks/eot_smart.py`; their output is in `results/eot/`.
+
+## Hosting
+
+The Dockerfile builds the playground and runtime for CPU only. `docker compose up --build` runs it locally. Creating a new personal Docker Space needs Hugging Face PRO even on CPU Basic, and no hosted deployment is required for the demo.
+
+For an eligible personal Hugging Face Docker Space: root Dockerfile, CPU Basic, port 7860, `MAX_SESSIONS=1`, and `CADENCE_ORIGINS` set to comma-separated HTTPS origins including the Pages frontend and the Space origin. For Cloudflare Pages: root `playground`, `npm run build`, output `dist`, Node 24, `VITE_API_URL` set to the Space origin. Validate WebSocket upgrade, speech latency, cold starts and microphone permissions before publishing. The container and hosted path are unverified.
+
+## Limits
+
+- Development build. Recognition and the learned endpoint are English only; phrase-level playback receipts do not prove comprehension.
+- No authentication. Origin checks, a five-minute session deadline and a session cap are not spending protection.
+- Cancelling a reply drops its result, but a native inference call already running finishes in the background.
+- Persistence is one SQLite file per booking session, one process, no extra service.
+- Resumable sessions, multilingual validation, tau-Voice and Voice Agent Bench, voice-driven tool calling and a hosted deployment remain outside this build.
+- No production readiness or leaderboard claim is made.
+
+## Repository layout
+
+```text
+cadence/        runtime, speech, providers, booking, tools, MCP, WebRTC, metrics, SDK
+playground/     React + TypeScript UI (conversation, reservation lab, benchmarks)
+benchmarks/     measurement scripts and benchmark harnesses
+results/        saved measurements, reports and charts
+docs/           technical report and architecture notes
+scripts/        model installer, browser capture, demo and private server helpers
+tests/          unit and integration tests, no live provider needed
+demo/, lab-film/ HyperFrames composition sources for the demo videos
+Dockerfile      CPU-only container image
+```
+
+## More
+
+- [Technical report](docs/report.md)
+- [Architecture](docs/architecture.md)
+- [An earlier replay record](results/README.md)
