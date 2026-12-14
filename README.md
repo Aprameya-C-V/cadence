@@ -106,9 +106,10 @@ uv run --no-sync python -m scripts.film
 uv run --no-sync python -m benchmarks.transactions
 uv run --no-sync python -m benchmarks.stress
 uv run --no-sync python -m benchmarks.recognition
+uv run --no-sync --with faster-whisper python -m benchmarks.engines
 uv run --no-sync python -m benchmarks.corpus
 uv run --no-sync python -m benchmarks.matrix
 uv run --no-sync python -m benchmarks.repair
 ```
 
-The recorded run is documented in [StressBench results](results/STRESS.md). The lab-film directory contains the HyperFrames composition. After a new capture adjust its timings to the new trace before rendering. The video and generated model/audio assets are excluded from Git.
+The recorded run is documented in [StressBench results](results/STRESS.md), and the three-engine recognition comparison is in [Engine comparison](results/ENGINES.md). The lab-film directory contains the HyperFrames composition. After a new capture adjust its timings to the new trace before rendering. The video and generated model/audio assets are excluded from Git.

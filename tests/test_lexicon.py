@@ -55,6 +55,25 @@ def test_phone_code_folds_spelling_variants():
     assert similarity("kAn", "kAn") == 1.0
 
 
+def test_parse_details_is_public_and_matches_the_booking_parser():
+    from cadence.booking import parse_details
+
+    assert parse_details("book two seats to delhi on monday") == {
+        "destination": "Delhi",
+        "day": "Monday",
+        "passengers": 2,
+    }
+    assert parse_details("book two seats to delly on monday") == {
+        "day": "Monday",
+        "passengers": 2,
+    }
+    assert parse_details("book two seats to delly on monday", lexicon=True) == {
+        "destination": "Delhi",
+        "day": "Monday",
+        "passengers": 2,
+    }
+
+
 def test_destination_pool_is_the_booking_pool():
     from cadence.booking import DESTINATIONS as BOOKING
 

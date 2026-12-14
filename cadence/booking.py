@@ -84,7 +84,14 @@ from datetime import datetime, timezone
 
 from cadence.lexicon import match as lexicon_match
 
-__all__ = ["Booking", "DAY_NAMES", "DESTINATIONS", "MAX_PASSENGERS", "MIN_PASSENGERS"]
+__all__ = [
+    "Booking",
+    "DAY_NAMES",
+    "DESTINATIONS",
+    "MAX_PASSENGERS",
+    "MIN_PASSENGERS",
+    "parse_details",
+]
 
 MIN_PASSENGERS = 1
 MAX_PASSENGERS = 99
@@ -307,6 +314,11 @@ def _parse(text: str, lexicon: bool = False) -> dict[str, object]:
     if count is not None:
         fields["passengers"] = count
     return fields
+
+
+def parse_details(text: str, lexicon: bool = False) -> dict[str, object]:
+    """Expose the slot parser for benchmarks, without touching a session."""
+    return _parse(text, lexicon)
 
 
 def _join(labels: list[str]) -> str:
