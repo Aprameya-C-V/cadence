@@ -30,9 +30,22 @@ class Session:
         speculate=False,
         voice=0,
         tune=False,
+        booking=False,
+        fault=False,
+        dsp="raw",
     ):
         self.speech, self.brain, self.emit = speech, brain, emit
-        self.endpoint = Endpoint(strategy)
+        self.prosody = strategy == "prosody"
+        self.endpoint = Endpoint("adaptive" if self.prosody else strategy)
+        from .acoustics import Acoustics
+
+        self.acoustics = Acoustics(dsp)
+        self.booking = None
+        if booking:
+            from .booking import Booking
+
+            self.booking = Booking(fault=fault)
+            speculate = False
         self.playback = Playback()
         self.history = deque(maxlen=5)
         self.speculate = speculate
@@ -71,6 +84,8 @@ class Session:
     async def interrupt(self):
         if self.active:
             self.active = False
+            if self.booking:
+                self.booking.interrupt()
             if self.tuner and self.tuning:
                 self.tuner.pending = None
             if self.reply:
@@ -81,7 +96,7 @@ class Session:
             if self.reply:
                 await asyncio.gather(self.reply, return_exceptions=True)
 
-    async def commit(self, text):
+    async def commit(self, text, risk=False):
         await self.interrupt()
         self.turn += 1
         self.last_seq = self.acked = -1
@@ -97,13 +112,21 @@ class Session:
             await self.cancel_draft()
         messages = self.messages(text)
         self.history.append((self.turn, text))
-        self.reply = asyncio.create_task(self.respond(text, messages, draft))
+        self.reply = asyncio.create_task(self.respond(text, messages, draft, risk))
 
-    async def respond(self, text, messages, draft):
+    async def respond(self, text, messages, draft, risk=False):
         try:
             async with asyncio.timeout(35):
                 start = time.monotonic()
-                if self.tuner and (
+                if self.booking:
+                    result = self.booking.handle(text, risk=risk)
+                    await self.emit(
+                        "tool",
+                        text="Reservation",
+                        state=self.booking.state(),
+                        risk=risk,
+                    )
+                elif self.tuner and (
                     self.tuning
                     or text.lower().strip(" .?!")
                     in ("tune", "undo", "roll back", "current settings", "confirm")
@@ -165,7 +188,7 @@ class Session:
                     )
                 self.done = True
                 if self.acked == self.last_seq:
-                    self.active = False
+                    await self.finish_playback()
                 await self.emit("complete", turn=self.turn)
         except Exception as exc:  # noqa: BLE001 - isolate provider failures per session
             if self.tuner:
@@ -173,9 +196,22 @@ class Session:
             await self.emit("error", text=f"Response failed ({type(exc).__name__})")
             self.active = False
 
+    async def finish_playback(self):
+        self.active = False
+        if self.booking:
+            self.booking.ack()
+            await self.emit("receipt", state=self.booking.state())
+
     async def feed(self, listener, data):
         pause = listener.silence
+        data, metrics = self.acoustics.process(data)
         active, text = await asyncio.to_thread(listener.feed, data)
+        if active:
+            self.acoustics.features.append(metrics)
+            if self.active:
+                self.acoustics.overlap = True
+        if self.acoustics.frame % 6 == 0:
+            await self.emit("signal", metrics=metrics, speech=bool(active))
         if active and pause and listener.voiced > 32:
             self.endpoint.observe_pause(pause)
         if self.pending and (active or self.pending[0] != text):
@@ -193,6 +229,8 @@ class Session:
             await self.interrupt()
         if listener.voiced:
             delay = self.endpoint.delay_ms(text)
+            if self.prosody:
+                delay = max(160, delay + self.acoustics.adjustment())
             if (
                 self.speculate
                 and not self.active
@@ -210,11 +248,22 @@ class Session:
             if listener.silence >= delay or listener.frames >= 900:
                 final = await asyncio.to_thread(listener.finish)
                 self.partial = ""
-                await self.emit("endpoint", ms=delay)
+                risk = self.acoustics.risk
+                overlap = self.acoustics.overlap
+                self.acoustics.reset()
+                await self.emit("endpoint", ms=delay, risk=risk, overlap=overlap)
                 if final and not (
                     self.active and final in ("yeah", "uh huh", "mm hmm", "mhm", "okay")
                 ):
-                    await self.commit(final)
+                    await self.commit(
+                        final,
+                        risk=risk
+                        or (
+                            overlap
+                            and final
+                            in ("confirm", "yes", "book it", "confirm booking")
+                        ),
+                    )
                 else:
                     await self.cancel_draft()
                     await self.emit("ignored")
@@ -252,7 +301,7 @@ class Session:
                                 text=self.playback.heard(self.turn),
                             )
                             if self.done and seq == self.last_seq:
-                                self.active = False
+                                await self.finish_playback()
                     elif msg["type"] == "interrupt":
                         await self.interrupt()
                     elif (
@@ -267,3 +316,5 @@ class Session:
                 self.reply.cancel()
                 await asyncio.gather(self.reply, return_exceptions=True)
             await self.cancel_draft()
+            if self.booking:
+                self.booking.close()

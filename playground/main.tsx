@@ -58,7 +58,47 @@ function Scope({ conn }: { conn: React.RefObject<Connection | null> }) {
   }, [conn]);
   return <canvas ref={canvas} aria-label="Audio scope" />;
 }
+function Spectrum({ conn }: { conn: React.RefObject<Connection | null> }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current!,
+      ctx = c.getContext("2d")!,
+      bins = new Uint8Array(1024);
+    const timer = setInterval(() => {
+      const a = conn.current?.analyser;
+      if (!a) return;
+      a.getByteFrequencyData(bins);
+      ctx.drawImage(c, -3, 0);
+      for (let j = 0; j < 96; j++) {
+        const b = bins[Math.round((j * j) / 26)] / 255;
+        ctx.fillStyle =
+          "rgb(" +
+          Math.round(30 + 225 * b) +
+          "," +
+          Math.round(32 + 95 * b * b) +
+          "," +
+          Math.round(28 + 30 * b) +
+          ")";
+        ctx.fillRect(c.width - 3, 95 - j, 3, 1);
+      }
+    }, 40);
+    return () => clearInterval(timer);
+  }, [conn]);
+  return (
+    <canvas
+      ref={ref}
+      width={900}
+      height={96}
+      className="spectrum"
+      aria-label="Live input and output spectrum"
+    />
+  );
+}
 function App() {
+  const [fault, setFault] = useState(false),
+    [dsp, setDsp] = useState("raw"),
+    [signal, setSignal] = useState<EventRow["metrics"]>();
+
   const connection = useRef<Connection | null>(null);
   const [modes, setModes] = useState<string[]>([]),
     [mode, setMode] = useState("local"),
@@ -93,7 +133,9 @@ function App() {
   useEffect(() => {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [events, partial]);
-  const native = mode === "native";
+  const native = mode === "native",
+    booking = mode === "booking";
+  const state = [...events].reverse().find((e) => e.state)?.state;
   function start() {
     if (running) {
       connection.current?.stop();
@@ -102,10 +144,15 @@ function App() {
     setRunning(true);
     setPhase("Connecting");
     setEvents([]);
+    setSignal(undefined);
     setTime(0);
     setErr("");
     const c = (connection.current = new Connection(
       (e) => {
+        if (e.type === "signal") {
+          setSignal(e.metrics);
+          return;
+        }
         if (e.type === "partial") {
           setPartial(e.text || "");
           return;
@@ -131,7 +178,9 @@ function App() {
         strategy,
         voice,
         mode,
-        speculate: String(spec),
+        speculate: String(!booking && spec),
+        fault: String(booking && fault),
+        dsp,
       }).toString(),
       mic,
     );
@@ -140,6 +189,8 @@ function App() {
     ["user", "agent", "interrupt"].includes(e.type),
   );
   const names: Record<string, string> = {
+    booking: "Reservation lab",
+    groq: "Groq · Hosted",
     local: "Qwen 2.5 · 0.5B",
     flash: "Gemini Flash",
     native: "Gemini Live",
@@ -174,11 +225,13 @@ function App() {
           </h3>
           <fieldset disabled={running}>
             <label>
-              Inference
+              Runtime
               <select
                 value={mode}
                 onChange={(e) => {
                   setMode(e.target.value);
+                  setEvents([]);
+                  setSignal(undefined);
                   if (e.target.value === "native") setMic(true);
                 }}
               >
@@ -197,6 +250,7 @@ function App() {
                     value={strategy}
                     onChange={(e) => setStrategy(e.target.value)}
                   >
+                    <option value="prosody">Prosody + adaptive</option>
                     <option value="adaptive">Adaptive</option>
                     <option value="vad">Voice activity</option>
                     <option value="fixed">Fixed · 500 ms</option>
@@ -212,12 +266,29 @@ function App() {
                     <option value="1">Kokoro · 02</option>
                   </select>
                 </label>
+                {mic && (
+                  <label>
+                    Signal processing
+                    <select
+                      value={dsp}
+                      onChange={(e) => setDsp(e.target.value)}
+                    >
+                      <option value="raw">High-pass only</option>
+                      <option value="wiener">Wiener filter</option>
+                      <option value="spectral">Spectral subtraction</option>
+                    </select>
+                  </label>
+                )}
                 <label className="toggle">
-                  Speculative generation
+                  {booking ? "Timeout after write" : "Speculative generation"}
                   <input
                     type="checkbox"
-                    checked={spec}
-                    onChange={(e) => setSpec(e.target.checked)}
+                    checked={booking ? fault : spec}
+                    onChange={(e) =>
+                      booking
+                        ? setFault(e.target.checked)
+                        : setSpec(e.target.checked)
+                    }
                   />
                 </label>
               </>
@@ -242,11 +313,15 @@ function App() {
             </div>
           </fieldset>
           <p>
-            {native
-              ? "Audio goes to Gemini Live. The provider manages context."
-              : mode === "flash"
-                ? "Transcripts go to Gemini Flash. Audio stays on this runtime."
-                : "Speech and text stay on this runtime. No API key required."}
+            {booking
+              ? "Session-only SQLite sandbox. No tickets are issued. Let the readback finish before confirming."
+              : mode === "groq"
+                ? "Transcripts go to Groq."
+                : native
+                  ? "Audio goes to Gemini Live. The provider manages context."
+                  : mode === "flash"
+                    ? "Transcripts go to Gemini Flash. Audio stays on this runtime."
+                    : "Speech and text stay on this runtime. No API key required."}
           </p>
         </aside>
         <article>
@@ -259,6 +334,14 @@ function App() {
               </small>
             </div>
             <Scope conn={connection} />
+            {mic && running && <Spectrum conn={connection} />}
+            {mic && running && !native && signal && (
+              <div className="meters">
+                <small>Est. SNR {signal.snr_db.toFixed(1)} dB</small>
+                <small>Pitch {Math.round(signal.pitch_hz)} Hz</small>
+                <small>{signal.rms_db.toFixed(0)} dBFS</small>
+              </div>
+            )}
             <div className="controls">
               <button
                 className="primary"
@@ -291,6 +374,35 @@ function App() {
               </div>
             )}
           </section>
+          {booking && (
+            <div className="ledger">
+              <div>
+                <small>Reservation · v{state?.version ?? 0}</small>
+                <strong>
+                  {state?.destination || "Destination pending"}{" "}
+                  {state?.day && " / " + state.day}{" "}
+                  {state?.passengers && " / " + state.passengers + " seats"}
+                </strong>
+              </div>
+              <div>
+                <small>Readback</small>
+                <strong>
+                  {state?.status === "ready" || state?.status === "confirmed"
+                    ? "Acknowledged"
+                    : "Unconfirmed"}
+                </strong>
+              </div>
+              <div>
+                <small>SQLite writes</small>
+                <strong>
+                  {state?.count ?? 0}{" "}
+                  {state?.recovered
+                    ? "· Timeout recovered"
+                    : state?.status || "· Waiting"}
+                </strong>
+              </div>
+            </div>
+          )}
           <div className="bottom">
             <section>
               <h3>
@@ -301,7 +413,9 @@ function App() {
                 {!lines.length && !partial && (
                   <p>
                     {running
-                      ? "Ask “What time is it?” to try the clock tool."
+                      ? booking
+                        ? "Try “Book fifteen seats to Delhi on Tuesday”, then change the day or destination."
+                        : "Ask “What time is it?” to try the clock tool."
                       : "Start a session to see the conversation here."}
                   </p>
                 )}
@@ -369,6 +483,7 @@ function App() {
                   <div key={i}>
                     <time>{(e.at / 1000).toFixed(2)}s</time>{" "}
                     {e.type === "tool" ? e.text : e.type}
+                    {e.risk ? " · uncertain" : ""}
                     {e.ms != null && <em>{e.ms} ms</em>}
                   </div>
                 ))}

@@ -3,6 +3,18 @@ export const base =
   (import.meta.env.DEV ? "http://127.0.0.1:7860" : location.origin);
 export type EventRow = {
   type: string;
+  metrics?: { snr_db: number; pitch_hz: number; rms_db: number; risk: boolean };
+  risk?: boolean;
+  state?: {
+    status: string;
+    version: number;
+    passengers: number;
+    destination: string;
+    day: string;
+    count: number;
+    recovered: boolean;
+    disclosed: boolean;
+  };
   at: number;
   text?: string;
   turn?: number;

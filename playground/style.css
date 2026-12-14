@@ -307,3 +307,53 @@ article {
     padding: 12px 15px;
   }
 }
+canvas.spectrum {
+  background: #1e201c;
+  height: 58px;
+  flex: none;
+  margin: 0;
+  border-radius: 4px;
+}
+.meters,
+.ledger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.meters {
+  padding: 10px 0;
+}
+.ledger {
+  background: #f2f3ec;
+  padding: 20px 2.7vw;
+  border-bottom: 1px solid var(--line);
+}
+.ledger strong {
+  display: block;
+  font-weight: 520;
+  text-transform: capitalize;
+  margin-top: 8px;
+}
+.ledger small {
+  color: #66685e;
+}
+.ledger + .bottom section {
+  height: max(315px, calc(54vh - 170px));
+}
+@media (max-width: 800px) {
+  .scope:has(.spectrum) {
+    height: 390px;
+  }
+  .meters small,
+  .ledger small {
+    font-size: 10px;
+  }
+  .ledger {
+    padding: 16px;
+  }
+  .ledger strong {
+    font-size: 13px;
+  }
+}

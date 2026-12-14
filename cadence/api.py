@@ -15,7 +15,7 @@ from .speech import Speech
 @asynccontextmanager
 async def lifespan(app):
     app.state.speech = await asyncio.to_thread(Speech)
-    app.state.brains = {"local": await asyncio.to_thread(Local)}
+    app.state.brains = {"local": await asyncio.to_thread(Local), "booking": None}
     if os.getenv("GROQ_API_KEY"):
         from .providers import Groq
 
@@ -50,11 +50,15 @@ async def session(
     speculate: bool = False,
     voice: int = 0,
     tune: bool = False,
+    dsp: str = "raw",
+    fault: bool = False,
 ):
     if (
         (ws.headers.get("origin") and ws.headers["origin"] not in origins)
         or voice not in (0, 1)
-        or strategy not in ("adaptive", "fixed", "vad")
+        or strategy not in ("adaptive", "fixed", "vad", "prosody")
+        or dsp not in ("raw", "spectral", "wiener")
+        or (mode == "booking" and tune)
         or (mode not in app.state.brains and not (mode == "native" and KEY))
     ):
         await ws.close(code=1008)
@@ -84,6 +88,9 @@ async def session(
                         speculate,
                         voice,
                         tune,
+                        booking=mode == "booking",
+                        fault=fault,
+                        dsp=dsp,
                     ).run(ws)
         except WebSocketDisconnect:
             return
