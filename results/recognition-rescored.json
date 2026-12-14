@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "raw noisy": {
+      "wer": 0.4381,
+      "substitutions": 35,
+      "insertions": 3,
+      "deletions": 8,
+      "reference_words": 105,
+      "n": 30,
+      "cer": 0.3303,
+      "previous_wer": 0.4381
+    },
+    "raw clean": {
+      "wer": 0.2857,
+      "substitutions": 4,
+      "insertions": 2,
+      "deletions": 0,
+      "reference_words": 21,
+      "n": 6,
+      "cer": 0.2665,
+      "previous_wer": 0.2857
+    },
+    "spectral noisy": {
+      "wer": 0.4952,
+      "substitutions": 37,
+      "insertions": 4,
+      "deletions": 11,
+      "reference_words": 105,
+      "n": 30,
+      "cer": 0.3855,
+      "previous_wer": 0.4952
+    },
+    "spectral clean": {
+      "wer": 0.2857,
+      "substitutions": 4,
+      "insertions": 2,
+      "deletions": 0,
+      "reference_words": 21,
+      "n": 6,
+      "cer": 0.154,
+      "previous_wer": 0.2857
+    },
+    "wiener noisy": {
+      "wer": 0.4857,
+      "substitutions": 36,
+      "insertions": 3,
+      "deletions": 12,
+      "reference_words": 105,
+      "n": 30,
+      "cer": 0.3818,
+      "previous_wer": 0.4857
+    },
+    "wiener clean": {
+      "wer": 0.2857,
+      "substitutions": 4,
+      "insertions": 2,
+      "deletions": 0,
+      "reference_words": 21,
+      "n": 6,
+      "cer": 0.154,
+      "previous_wer": 0.2857
+    }
+  }
+}

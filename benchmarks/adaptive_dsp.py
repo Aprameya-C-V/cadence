@@ -22,10 +22,10 @@ import numpy as np
 
 from benchmarks.corpus import ROOT as CORPUS
 from benchmarks.corpus import prompts
-from benchmarks.recognition import errors
 from benchmarks.stress import FRAME, mixture
 from cadence.booking import parse_details
 from cadence.dsp import Frontend
+from cadence.eval import score as eval_score
 from cadence.speech import Speech
 
 OUT = Path("results/adaptive-dsp.json")
@@ -115,15 +115,15 @@ def job(args: tuple[int, str, float]) -> dict:
 def score(row: dict, mode: str) -> tuple[int, int, bool]:
     _i, n, city, day, _text = PROMPTS[row["i"]]
     text = row["modes"][mode]["text"]
-    reference = f"book {n} seats to {city} on {day}".split()
-    heard = " ".join(text.replace(".", " ").split()).split()
+    reference = f"book {n} seats to {city} on {day}"
     fields = parse_details(text, lexicon=True)
     correct = (
         fields.get("destination") == city
         and fields.get("day") == day
         and fields.get("passengers") == n
     )
-    return errors(reference, heard), len(reference), correct
+    counts = eval_score(reference, text)
+    return counts.errors, counts.reference_length, correct
 
 
 def by_confidence(row: dict, modes: tuple[str, ...]) -> str:

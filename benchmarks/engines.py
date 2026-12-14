@@ -27,9 +27,9 @@ import numpy as np
 
 from benchmarks.corpus import ROOT as CORPUS
 from benchmarks.corpus import prompts
-from benchmarks.recognition import errors
 from benchmarks.stress import mixture
 from cadence.booking import parse_details
+from cadence.eval import score as eval_score
 from cadence.lexicon import match as lexicon_match
 from cadence.speech import Listener, Speech
 
@@ -138,15 +138,13 @@ class Gemini:
 
 
 def score(text: str, n: int, city: str, day: str) -> dict[str, object]:
-    words = " ".join(text.lower().replace(".", " ").split())
-    reference = f"book {n} seats to {city} on {day}".split()
-    heard = words.split()
+    reference = f"book {n} seats to {city} on {day}"
     spotted = lexicon_match(text)
     plain = parse_details(text)
     tuned = parse_details(text, lexicon=True)
     return {
         "text": text,
-        "wer": round(errors(reference, heard) / len(reference), 4),
+        "wer": round(eval_score(reference, text).rate, 4),
         "plain_city": plain.get("destination") == city,
         "tuned_city": tuned.get("destination") == city,
         "day": tuned.get("day") == day,

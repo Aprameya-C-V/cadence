@@ -1,0 +1,4626 @@
+{
+  "summary": {
+    "faster-whisper-small clean": {
+      "wer": 0.0457,
+      "substitutions": 16,
+      "insertions": 0,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0457,
+      "cer": 0.014,
+      "fields_correct": 50,
+      "failures": 0
+    },
+    "faster-whisper-small pink10": {
+      "wer": 0.0829,
+      "substitutions": 27,
+      "insertions": 2,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0829,
+      "cer": 0.0306,
+      "fields_correct": 50,
+      "failures": 0
+    },
+    "gemini-3.1-flash-lite clean": {
+      "wer": 0.0143,
+      "substitutions": 5,
+      "insertions": 0,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0143,
+      "cer": 0.0042,
+      "fields_correct": 50,
+      "failures": 0
+    },
+    "gemini-3.1-flash-lite pink10": {
+      "wer": 0.0457,
+      "substitutions": 16,
+      "insertions": 0,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0457,
+      "cer": 0.0172,
+      "fields_correct": 50,
+      "failures": 0
+    },
+    "gemini-3.8-live clean": {
+      "wer": 0.0314,
+      "substitutions": 4,
+      "insertions": 0,
+      "deletions": 7,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0314,
+      "cer": 0.0233,
+      "fields_correct": 49,
+      "failures": 1
+    },
+    "gemini-3.8-live pink10": {
+      "wer": 0.0086,
+      "substitutions": 3,
+      "insertions": 0,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0086,
+      "cer": 0.0025,
+      "fields_correct": 50,
+      "failures": 0
+    },
+    "gemini-4-live clean": {
+      "wer": 0.0114,
+      "substitutions": 4,
+      "insertions": 0,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0114,
+      "cer": 0.0033,
+      "fields_correct": 50,
+      "failures": 0
+    },
+    "gemini-4-live pink10": {
+      "wer": 0.0343,
+      "substitutions": 5,
+      "insertions": 0,
+      "deletions": 7,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.0343,
+      "cer": 0.0256,
+      "fields_correct": 49,
+      "failures": 1
+    },
+    "zipformer clean": {
+      "wer": 0.2257,
+      "substitutions": 55,
+      "insertions": 24,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.2257,
+      "cer": 0.1405,
+      "fields_correct": 38,
+      "failures": 0
+    },
+    "zipformer pink10": {
+      "wer": 0.2657,
+      "substitutions": 76,
+      "insertions": 17,
+      "deletions": 0,
+      "reference_words": 350,
+      "n": 50,
+      "utterance_wer": 0.2657,
+      "cer": 0.1556,
+      "fields_correct": 39,
+      "failures": 0
+    }
+  },
+  "rows": [
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 0,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "book two seats to Delhi on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 0,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "book two seats to Delhi on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 1,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "book three seats to Mumbai on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 1,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "book three seats to Mumbai on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 2,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "book 15 seats to Goa on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 2,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "book 15 seats to Goa on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 3,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "book 50 seats to Chennai on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 3,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "book 50 seats to Chennai on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 4,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "book eight seats to Hyderabad on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 4,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "book eight seats to Hyderabad on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 5,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "book two seats to Pune on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 5,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "book two seeks to puna on Saturday",
+      "wer": 0.2857,
+      "cer": 0.1154
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 6,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "book three seats to Delhi on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 6,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "book three seats to Delhi on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 7,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "book 15 seats to Mumbai on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 7,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "book 15 seats to Mumbai on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 8,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "book 50 seats to go on Tuesday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 8,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "book 50 seats to go on Tuesday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 9,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "book eight seats to Chennai on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 9,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "book eight seats to Chennai on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 10,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "book two seats to Hyderabad on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 10,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "book two seats to Hyderabad on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 11,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "book three seats to Pune on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 11,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "book three seats to Pune on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 12,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "book 15 seats to Delhi on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 12,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "book 15 seats to Delhi on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 13,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "book 50 seats to Mumbai on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 13,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "book 50 seats to Mumbai on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 14,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "book eight seats to go on Monday",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 14,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "book eight seats to go on Monday",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 15,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "book two seats to Chennai on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 15,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "book two seats to Chennai on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 16,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "book three seats to Hyderabad on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 16,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "book three seats to Hyderabad on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 17,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "book 15 seats to Pune on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 17,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "book 15 seeks to Puna on Thursday",
+      "wer": 0.2857,
+      "cer": 0.1111
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 18,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "book 50 seats to Delhi on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 18,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "book 50 seats to Delhi on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 19,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "book eight seats to Mumbai on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 19,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "book eight seats to Mumbai on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 20,
+      "noise": "clean",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "book two seats to go on Sunday",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 20,
+      "noise": "pink10",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "book two seats to go on Sunday",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 21,
+      "noise": "clean",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "book three seats to Chennai on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 21,
+      "noise": "pink10",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "book three seats to Chennai on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 22,
+      "noise": "clean",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "book 15 seats to Hyderabad on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 22,
+      "noise": "pink10",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "book 15 seats to Hyderabad on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 23,
+      "noise": "clean",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "book 50 seats to Pune on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 23,
+      "noise": "pink10",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "book 50 seats to Pune on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 24,
+      "noise": "clean",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "book eight seats to Delhi on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 24,
+      "noise": "pink10",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "book eight seats to Delhi on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 25,
+      "noise": "clean",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "book two seats to Mumbai on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 25,
+      "noise": "pink10",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "book two seats to Mumbai on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 26,
+      "noise": "clean",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "book three seats to go on Saturday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 26,
+      "noise": "pink10",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "book three seats to go on Saturday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 27,
+      "noise": "clean",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "book 15 seats to Chennai on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 27,
+      "noise": "pink10",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "book 15 seats to Chennai on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 28,
+      "noise": "clean",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "book 50 seats to Hyderabad on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 28,
+      "noise": "pink10",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "book 50 seats to Hyderabad on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 29,
+      "noise": "clean",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "book eight seats to Pune on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 29,
+      "noise": "pink10",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "book eight seats to Puna on Tuesday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 30,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "book two seats to Delhi on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 30,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "book two seats to Delhi on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 31,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "book three seats to Mumbai on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 31,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "book three seats to Mumbai on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 32,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "book 15 seats to Goa on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 32,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "book 15 seats to Goa on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 33,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "book 50 seats to Chennai on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 33,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "book 50 seats to Chennai on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 34,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "book eight seats to Hyderabad on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 34,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "book eight seats to Hyderabad on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 35,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "book two seats to Pune on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 35,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "book two seeks to puna on monday",
+      "wer": 0.2857,
+      "cer": 0.125
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 36,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "book three seats to Delhi on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 36,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "book three seats to Delhi on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 37,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "book 15 seats to Mumbai on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 37,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "book 15 seats to Mumbai on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 38,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "book 50 seats to Goa on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 38,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "book 50 seats to go on Thursday",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 39,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "book eight seats to Chennai on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 39,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "book eight sleeps to Chennai on Friday",
+      "wer": 0.1429,
+      "cer": 0.1111
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 40,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "book two seats to Hyderabad on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 40,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "book two seats to Hyderabad on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 41,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "book three seats to puna on sunday",
+      "wer": 0.1429,
+      "cer": 0.0417
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 41,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "book three seats to puna on sunday",
+      "wer": 0.1429,
+      "cer": 0.0417
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 42,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "book 15 seats to Delhi on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 42,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "book 15 seats to Delhi on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 43,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "book 50 seats to Mumbai on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 43,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "book 50 seats to Mumbai on Tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 44,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "book eight seats to Goa on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 44,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "book eight seats to Goa on Wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 45,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "book two seats to Chennai on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 45,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "book two seats to Chennai on Thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 46,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "book three seats to Hyderabad on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 46,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "book three seats to Hyderabad on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 47,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "book 15 seats to Pune on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 47,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "book 15 seeks to Puna on Saturday",
+      "wer": 0.2857,
+      "cer": 0.1111
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 48,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "book 50 seats to Delhi on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 48,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "book 50 seats to Delhi on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 49,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "book eight seats to Mumbai on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.1-flash-lite",
+      "i": 49,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "book eight seats to Mumbai on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 0,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "book two seats to delly on monday",
+      "wer": 0.1429,
+      "cer": 0.08
+    },
+    {
+      "engine": "zipformer",
+      "i": 0,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "but two seats to delly on monday",
+      "wer": 0.2857,
+      "cer": 0.2
+    },
+    {
+      "engine": "zipformer",
+      "i": 1,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "book three seats to one buy on tuesday",
+      "wer": 0.2857,
+      "cer": 0.1852
+    },
+    {
+      "engine": "zipformer",
+      "i": 1,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "book three seats to one buy on tuesday",
+      "wer": 0.2857,
+      "cer": 0.1852
+    },
+    {
+      "engine": "zipformer",
+      "i": 2,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "book fifteen seats to goa on wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 2,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "book fifteen seats to goa on wednesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 3,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "book fifty seats to chinai on thursday",
+      "wer": 0.1429,
+      "cer": 0.0667
+    },
+    {
+      "engine": "zipformer",
+      "i": 3,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "book fifty seats to chinai on thursday",
+      "wer": 0.1429,
+      "cer": 0.0667
+    },
+    {
+      "engine": "zipformer",
+      "i": 4,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "the book eight seats to hyder about on friday",
+      "wer": 0.4286,
+      "cer": 0.2069
+    },
+    {
+      "engine": "zipformer",
+      "i": 4,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "book eight seats to hyder about on friday",
+      "wer": 0.2857,
+      "cer": 0.1034
+    },
+    {
+      "engine": "zipformer",
+      "i": 5,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "book too seats to poona on saturday",
+      "wer": 0.2857,
+      "cer": 0.2308
+    },
+    {
+      "engine": "zipformer",
+      "i": 5,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "but too seeks to poon on saturday",
+      "wer": 0.5714,
+      "cer": 0.3846
+    },
+    {
+      "engine": "zipformer",
+      "i": 6,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "book three seats to delly on sunday",
+      "wer": 0.1429,
+      "cer": 0.08
+    },
+    {
+      "engine": "zipformer",
+      "i": 6,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "book three seats to delly on sunday",
+      "wer": 0.1429,
+      "cer": 0.08
+    },
+    {
+      "engine": "zipformer",
+      "i": 7,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "book fifteen seats to mind buy on monday",
+      "wer": 0.2857,
+      "cer": 0.1852
+    },
+    {
+      "engine": "zipformer",
+      "i": 7,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "book fifteen seeks to mimbi on monday",
+      "wer": 0.2857,
+      "cer": 0.1481
+    },
+    {
+      "engine": "zipformer",
+      "i": 8,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "book fifty seats to go on tuesday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "zipformer",
+      "i": 8,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "book fifty seeks to go on tuesday",
+      "wer": 0.2857,
+      "cer": 0.12
+    },
+    {
+      "engine": "zipformer",
+      "i": 9,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "book eighth seats to chinay on wednesday",
+      "wer": 0.2857,
+      "cer": 0.3
+    },
+    {
+      "engine": "zipformer",
+      "i": 9,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "book eight seeks to china on wednesday",
+      "wer": 0.2857,
+      "cer": 0.1667
+    },
+    {
+      "engine": "zipformer",
+      "i": 10,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "book two seats to hide her about on thursday",
+      "wer": 0.4286,
+      "cer": 0.1935
+    },
+    {
+      "engine": "zipformer",
+      "i": 10,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "but two seats to hide her a bot on thursday",
+      "wer": 0.7143,
+      "cer": 0.2581
+    },
+    {
+      "engine": "zipformer",
+      "i": 11,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "book three seats to poona on friday",
+      "wer": 0.1429,
+      "cer": 0.125
+    },
+    {
+      "engine": "zipformer",
+      "i": 11,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "book three seats to poona on friday",
+      "wer": 0.1429,
+      "cer": 0.125
+    },
+    {
+      "engine": "zipformer",
+      "i": 12,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "book fifteen seats to delhi on saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 12,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "book fifteen seats to delhi on saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 13,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "book fifty seats to moy on sunday",
+      "wer": 0.1429,
+      "cer": 0.1852
+    },
+    {
+      "engine": "zipformer",
+      "i": 13,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "book fifty seats to mumbye on sunday",
+      "wer": 0.1429,
+      "cer": 0.0741
+    },
+    {
+      "engine": "zipformer",
+      "i": 14,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "the book ate seats to go on monday",
+      "wer": 0.4286,
+      "cer": 0.3043
+    },
+    {
+      "engine": "zipformer",
+      "i": 14,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "book eight seeks to go on monday",
+      "wer": 0.2857,
+      "cer": 0.1304
+    },
+    {
+      "engine": "zipformer",
+      "i": 15,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "book too seats to chinai on tuesday",
+      "wer": 0.2857,
+      "cer": 0.1786
+    },
+    {
+      "engine": "zipformer",
+      "i": 15,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "book too seeks to chinny on tuesday",
+      "wer": 0.4286,
+      "cer": 0.2857
+    },
+    {
+      "engine": "zipformer",
+      "i": 16,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "book three seats to hide her about on wednesday",
+      "wer": 0.4286,
+      "cer": 0.1875
+    },
+    {
+      "engine": "zipformer",
+      "i": 16,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "book three seats to hide her about on wednesday",
+      "wer": 0.4286,
+      "cer": 0.1875
+    },
+    {
+      "engine": "zipformer",
+      "i": 17,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "book fifteen seats to poona on thursday",
+      "wer": 0.1429,
+      "cer": 0.1111
+    },
+    {
+      "engine": "zipformer",
+      "i": 17,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "book fifteen seeks to poona on thursday",
+      "wer": 0.2857,
+      "cer": 0.1852
+    },
+    {
+      "engine": "zipformer",
+      "i": 18,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "book fifty seats to delly on friday",
+      "wer": 0.1429,
+      "cer": 0.0769
+    },
+    {
+      "engine": "zipformer",
+      "i": 18,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "book fifty seeks to dully on friday",
+      "wer": 0.2857,
+      "cer": 0.1923
+    },
+    {
+      "engine": "zipformer",
+      "i": 19,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "book eighth seats to one buy on saturday",
+      "wer": 0.4286,
+      "cer": 0.3929
+    },
+    {
+      "engine": "zipformer",
+      "i": 19,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "book eight seeks to mind buy on saturday",
+      "wer": 0.4286,
+      "cer": 0.25
+    },
+    {
+      "engine": "zipformer",
+      "i": 20,
+      "noise": "clean",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "book two seats to go on sunday",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "zipformer",
+      "i": 20,
+      "noise": "pink10",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "but two seats to go on sunday",
+      "wer": 0.2857,
+      "cer": 0.1739
+    },
+    {
+      "engine": "zipformer",
+      "i": 21,
+      "noise": "clean",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "book three seats to chinai on monday",
+      "wer": 0.1429,
+      "cer": 0.0741
+    },
+    {
+      "engine": "zipformer",
+      "i": 21,
+      "noise": "pink10",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "book three seats to chinai on monday",
+      "wer": 0.1429,
+      "cer": 0.0741
+    },
+    {
+      "engine": "zipformer",
+      "i": 22,
+      "noise": "clean",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "book fifteen seats to hide her about on tuesday",
+      "wer": 0.4286,
+      "cer": 0.1935
+    },
+    {
+      "engine": "zipformer",
+      "i": 22,
+      "noise": "pink10",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "book fifteen seats to hyder about on tuesday",
+      "wer": 0.2857,
+      "cer": 0.0968
+    },
+    {
+      "engine": "zipformer",
+      "i": 23,
+      "noise": "clean",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "book fifty seats to poona on wednesday",
+      "wer": 0.1429,
+      "cer": 0.1071
+    },
+    {
+      "engine": "zipformer",
+      "i": 23,
+      "noise": "pink10",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "book fifty seats to poona on wednesday",
+      "wer": 0.1429,
+      "cer": 0.1071
+    },
+    {
+      "engine": "zipformer",
+      "i": 24,
+      "noise": "clean",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "the book eight seats to delhi on thursday",
+      "wer": 0.1429,
+      "cer": 0.1111
+    },
+    {
+      "engine": "zipformer",
+      "i": 24,
+      "noise": "pink10",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "book eight seats to delhi on thursday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 25,
+      "noise": "clean",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "book two seats to mumbi on friday",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "zipformer",
+      "i": 25,
+      "noise": "pink10",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "but two seeks to moy on friday",
+      "wer": 0.4286,
+      "cer": 0.3846
+    },
+    {
+      "engine": "zipformer",
+      "i": 26,
+      "noise": "clean",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "book three seats to go on saturday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "zipformer",
+      "i": 26,
+      "noise": "pink10",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "book three seats to go on saturday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "zipformer",
+      "i": 27,
+      "noise": "clean",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "book fifteen seats to chinai on sunday",
+      "wer": 0.1429,
+      "cer": 0.0714
+    },
+    {
+      "engine": "zipformer",
+      "i": 27,
+      "noise": "pink10",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "book fifteen seats to china on sunday",
+      "wer": 0.1429,
+      "cer": 0.1071
+    },
+    {
+      "engine": "zipformer",
+      "i": 28,
+      "noise": "clean",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "book fifty seats to hide her about on monday",
+      "wer": 0.4286,
+      "cer": 0.2
+    },
+    {
+      "engine": "zipformer",
+      "i": 28,
+      "noise": "pink10",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "book fifty seeks to hide her about on monday",
+      "wer": 0.5714,
+      "cer": 0.2667
+    },
+    {
+      "engine": "zipformer",
+      "i": 29,
+      "noise": "clean",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "book eighth seats to poon on tuesday",
+      "wer": 0.2857,
+      "cer": 0.36
+    },
+    {
+      "engine": "zipformer",
+      "i": 29,
+      "noise": "pink10",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "book eighth seeks to put on tuesday",
+      "wer": 0.4286,
+      "cer": 0.4
+    },
+    {
+      "engine": "zipformer",
+      "i": 30,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "book two seats to delly on wednesday",
+      "wer": 0.1429,
+      "cer": 0.0714
+    },
+    {
+      "engine": "zipformer",
+      "i": 30,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "but two seats to delly on wednesday",
+      "wer": 0.2857,
+      "cer": 0.1786
+    },
+    {
+      "engine": "zipformer",
+      "i": 31,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "book three seats to mumbye on thursday",
+      "wer": 0.1429,
+      "cer": 0.0714
+    },
+    {
+      "engine": "zipformer",
+      "i": 31,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "book three seats to one buy on thursday",
+      "wer": 0.2857,
+      "cer": 0.1786
+    },
+    {
+      "engine": "zipformer",
+      "i": 32,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "book fifteen seats to goa on friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 32,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "but fifteen seats to go on friday",
+      "wer": 0.2857,
+      "cer": 0.1667
+    },
+    {
+      "engine": "zipformer",
+      "i": 33,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "book fifty seats to chinai on saturday",
+      "wer": 0.1429,
+      "cer": 0.0667
+    },
+    {
+      "engine": "zipformer",
+      "i": 33,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "book fifty seats to chinai on saturday",
+      "wer": 0.1429,
+      "cer": 0.0667
+    },
+    {
+      "engine": "zipformer",
+      "i": 34,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "the book eight seats to hyder about on sunday",
+      "wer": 0.4286,
+      "cer": 0.2069
+    },
+    {
+      "engine": "zipformer",
+      "i": 34,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "book eight seats to hyder about on sunday",
+      "wer": 0.2857,
+      "cer": 0.1034
+    },
+    {
+      "engine": "zipformer",
+      "i": 35,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "book too seats to poona on monday",
+      "wer": 0.2857,
+      "cer": 0.25
+    },
+    {
+      "engine": "zipformer",
+      "i": 35,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "book too seeks to poon on monday",
+      "wer": 0.4286,
+      "cer": 0.3333
+    },
+    {
+      "engine": "zipformer",
+      "i": 36,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "book three seats to dolly on tuesday",
+      "wer": 0.1429,
+      "cer": 0.1154
+    },
+    {
+      "engine": "zipformer",
+      "i": 36,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "book three seats to delly on tuesday",
+      "wer": 0.1429,
+      "cer": 0.0769
+    },
+    {
+      "engine": "zipformer",
+      "i": 37,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "book fifteen seats to mombai on wednesday",
+      "wer": 0.1429,
+      "cer": 0.0333
+    },
+    {
+      "engine": "zipformer",
+      "i": 37,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "book fifteen seats to mombai on wednesday",
+      "wer": 0.1429,
+      "cer": 0.0333
+    },
+    {
+      "engine": "zipformer",
+      "i": 38,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "book fifty seats to go on thursday",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "zipformer",
+      "i": 38,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "book fifty seeks to go on thursday",
+      "wer": 0.2857,
+      "cer": 0.1154
+    },
+    {
+      "engine": "zipformer",
+      "i": 39,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "book eighth seats to chinai on friday",
+      "wer": 0.2857,
+      "cer": 0.2963
+    },
+    {
+      "engine": "zipformer",
+      "i": 39,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "book eighth seats to chinai on friday",
+      "wer": 0.2857,
+      "cer": 0.2963
+    },
+    {
+      "engine": "zipformer",
+      "i": 40,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "book two seats to hide her about on saturday",
+      "wer": 0.4286,
+      "cer": 0.1935
+    },
+    {
+      "engine": "zipformer",
+      "i": 40,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "but two seats to hide her about on saturday",
+      "wer": 0.5714,
+      "cer": 0.2903
+    },
+    {
+      "engine": "zipformer",
+      "i": 41,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "book three seats to poona on sunday",
+      "wer": 0.1429,
+      "cer": 0.125
+    },
+    {
+      "engine": "zipformer",
+      "i": 41,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "book three seats to poona on sunday",
+      "wer": 0.1429,
+      "cer": 0.125
+    },
+    {
+      "engine": "zipformer",
+      "i": 42,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "book fifteen seats to delly on monday",
+      "wer": 0.1429,
+      "cer": 0.0769
+    },
+    {
+      "engine": "zipformer",
+      "i": 42,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "book fifteen seats to delhi on monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 43,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "a book fifty seats to mambai on tuesday",
+      "wer": 0.2857,
+      "cer": 0.0714
+    },
+    {
+      "engine": "zipformer",
+      "i": 43,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "book fifty seats to mumbai on tuesday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 44,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "the book eight seats to go on wednesday",
+      "wer": 0.2857,
+      "cer": 0.1538
+    },
+    {
+      "engine": "zipformer",
+      "i": 44,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "book eight seats to go on wednesday",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "zipformer",
+      "i": 45,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "book two seats to chinai on thursday",
+      "wer": 0.1429,
+      "cer": 0.069
+    },
+    {
+      "engine": "zipformer",
+      "i": 45,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "but two seeks to channel on thursday",
+      "wer": 0.4286,
+      "cer": 0.2759
+    },
+    {
+      "engine": "zipformer",
+      "i": 46,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "book three seats to hide her about on friday",
+      "wer": 0.4286,
+      "cer": 0.2069
+    },
+    {
+      "engine": "zipformer",
+      "i": 46,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "book three seats to hide her abod on friday",
+      "wer": 0.4286,
+      "cer": 0.1379
+    },
+    {
+      "engine": "zipformer",
+      "i": 47,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "book fifteen seats to poona on saturday",
+      "wer": 0.1429,
+      "cer": 0.1111
+    },
+    {
+      "engine": "zipformer",
+      "i": 47,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "book fifteen seeks to poona on saturday",
+      "wer": 0.2857,
+      "cer": 0.1852
+    },
+    {
+      "engine": "zipformer",
+      "i": 48,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "book fifty seats to delly on sunday",
+      "wer": 0.1429,
+      "cer": 0.0769
+    },
+    {
+      "engine": "zipformer",
+      "i": 48,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "book fifty seats to delhi on sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "zipformer",
+      "i": 49,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "book eighth seats to one buy on monday",
+      "wer": 0.4286,
+      "cer": 0.4231
+    },
+    {
+      "engine": "zipformer",
+      "i": 49,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "book eighth seeks to mimbi on monday",
+      "wer": 0.4286,
+      "cer": 0.3846
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 0,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "Book two seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 0,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "Book two seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 1,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "Book three seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 1,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "Book three seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 2,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "Book 15 seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 2,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "Book 15 seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 3,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "Book 50 seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 3,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "Book 50 seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 4,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "Book eight seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 4,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "Book eight seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 5,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "Book two seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 5,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "Book 2 seats to Puna on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 6,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "Book three seats to deli on sunday",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 6,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "Book three seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 7,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "Book 15 seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 7,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "Book 15 seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 8,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "Book 50 seats to go on Tuesday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 8,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "Look 50 seats to go on Tuesday",
+      "wer": 0.2857,
+      "cer": 0.08
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 9,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "Book eight seats to Chen'ai on Wednesday.",
+      "wer": 0.1429,
+      "cer": 0.0333
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 9,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "Book 8 seats to Chennai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 10,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "Book two seats to Hyderabad on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 10,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "Book two seats to hide a robot on Thursday.",
+      "wer": 0.4286,
+      "cer": 0.1613
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 11,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "Book three seats to Pune on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 11,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "Book three seats to Puna on Friday.",
+      "wer": 0.1429,
+      "cer": 0.0417
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 12,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "Book 15 seats to Deli on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.0357
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 12,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "Book 15 seats to Delhi on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 13,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "Book 50 seats to Mumbai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 13,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "Book 50 seats to Mumbai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 14,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "Book eight seats to go on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 14,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "Book eight seats to go on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 15,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "Book two seats to Chennai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 15,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "Book 2 seats to Chennai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 16,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "Book three seats to Hyderabad on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 16,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "Book three seats to Hyderabot on Wednesday.",
+      "wer": 0.1429,
+      "cer": 0.0625
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 17,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "Book 15 seats to Puna on Thursday.",
+      "wer": 0.1429,
+      "cer": 0.037
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 17,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "Book 15 seeks to puna on Thursday",
+      "wer": 0.2857,
+      "cer": 0.1111
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 18,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "Book 50 seats to Delhi on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 18,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "Book 50 seats to deli on Friday",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 19,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "Book eight seats to Mumbai on Saturday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 19,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "Book 8 seats to Mumbai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 20,
+      "noise": "clean",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "Book two seats to go on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 20,
+      "noise": "pink10",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "Book two seats to go on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 21,
+      "noise": "clean",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "Book three seats to Chennai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 21,
+      "noise": "pink10",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "Book three seats to Chennai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 22,
+      "noise": "clean",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "Book 15 seats to Hyderabad on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 22,
+      "noise": "pink10",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "Book 15 seats to Hyderabad on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 23,
+      "noise": "clean",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "Book 50 seats to Puna on Wednesday.",
+      "wer": 0.1429,
+      "cer": 0.0357
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 23,
+      "noise": "pink10",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "Book 50 seats to Puna on Wednesday.",
+      "wer": 0.1429,
+      "cer": 0.0357
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 24,
+      "noise": "clean",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "Book eight seats to Deli on Thursday.",
+      "wer": 0.1429,
+      "cer": 0.037
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 24,
+      "noise": "pink10",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "Book eight seats to Deli on Thursday.",
+      "wer": 0.1429,
+      "cer": 0.037
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 25,
+      "noise": "clean",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "Book two seats to Mumbai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 25,
+      "noise": "pink10",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "Book 2 seats to Mumbai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 26,
+      "noise": "clean",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "Book three seats to go on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 26,
+      "noise": "pink10",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "Book three seats to go on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 27,
+      "noise": "clean",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "Book 15 seats to Chennai on Sunday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 27,
+      "noise": "pink10",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "Book 15 seeks to Chennai on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0714
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 28,
+      "noise": "clean",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "Book 50 seats to Hyderabad on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 28,
+      "noise": "pink10",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "Book 50 seats to Hyderabad on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 29,
+      "noise": "clean",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "Book 8, Seats to Poon on Tuesday",
+      "wer": 0.1429,
+      "cer": 0.12
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 29,
+      "noise": "pink10",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "Book 8, Seats to Puna on Tuesday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 30,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "Book two seats to Delhi on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 30,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "Book two seats to deli on Wednesday",
+      "wer": 0.1429,
+      "cer": 0.0357
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 31,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "Book three seats to Mumbai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 31,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "Book three seats to Mumbai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 32,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "Book 15 seats to Goa on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 32,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "Book 15 seats to Goa on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 33,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "Book 50 seats to Chennai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 33,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "Book 50 seats to Chennai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 34,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "Book eight seats to Hyderabad on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 34,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "Book eight seats to Hyderabot on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.069
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 35,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "Book two seats to Pune on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 35,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "Book 2 seats to Puna on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0417
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 36,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "Book three seats to deli on Tuesday",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 36,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "Book three seats to deli on Tuesday",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 37,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "Book 15 seats to Mumbai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 37,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "Book 15 seats to Mumbai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 38,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "Book 50 seats to go on Thursday.",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 38,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "Look 50 seats to go on Thursday",
+      "wer": 0.2857,
+      "cer": 0.0769
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 39,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "Book 8 Seats to Chennai on Friday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 39,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "Book 8 seats to Chennai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 40,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "Book two seats to Hyderabad on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 40,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "Book two seats to Hyderabot on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.0645
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 41,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "Book three seats to Puna on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0417
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 41,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "Book three seats to Puna on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0417
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 42,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "Book 15 seats to Deli on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0385
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 42,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "Book 15 seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 43,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "Book 50 seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 43,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "Book 50 seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 44,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "Book eight seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 44,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "Book eight seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 45,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "Book two seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 45,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "Book 2 proceeds to Chennai on Thursday.",
+      "wer": 0.1429,
+      "cer": 0.2069
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 46,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "Book three seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 46,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "Book three seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 47,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "Book 15, Seats to Puna on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.037
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 47,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "Book 15 seeks to Puna on Saturday.",
+      "wer": 0.2857,
+      "cer": 0.1111
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 48,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "Book 50 seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 48,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "Book 50 seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 49,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "Book eight seats to Mumbai on Monday",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "faster-whisper-small",
+      "i": 49,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "Book 8 seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 0,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "Book two seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 0,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "Book two seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 1,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "Book three seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 1,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "Book three seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 2,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "Book 15 seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 2,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "Book 15 seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 3,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "Book 50 seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 3,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "Book 50 seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 4,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "Book eight seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 4,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "Book eight seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 5,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "Book two seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 5,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "Book two seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 6,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "Book three seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 6,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "Book three seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 7,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "Book 15 seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 7,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "Book 15 seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 8,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "Book 50 seats to go on Tuesday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 8,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "Book 50 seats to go on Tuesday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 9,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "Book eight seats to Chennai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 9,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "Book eight seats to Chennai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 10,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "Book two seats to Hyderabad on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 10,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "Book two seats to Hyderabad on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 11,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "Book three seats to Pune on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 11,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "",
+      "wer": 1.0,
+      "cer": 1.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 12,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "Book 15 seats to Delhi on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 12,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "Book 15 seats to Delhi on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 13,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "Book 50 seats to Mumbai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 13,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "Book 50 seats to Mumbai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 14,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "Book eight seats to go on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 14,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "Book eight seats to go on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 15,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "Book two seats to Chennai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 15,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "Book two seats to Chennai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 16,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "Book three seats to Hyderabad on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 16,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "Book three seats to Hyderabad on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 17,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "Book 15 seats to Pune on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 17,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "Book 15 seats to Pune on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 18,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "Book 50 seats to Delhi on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 18,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "Book 50 seats to Delhi on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 19,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "Book eight seats to Mumbai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 19,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "Book eight seats to Mumbai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 20,
+      "noise": "clean",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "Book two seats to go on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 20,
+      "noise": "pink10",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "Book two seats to go on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 21,
+      "noise": "clean",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "Book three seats to Chennai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 21,
+      "noise": "pink10",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "Book three seats to Chennai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 22,
+      "noise": "clean",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "Book 15 seats to Hyderabad on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 22,
+      "noise": "pink10",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "Book 15 seats to Hyderabad on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 23,
+      "noise": "clean",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "Book 50 seats to Pune on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 23,
+      "noise": "pink10",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "Book 50 seats to Pune on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 24,
+      "noise": "clean",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "Book eight seats to Delhi on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 24,
+      "noise": "pink10",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "Book eight seats to Delhi on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 25,
+      "noise": "clean",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "Book two seats to Mumbai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 25,
+      "noise": "pink10",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "Book two seats to Mumbai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 26,
+      "noise": "clean",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "Book three seats to go on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 26,
+      "noise": "pink10",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "Book three seats to go on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 27,
+      "noise": "clean",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "Book 15 seats to Chennai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 27,
+      "noise": "pink10",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "Book 15 seats to Chennai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 28,
+      "noise": "clean",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "Book 50 seats to Hyderabad on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 28,
+      "noise": "pink10",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "Book 50 seats to Hyderabad on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 29,
+      "noise": "clean",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "Book eight seats to Pune on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 29,
+      "noise": "pink10",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "Book eight seats to Pune on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 30,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "Book two seats to Delhi on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 30,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "Book two seats to Delhi on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 31,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "Book three seats to Mumbai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 31,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "Book three seats to Mumbai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 32,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "Book 15 seats to Goa on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 32,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "Book 15 seats to Goa on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 33,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "Book 50 seats to Chennai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 33,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "Book 50 seats to Chennai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 34,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "Book eight seats to Hyderabad on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 34,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "Book eight seats to Hyderabad on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 35,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "Book two seats to Pune on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 35,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "Book two seats to Pune on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 36,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "Book three seats to Delhi on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 36,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "Book three seats to Delhi on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 37,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "Book 15 seats to Mumbai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 37,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "Book 15 seats to Mumbai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 38,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "Book 50 seats to Goa on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 38,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "Book 50 seats to Goa on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 39,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "Book eight seats to Chennai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 39,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "Book eight sleeps to Chennai on Friday.",
+      "wer": 0.1429,
+      "cer": 0.1111
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 40,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "Book two seats to Hyderabad on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 40,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "Book two seats to Hyderabad on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 41,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "Book three seats to Pune on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 41,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "Book three seats to Pune on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 42,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "Book 15 seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 42,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "Book 15 seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 43,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "Book 50 seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 43,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "Book 50 seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 44,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "Book eight seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 44,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "Book eight seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 45,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "Book two seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 45,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "Book two seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 46,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "Book three seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 46,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "Book three seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 47,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "Book 15 seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 47,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "Book 15 seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 48,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "Book 50 seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 48,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "Book 50 seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 49,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "Book eight seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-4-live",
+      "i": 49,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "Book eight seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 0,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "Book two seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 0,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Monday",
+      "text": "Book two seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 1,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "Book three seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 1,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Tuesday",
+      "text": "Book three seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 2,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "",
+      "wer": 1.0,
+      "cer": 1.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 2,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Wednesday",
+      "text": "Book 15 seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 3,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "Book 50 seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 3,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Thursday",
+      "text": "Book 50 seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 4,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "Book eight seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 4,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Friday",
+      "text": "Book eight seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 5,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "Book two seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 5,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Saturday",
+      "text": "Book two seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 6,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "Book three seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 6,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Sunday",
+      "text": "Book three seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 7,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "Book 15 seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 7,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Monday",
+      "text": "Book 15 seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 8,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "Book 50 seats to go on Tuesday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 8,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Tuesday",
+      "text": "Book 50 seats to Goa on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 9,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "Book eight seats to Chennai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 9,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Wednesday",
+      "text": "Book eight seats to Chennai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 10,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "Book two seats to Hyderabad on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 10,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Thursday",
+      "text": "Book two seats to Hyderabad on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 11,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "Book three seats to Pune on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 11,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Friday",
+      "text": "Book three seats to Pune on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 12,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "Book 15 seats to Delhi on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 12,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Saturday",
+      "text": "Book 15 seats to Delhi on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 13,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "Book 50 seats to Mumbai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 13,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Sunday",
+      "text": "Book 50 seats to Mumbai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 14,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "Book eight seats to go on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 14,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Monday",
+      "text": "Book eight seats to go on Monday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 15,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "Book two seats to Chennai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 15,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Tuesday",
+      "text": "Book two seats to Chennai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 16,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "Book three seats to Hyderabad on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 16,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Wednesday",
+      "text": "Book three seats to Hyderabad on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 17,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "Book 15 seats to Pune on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 17,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Thursday",
+      "text": "Book 15 seats to Pune on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 18,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "Book 50 seats to Delhi on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 18,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Friday",
+      "text": "Book 50 seats to Delhi on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 19,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "Book eight seats to Mumbai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 19,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Saturday",
+      "text": "Book eight seats to Mumbai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 20,
+      "noise": "clean",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "Book two seats to go on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 20,
+      "noise": "pink10",
+      "reference": "book 2 seats to Goa on Sunday",
+      "text": "Book two seats to go on Sunday.",
+      "wer": 0.1429,
+      "cer": 0.0435
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 21,
+      "noise": "clean",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "Book three seats to Chennai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 21,
+      "noise": "pink10",
+      "reference": "book 3 seats to Chennai on Monday",
+      "text": "Book three seats to Chennai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 22,
+      "noise": "clean",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "Book 15 seats to Hyderabad on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 22,
+      "noise": "pink10",
+      "reference": "book 15 seats to Hyderabad on Tuesday",
+      "text": "Book 15 seats to Hyderabad on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 23,
+      "noise": "clean",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "Book 50 seats to Pune on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 23,
+      "noise": "pink10",
+      "reference": "book 50 seats to Pune on Wednesday",
+      "text": "Book 50 seats to Pune on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 24,
+      "noise": "clean",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "Book eight seats to Delhi on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 24,
+      "noise": "pink10",
+      "reference": "book 8 seats to Delhi on Thursday",
+      "text": "Book eight seats to Delhi on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 25,
+      "noise": "clean",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "Book two seats to Mumbai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 25,
+      "noise": "pink10",
+      "reference": "book 2 seats to Mumbai on Friday",
+      "text": "Book two seats to Mumbai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 26,
+      "noise": "clean",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "Book three seats to go on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 26,
+      "noise": "pink10",
+      "reference": "book 3 seats to Goa on Saturday",
+      "text": "Book three seats to go on Saturday.",
+      "wer": 0.1429,
+      "cer": 0.04
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 27,
+      "noise": "clean",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "Book 15 seats to Chennai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 27,
+      "noise": "pink10",
+      "reference": "book 15 seats to Chennai on Sunday",
+      "text": "Book 15 seats to Chennai on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 28,
+      "noise": "clean",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "Book 50 seats to Hyderabad on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 28,
+      "noise": "pink10",
+      "reference": "book 50 seats to Hyderabad on Monday",
+      "text": "Book 50 seats to Hyderabad on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 29,
+      "noise": "clean",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "Book eight seats to Pune on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 29,
+      "noise": "pink10",
+      "reference": "book 8 seats to Pune on Tuesday",
+      "text": "Book eight seats to Pune on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 30,
+      "noise": "clean",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "Book two seats to Delhi on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 30,
+      "noise": "pink10",
+      "reference": "book 2 seats to Delhi on Wednesday",
+      "text": "Book two seats to Delhi on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 31,
+      "noise": "clean",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "Book three seats to Mumbai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 31,
+      "noise": "pink10",
+      "reference": "book 3 seats to Mumbai on Thursday",
+      "text": "Book three seats to Mumbai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 32,
+      "noise": "clean",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "Book 15 seats to Goa on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 32,
+      "noise": "pink10",
+      "reference": "book 15 seats to Goa on Friday",
+      "text": "Book 15 seats to Goa on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 33,
+      "noise": "clean",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "Book 50 seats to Chennai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 33,
+      "noise": "pink10",
+      "reference": "book 50 seats to Chennai on Saturday",
+      "text": "Book 50 seats to Chennai on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 34,
+      "noise": "clean",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "Book eight seats to Hyderabad on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 34,
+      "noise": "pink10",
+      "reference": "book 8 seats to Hyderabad on Sunday",
+      "text": "Book eight seats to Hyderabad on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 35,
+      "noise": "clean",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "Book two seats to Pune on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 35,
+      "noise": "pink10",
+      "reference": "book 2 seats to Pune on Monday",
+      "text": "Book two seats to Pune on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 36,
+      "noise": "clean",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "Book three seats to Delhi on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 36,
+      "noise": "pink10",
+      "reference": "book 3 seats to Delhi on Tuesday",
+      "text": "Book three seats to Delhi on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 37,
+      "noise": "clean",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "Book 15 seats to Mumbai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 37,
+      "noise": "pink10",
+      "reference": "book 15 seats to Mumbai on Wednesday",
+      "text": "Book 15 seats to Mumbai on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 38,
+      "noise": "clean",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "Book 50 seats to Goa on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 38,
+      "noise": "pink10",
+      "reference": "book 50 seats to Goa on Thursday",
+      "text": "Book 50 seats to Goa on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 39,
+      "noise": "clean",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "Book eight seats to Chennai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 39,
+      "noise": "pink10",
+      "reference": "book 8 seats to Chennai on Friday",
+      "text": "Book eight seats to Chennai on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 40,
+      "noise": "clean",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "Book two seats to Hyderabad on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 40,
+      "noise": "pink10",
+      "reference": "book 2 seats to Hyderabad on Saturday",
+      "text": "Book two seats to Hyderabad on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 41,
+      "noise": "clean",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "Book three seats to Pune on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 41,
+      "noise": "pink10",
+      "reference": "book 3 seats to Pune on Sunday",
+      "text": "Book three seats to Pune on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 42,
+      "noise": "clean",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "Book 15 seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 42,
+      "noise": "pink10",
+      "reference": "book 15 seats to Delhi on Monday",
+      "text": "Book 15 seats to Delhi on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 43,
+      "noise": "clean",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "Book 50 seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 43,
+      "noise": "pink10",
+      "reference": "book 50 seats to Mumbai on Tuesday",
+      "text": "Book 50 seats to Mumbai on Tuesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 44,
+      "noise": "clean",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "Book eight seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 44,
+      "noise": "pink10",
+      "reference": "book 8 seats to Goa on Wednesday",
+      "text": "Book eight seats to Goa on Wednesday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 45,
+      "noise": "clean",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "Book two seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 45,
+      "noise": "pink10",
+      "reference": "book 2 seats to Chennai on Thursday",
+      "text": "Book two seats to Chennai on Thursday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 46,
+      "noise": "clean",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "Book three seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 46,
+      "noise": "pink10",
+      "reference": "book 3 seats to Hyderabad on Friday",
+      "text": "Book three seats to Hyderabad on Friday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 47,
+      "noise": "clean",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "Book 15 seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 47,
+      "noise": "pink10",
+      "reference": "book 15 seats to Pune on Saturday",
+      "text": "Book 15 seats to Pune on Saturday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 48,
+      "noise": "clean",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "Book 50 seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 48,
+      "noise": "pink10",
+      "reference": "book 50 seats to Delhi on Sunday",
+      "text": "Book 50 seats to Delhi on Sunday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 49,
+      "noise": "clean",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "Book eight seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    },
+    {
+      "engine": "gemini-3.8-live",
+      "i": 49,
+      "noise": "pink10",
+      "reference": "book 8 seats to Mumbai on Monday",
+      "text": "Book eight seats to Mumbai on Monday.",
+      "wer": 0.0,
+      "cer": 0.0
+    }
+  ]
+}

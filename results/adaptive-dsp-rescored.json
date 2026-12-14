@@ -1,0 +1,121 @@
+{
+  "summary": {
+    "always_raw": {
+      "all": {
+        "n": 750,
+        "wer": 0.3947,
+        "fields_correct": 422,
+        "previous_wer": 0.6272
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.4118,
+        "fields_correct": 210
+      }
+    },
+    "always_wiener": {
+      "all": {
+        "n": 750,
+        "wer": 0.3891,
+        "fields_correct": 410,
+        "previous_wer": 0.624
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.4088,
+        "fields_correct": 194
+      }
+    },
+    "always_spectral": {
+      "all": {
+        "n": 750,
+        "wer": 0.3907,
+        "fields_correct": 407,
+        "previous_wer": 0.6253
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.408,
+        "fields_correct": 201
+      }
+    },
+    "acoustic_router": {
+      "all": {
+        "n": 750,
+        "wer": 0.3891,
+        "fields_correct": 410,
+        "previous_wer": 0.624
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.4088,
+        "fields_correct": 194
+      }
+    },
+    "cascade_confidence_raw_wiener": {
+      "all": {
+        "n": 750,
+        "wer": 0.3846,
+        "fields_correct": 421,
+        "previous_wer": 0.6202
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.4046,
+        "fields_correct": 206
+      }
+    },
+    "cascade_confidence_all": {
+      "all": {
+        "n": 750,
+        "wer": 0.3842,
+        "fields_correct": 419,
+        "previous_wer": 0.6208
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.4027,
+        "fields_correct": 204
+      }
+    },
+    "cascade_slots_confidence_raw_wiener": {
+      "all": {
+        "n": 750,
+        "wer": 0.3771,
+        "fields_correct": 462,
+        "previous_wer": 0.6198
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.3977,
+        "fields_correct": 225
+      }
+    },
+    "cascade_slots_confidence_all": {
+      "all": {
+        "n": 750,
+        "wer": 0.3766,
+        "fields_correct": 466,
+        "previous_wer": 0.6202
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.3958,
+        "fields_correct": 228
+      }
+    },
+    "oracle": {
+      "all": {
+        "n": 750,
+        "wer": 0.3577,
+        "fields_correct": 466,
+        "previous_wer": 0.6027
+      },
+      "test": {
+        "n": 375,
+        "wer": 0.3726,
+        "fields_correct": 228
+      }
+    }
+  }
+}

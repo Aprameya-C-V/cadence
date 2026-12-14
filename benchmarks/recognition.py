@@ -12,19 +12,10 @@ from cadence.speech import Listener, Speech
 
 
 def errors(target, output):
-    previous = list(range(len(output) + 1))
-    for i, word in enumerate(target):
-        current = [i + 1]
-        for j, other in enumerate(output):
-            current.append(
-                min(
-                    previous[j + 1] + 1,
-                    current[j] + 1,
-                    previous[j] + int(word != other),
-                )
-            )
-        previous = current
-    return previous[-1]
+    """Legacy counter kept for older result files. New runs use cadence.eval."""
+    from cadence.eval import score
+
+    return score(" ".join(target), " ".join(output)).errors
 
 
 def run():
