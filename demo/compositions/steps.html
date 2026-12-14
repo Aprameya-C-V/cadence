@@ -1,0 +1,7 @@
+<template id="steps-template"><div data-composition-id="steps" data-width="1920" data-height="1080" data-duration="9.8">
+<style>.copy{color:#f8f7f1;font-family:Arial,sans-serif}.copy{position:absolute;left:130px;top:192px;width:400px}.copy h1{font-size:82px;letter-spacing:-5px;margin:0 0 15px}.copy p{font-size:31px;line-height:1.3;margin:0 0 88px;color:#cdcec7}.copy .row{font-size:35px;line-height:1.7;letter-spacing:-1px;color:#acada7}.copy .note{margin-top:100px;color:#cdcec7;font-size:29px}</style>
+<div class="copy" id="copy"><h1>Cadence</h1><p>Local voice runtime</p>
+<div class="row" id="listen">01　Transcribe</div><div class="row" id="think">02　Generate</div><div class="row" id="talk">03　Speak</div><div class="row" id="ack">04　Confirm playback</div>
+<div class="note">Generated mic input<br>Apple M4 · Offline</div></div>
+<script>const tl=gsap.timeline({paused:true});for(const [id,t] of [['listen',1.4],['think',4.15],['talk',5.6],['ack',7.85]])tl.to('#'+id,{x:10,color:'#ff7042',duration:.18},t);window.__timelines=window.__timelines||{};window.__timelines.steps=tl</script>
+</div></template>
