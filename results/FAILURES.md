@@ -45,3 +45,30 @@ An attentive caller keeps every correct completion and loses the six incorrect o
 - It does not establish that a real caller will participate. The gate trades a wrong booking for a failed one, which is the correct direction for an irreversible action, but the rate of failed bookings for real speakers is unmeasured.
 - The remaining field-level risk is the seat count: "two" heard as "fifteen" is a recognition error the gate now corrects only because the caller repeats the count.
 - Concurrency and process-kill recovery are covered by the idempotency key and the on-disk SQLite file, but no parallel-session load test was run.
+## Second review: three further failures
+
+Three more failure modes were found by inspection after the first gate landed. All three are now fixed and covered by tests.
+
+### Premature authorization
+
+A restatement could be recorded while the readback was still unacknowledged. The confirm path stored "the caller echoed the city" and only the commit was blocked for lack of a receipt; when the receipt arrived, the earlier echo was still in force, so a plain "confirm" completed. Fix: a receipt, a fresh readback and an interruption all clear the restatement. A confirmation only counts if it carries the city and count after the receipt for the current version.
+
+### Reconnection
+
+The restatement requirement existed only in memory. Reopening the session restored destination, day and count from SQLite, and a plain "confirm" then committed a phonetic destination. Fix: `echo_needed` and `destination_confidence` are persisted and restored. The restatement itself is deliberately not persisted, so a new connection always has to restate.
+
+### Contradictory confirmation
+
+The confirm branch read only the city and the count. "confirm Delhi 15 Friday" against a Tuesday draft committed Tuesday because the weekday was ignored, and "confirm Delhi 15 no wait" committed because the retraction was ignored. Fix: a stated weekday that differs from the draft is applied as a correction, and any retraction word inside the confirmation (`no`, `wait`, `stop`, `cancel`, `never`, `actually`, `change`, `but`, `hold`, `rewind`) forces a fresh readback instead of a commit.
+
+Verified through the runtime over the WebSocket SDK with `echo=true`:
+
+| Utterance | Agent reply | Committed |
+|---|---|---|
+| "book two seats to delly on tuesday" | readback plus restatement request | no |
+| "confirm Delaware two" | restatement request | no |
+| "confirm Delhi two Friday" | readback for Friday | no |
+| "confirm Delhi two no wait" | readback for Friday | no |
+| "confirm Delhi two" | booked, reference issued | yes |
+
+The gate is wired through `Session`, the `/session` query string (`echo`, default true) and the playground toggle "Restate city and count".

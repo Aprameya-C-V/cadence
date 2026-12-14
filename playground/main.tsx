@@ -97,6 +97,7 @@ function Spectrum({ conn }: { conn: React.RefObject<Connection | null> }) {
 function App() {
   const [fault, setFault] = useState(false),
     [lexicon, setLexicon] = useState(true),
+    [echo, setEcho] = useState(true),
     [dsp, setDsp] = useState("raw"),
     [signal, setSignal] = useState<EventRow["metrics"]>();
 
@@ -182,6 +183,7 @@ function App() {
         speculate: String(!booking && spec),
         fault: String(booking && fault),
         lexicon: String(booking && lexicon),
+        echo: String(booking && echo),
         dsp,
       }).toString(),
       mic,
@@ -300,6 +302,16 @@ function App() {
                       type="checkbox"
                       checked={lexicon}
                       onChange={(e) => setLexicon(e.target.checked)}
+                    />
+                  </label>
+                )}
+                {booking && (
+                  <label className="toggle">
+                    Restate city and count
+                    <input
+                      type="checkbox"
+                      checked={echo}
+                      onChange={(e) => setEcho(e.target.checked)}
                     />
                   </label>
                 )}

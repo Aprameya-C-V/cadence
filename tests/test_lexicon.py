@@ -166,3 +166,58 @@ def test_echo_gate_corrects_a_count_instead_of_committing_it():
         assert session.state()["passengers"] == 15
         assert session.state()["count"] == 0
         assert "seats to Delhi" in reply
+
+
+def test_a_restatement_before_the_receipt_does_not_authorize(tmp_path):
+    with Booking(lexicon=True, echo=True) as session:
+        session.handle("book two seats to delly on monday")
+        reply = session.handle("confirm Delhi two")
+        assert session.state()["count"] == 0
+        assert "seats to Delhi" in reply
+
+        assert session.ack() is True
+        reply = session.handle("confirm")
+        assert "seat count" in reply
+        assert session.state()["count"] == 0
+
+        assert "Booked" in session.handle("confirm Delhi two")
+        assert session.state()["count"] == 1
+
+
+def test_reconnect_keeps_the_restatement_requirement(tmp_path):
+    db_path = str(tmp_path / "echo.db")
+    first = Booking(db_path=db_path, session_id="s1", lexicon=True, echo=True)
+    first.handle("book two seats to delly on monday")
+    first.ack()
+    first.close()
+
+    second = Booking(db_path=db_path, session_id="s1", lexicon=True, echo=True)
+    assert second.state()["destination"] == "Delhi"
+    assert second.state()["echo_required"] is True
+    assert second.state()["count"] == 0
+    assert "seat count" in second.handle("confirm")
+    assert second.state()["count"] == 0
+    second.ack()
+    assert "Booked" in second.handle("confirm Delhi two")
+    assert second.state()["count"] == 1
+    second.close()
+
+
+def test_contradictory_weekday_in_the_confirmation_is_a_correction():
+    with Booking(lexicon=True, echo=True) as session:
+        session.handle("book two seats to delly on tuesday")
+        session.ack()
+        reply = session.handle("confirm Delhi two Friday")
+        assert session.state()["day"] == "Friday"
+        assert session.state()["count"] == 0
+        assert "Friday" in reply
+
+
+def test_retraction_inside_the_confirmation_blocks_the_commit():
+    with Booking(lexicon=True, echo=True) as session:
+        session.handle("book two seats to delly on monday")
+        session.ack()
+        reply = session.handle("confirm Delhi two no wait")
+        assert session.state()["count"] == 0
+        assert "seats to Delhi" in reply
+        assert session.state()["echo_required"] is True

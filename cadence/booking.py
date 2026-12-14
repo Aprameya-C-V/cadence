@@ -219,6 +219,22 @@ _CANCEL = frozenset(
 _REPEAT = frozenset(
     {"repeat", "repeat please", "say again", "read it back", "read that back"}
 )
+# Any of these inside a confirmation means the caller is not simply agreeing.
+_RETRACT = frozenset(
+    {
+        "no",
+        "wait",
+        "stop",
+        "cancel",
+        "never",
+        "nope",
+        "actually",
+        "change",
+        "but",
+        "hold",
+        "rewind",
+    }
+)
 
 _TOKEN_RE = re.compile(r"[a-z]+|\d+")
 _PUNCT_RE = re.compile(r"[^a-z0-9 ]+")
@@ -235,6 +251,8 @@ CREATE TABLE IF NOT EXISTS booking_session (
     status            TEXT NOT NULL,
     challenge INTEGER NOT NULL DEFAULT 0,
     risk_pending INTEGER NOT NULL DEFAULT 0,
+    echo_needed INTEGER NOT NULL DEFAULT 0,
+    destination_confidence REAL,
     created_at        TEXT NOT NULL,
     updated_at        TEXT NOT NULL
 );
@@ -360,10 +378,15 @@ class Booking:
                 row["name"]
                 for row in self._conn.execute("PRAGMA table_info(booking_session)")
             }
-            for field in ("challenge", "risk_pending"):
+            for field, kind in (
+                ("challenge", "INTEGER NOT NULL DEFAULT 0"),
+                ("risk_pending", "INTEGER NOT NULL DEFAULT 0"),
+                ("echo_needed", "INTEGER NOT NULL DEFAULT 0"),
+                ("destination_confidence", "REAL"),
+            ):
                 if field not in columns:
                     self._conn.execute(
-                        f"ALTER TABLE booking_session ADD COLUMN {field} INTEGER NOT NULL DEFAULT 0"
+                        f"ALTER TABLE booking_session ADD COLUMN {field} {kind}"
                     )
 
         self._status = "collecting"
@@ -393,6 +416,13 @@ class Booking:
             self._status = str(row["status"])
             self._challenge = bool(row["challenge"])
             self._risk_pending = bool(row["risk_pending"])
+            # A phonetic destination stays conditional across a reconnect: the
+            # caller still has to restate it, because no echo is persisted.
+            self._echo_needed = bool(row["echo_needed"])
+            confidence = row["destination_confidence"]
+            self._destination_confidence = (
+                float(confidence) if isinstance(confidence, (int, float)) else None
+            )
             self._recovered = True
 
     # -- lifecycle ---------------------------------------------------------
@@ -438,8 +468,9 @@ class Booking:
                 """
                 INSERT INTO booking_session (
                     session_id, version, destination, day, passengers,
-                    ack_version, disclosed_version, status, challenge, risk_pending, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ack_version, disclosed_version, status, challenge, risk_pending,
+                    echo_needed, destination_confidence, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(session_id) DO UPDATE SET
                     version = excluded.version,
                     destination = excluded.destination,
@@ -449,6 +480,8 @@ class Booking:
                     disclosed_version = excluded.disclosed_version,
                     status = excluded.status,
                     challenge=excluded.challenge, risk_pending=excluded.risk_pending,
+                    echo_needed=excluded.echo_needed,
+                    destination_confidence=excluded.destination_confidence,
                     updated_at = excluded.updated_at
                 """,
                 (
@@ -462,6 +495,8 @@ class Booking:
                     self._status,
                     int(self._challenge),
                     int(self._risk_pending),
+                    int(self._echo_needed),
+                    self._destination_confidence,
                     now,
                     now,
                 ),
@@ -470,12 +505,17 @@ class Booking:
     # -- acknowledgement ---------------------------------------------------
 
     def ack(self) -> bool:
-        """Accept the last full readback. False when it is stale or missing."""
+        """Accept the last full readback. False when it is stale or missing.
+
+        A receipt starts a fresh authorization window, so any restatement that
+        arrived before the caller had heard the readback no longer counts.
+        """
         if self._status in ("confirmed", "cancelled") or not self._complete():
             return False
         if self._risk_pending or self._disclosed_version != self._version:
             return False
         self._ack_version = self._version
+        self._echoed = False
         self._interrupted = False
         self._sync_status()
         self._persist()
@@ -487,6 +527,7 @@ class Booking:
             return
         self._ack_version = -1
         self._disclosed_version = -1
+        self._echoed = False
         self._interrupted = True
         self._sync_status()
         self._persist()
@@ -545,19 +586,30 @@ class Booking:
             return self._apply(fields)
 
         if not self._challenge and self._complete() and utterance.startswith("confirm "):
+            tokens = _TOKEN_RE.findall(utterance)
+            if any(token in _RETRACT for token in tokens):
+                # "confirm Delhi two no wait" is not a confirmation of the draft.
+                self._echoed = False
+                return self._readback()
             fields = _parse(utterance, self._lexicon)
             city = fields.get("destination")
             count = fields.get("passengers")
+            day = fields.get("day")
             fields.pop("destination_confidence", None)
             if city is None:
                 return self._echo_prompt()
             if city != self._destination:
                 return self._apply(fields)
+            mismatched: dict[str, object] = {}
+            if count is not None and count != self._passengers:
+                mismatched["passengers"] = count
+            if day is not None and day != self._day:
+                mismatched["day"] = day
+            if mismatched:
+                return self._apply(mismatched)
             if count is None:
                 self._echoed = False
                 return self._echo_prompt()
-            if count != self._passengers:
-                return self._apply({"passengers": count})
             self._echoed = True
             return self._try_commit()
 
@@ -663,6 +715,7 @@ class Booking:
         # that preceded it referred to an earlier rendition, not this one.
         self._ack_version = -1
         self._disclosed_version = self._version
+        self._echoed = False
         self._sync_status()
         self._persist()
         if self._challenge:

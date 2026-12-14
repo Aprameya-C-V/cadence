@@ -53,6 +53,7 @@ async def session(
     dsp: str = "raw",
     fault: bool = False,
     lexicon: bool = True,
+    echo: bool = True,
 ):
     if (
         (ws.headers.get("origin") and ws.headers["origin"] not in origins)
@@ -93,6 +94,7 @@ async def session(
                         fault=fault,
                         dsp=dsp,
                         lexicon=lexicon,
+                        echo=echo,
                     ).run(ws)
         except WebSocketDisconnect:
             return
