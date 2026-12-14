@@ -61,11 +61,11 @@ The browser test generates a spoken fixture, uses Chromium's file-backed microph
 
 The Dockerfile builds the same playground and runtime. Use docker compose up --build for a local container. Creating a new personal Docker Space requires HF PRO even on CPU Basic. No hosted deployment is required for the demo. For an eligible personal Hugging Face Docker Space use the root Dockerfile, CPU Basic, port 7860, MAX_SESSIONS=1 and CADENCE_ORIGINS set to a comma-separated list of allowed HTTPS origins, including the Pages frontend and the Space origin. No trailing slashes. For Cloudflare Pages use playground as root, npm run build, dist, Node 24 and VITE_API_URL set to the HTTPS Space origin. Validate WebSocket upgrade, speech latency, cold starts and microphone permissions before publishing. The container and hosted path are unverified.
 
-Keep the public instance keyless. A private server may set GEMINI_API_KEY to expose flash and native. Override FLASH_MODEL and LIVE_MODEL for available models. These optional modes send transcripts or audio to Google and may incur costs. Do not put keys in Vite variables. Origin checks, a five-minute deadline and a session cap do not provide authentication or spending protection.
+Keep the public instance keyless. A private server may set GEMINI_API_KEY to expose flash and native. Defaults are FLASH_MODEL gemini-3.8-flash and LIVE_MODEL gemini-4-live; the native path connects with API version v1alpha because the Live endpoint answers 404 on v1beta for this key. Override either variable for other models. These optional modes send transcripts or audio to Google and may incur costs. Do not put keys in Vite variables. Origin checks, a five-minute deadline and a session cap do not provide authentication or spending protection.
 
 ## Release status
 
-This is a development build. The modular runtime uses English heuristics and phrase-level reconciliation, plus a closed-vocabulary phonetic destination matcher in booking mode that is measured in [StressBench](results/STRESS.md). Local generation and synthesis work on background threads. Cancellation drops stale results but may leave an active native calculation running. The clock tool is read-only. Gemini Live delegates endpointing and history to the provider and has not been exercised with a live credential.
+This is a development build. The modular runtime uses English heuristics and phrase-level reconciliation, plus a closed-vocabulary phonetic destination matcher in booking mode that is measured in [StressBench](results/STRESS.md). Local generation and synthesis work on background threads. Cancellation drops stale results but may leave an active native calculation running. The clock tool is read-only. Gemini Live delegates endpointing and history to the provider; the native path was exercised with a personal key on gemini-4-live and is timed in [Engine comparison](results/ENGINES.md).
 
 WebRTC, MCP and transactional tools, resumable sessions, multilingual validation, the public benchmark adapters and the full evaluation dashboard remain outside this build. No leaderboard or production readiness claim is made.
 
@@ -106,10 +106,11 @@ uv run --no-sync python -m scripts.film
 uv run --no-sync python -m benchmarks.transactions
 uv run --no-sync python -m benchmarks.stress
 uv run --no-sync python -m benchmarks.recognition
+uv run --no-sync python -m benchmarks.adaptive_dsp
 uv run --no-sync --with faster-whisper python -m benchmarks.engines
 uv run --no-sync python -m benchmarks.corpus
 uv run --no-sync python -m benchmarks.matrix
 uv run --no-sync python -m benchmarks.repair
 ```
 
-The recorded run is documented in [StressBench results](results/STRESS.md), and the three-engine recognition comparison is in [Engine comparison](results/ENGINES.md). The lab-film directory contains the HyperFrames composition. After a new capture adjust its timings to the new trace before rendering. The video and generated model/audio assets are excluded from Git.
+The recorded run is documented in [StressBench results](results/STRESS.md), the three-engine recognition comparison is in [Engine comparison](results/ENGINES.md), and the per-utterance DSP selection study is in [Recognition-aware DSP selection](results/ADAPTIVE-DSP.md). The lab-film directory contains the HyperFrames composition. After a new capture adjust its timings to the new trace before rendering. The video and generated model/audio assets are excluded from Git.
