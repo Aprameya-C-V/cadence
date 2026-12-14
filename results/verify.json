@@ -1,0 +1,3520 @@
+{
+ "summary": {
+  "rows": 500,
+  "agree": 367,
+  "disagree": 0,
+  "streaming_only": 13,
+  "whisper_only": 75,
+  "neither": 45,
+  "disagreement_streaming_right": 0,
+  "disagreement_whisper_right": 0,
+  "disagreement_both_wrong": 0,
+  "wrong_streaming_matches": 1,
+  "wrong_whisper_matches": 1,
+  "correct_streaming_matches": 623,
+  "correct_whisper_matches": 441
+ },
+ "disagreements": [],
+ "whisper": [
+  {
+   "i": 0,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 0,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book two seats together on Monday.",
+   "destination": null
+  },
+  {
+   "i": 0,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 1,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book three seats to Mumbai in two days.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 1,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 2,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 2,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Put 15 seats to go up on your own floor.",
+   "destination": null
+  },
+  {
+   "i": 2,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 3,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 3,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 4,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book eight seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book eight seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book eight seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book eight seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book eight seats to hide a robot on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book eight seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Look eight seats to hide or about on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book 8 seats to hide a robot on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 4,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book eight seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 5,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Pune on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 5,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 2, Seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 5,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seeks to puna on Saturday",
+   "destination": "Pune"
+  },
+  {
+   "i": 5,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 2, Seats to Pune on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 5,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 2 seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 5,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 2 seeks to put on Saturday.",
+   "destination": null
+  },
+  {
+   "i": 5,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 2, Seats to Pune on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 5,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 2 seeks to clean on Saturday.",
+   "destination": null
+  },
+  {
+   "i": 5,
+   "snr": 0,
+   "repeat": 1,
+   "text": "but to see the human side of it.",
+   "destination": null
+  },
+  {
+   "i": 5,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to Pune on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 6,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 6,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 6,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 6,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Delhi on Sunday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 6,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Delhi on Sunday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 6,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 6,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 6,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 3 seeks to die on Sunday.",
+   "destination": null
+  },
+  {
+   "i": 6,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Cook three seats together in front of you.",
+   "destination": null
+  },
+  {
+   "i": 6,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 7,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 7,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 7,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 7,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 7,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 7,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 7,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 7,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 15 seeks to imbibe your mind.",
+   "destination": null
+  },
+  {
+   "i": 7,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Look what he's doing, he's just mumbling.",
+   "destination": null
+  },
+  {
+   "i": 7,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 8,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to go on Tuesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to go on Tuesday",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to go on Tuesday",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to go on Tuesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to go on Tuesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to go on Tuesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to go on Tuesday",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Put 50 seats to go on Tuesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 0,
+   "repeat": 1,
+   "text": "For 50 seats to go on.",
+   "destination": "Goa"
+  },
+  {
+   "i": 8,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to go on Tuesday",
+   "destination": "Goa"
+  },
+  {
+   "i": 9,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to Chen'ai on Wednesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 9,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book eight seats to Chen'ai on Wednesday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 9,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book eight seats to Chen Ai on Wednesday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 9,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 8 seats to Chennai on Wednesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 9,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 8 seats to Chennai on Wednesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 9,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 8 suites to Chennai on Wednesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 9,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book eight seats to Chennai on Wednesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 9,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 8 seeks to turn on number one.",
+   "destination": null
+  },
+  {
+   "i": 9,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Okay, it seems to come around.",
+   "destination": null
+  },
+  {
+   "i": 9,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book eight seats to Chennai on Wednesday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 10,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Hyderabad on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book two seats to Hyderabad on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to hide a robot on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Hyderabad on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book two seats to hide a robot on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book two seats to hide a robot on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Hyderabad on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book two seats to Hyderabad on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 10,
+   "snr": 0,
+   "repeat": 1,
+   "text": "book two seats to hide a lot on Thursday.",
+   "destination": null
+  },
+  {
+   "i": 10,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to Hyderabad on Thursday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 11,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to Pune on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to Puna on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to Pune on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Puna on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Puna on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to Puna on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to Puna on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book three seats to Puna on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 11,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Look three seats to clean it on sideways.",
+   "destination": null
+  },
+  {
+   "i": 11,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to Puna on Friday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 12,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 15 seats to Delhi on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 12,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book the team seats together on Saturday.",
+   "destination": null
+  },
+  {
+   "i": 12,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Deli on Saturday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 13,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Put 50 feet to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 13,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to Mumbai on Sunday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 14,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Look eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Look eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 14,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book eight seats to go on Monday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 15,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 15,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 2 seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 15,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 15,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 15,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 2 seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 15,
+   "snr": 10,
+   "repeat": 1,
+   "text": "book two seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 15,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 15,
+   "snr": 0,
+   "repeat": 0,
+   "text": "What do you think the channel?",
+   "destination": null
+  },
+  {
+   "i": 15,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Hope to see you soon on my channel.",
+   "destination": null
+  },
+  {
+   "i": 15,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to Chennai on Tuesday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 16,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to Hyderabad on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to Hyderabot on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to Hyderabot on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Hyderabad on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Hyderabot on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to Hyderabot on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to Hyderabad on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 0,
+   "repeat": 0,
+   "text": "What three seats to hide or about on Wednesday?",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 16,
+   "snr": 0,
+   "repeat": 1,
+   "text": "book three seats to hide over at an entrance.",
+   "destination": null
+  },
+  {
+   "i": 16,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to Hyderabad on Wednesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 17,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 17,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 17,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 17,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 17,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 17,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 17,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 17,
+   "snr": 0,
+   "repeat": 0,
+   "text": "4.15-6.99",
+   "destination": null
+  },
+  {
+   "i": 17,
+   "snr": 0,
+   "repeat": 1,
+   "text": "So that's it for today's video, thank you for watching and I'll see you in the next video!",
+   "destination": null
+  },
+  {
+   "i": 17,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Puna on Thursday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 18,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Delhi on Friday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 18,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to deli on friday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 18,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to deli on friday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 18,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Deli on Friday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 18,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to deli on Friday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 18,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Look 50 seats to deli on Friday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 18,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to deli on friday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 18,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Put 50 seats together on Friday.",
+   "destination": null
+  },
+  {
+   "i": 18,
+   "snr": 0,
+   "repeat": 1,
+   "text": "What's this you see today on my phone?",
+   "destination": null
+  },
+  {
+   "i": 18,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to Deli on Friday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 19,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to Mumbai on Saturday",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 19,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 8 seats to Mumbai on Saturday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 19,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 8 seats to Mumbai on Saturday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 19,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 8 seats to Mumbai on Saturday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 19,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Look eight seats to Mumbai on Saturday",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 19,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 8 seeks to Mumbai on Saturday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 19,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 8 seats to Mumbai on Saturday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 19,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Look, eight seats to mumbar on the side.",
+   "destination": null
+  },
+  {
+   "i": 19,
+   "snr": 0,
+   "repeat": 1,
+   "text": "But it seems to me that I'm a father.",
+   "destination": null
+  },
+  {
+   "i": 19,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book eight seats to Mumbai on Saturday",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 20,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 0,
+   "repeat": 1,
+   "text": "For two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 20,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to go on Sunday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 21,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 0,
+   "repeat": 0,
+   "text": "book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 21,
+   "snr": 0,
+   "repeat": 1,
+   "text": "book three seats to turn on on Monday.",
+   "destination": null
+  },
+  {
+   "i": 21,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to Chennai on Monday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 22,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book 15 seats to hide a robot on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 22,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Hyderabad on Tuesday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 23,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 50 seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 23,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Put 50 seats to tuna on one side.",
+   "destination": null
+  },
+  {
+   "i": 23,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 Seats to Puna on Wednesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 24,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to Deli on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 24,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book eight seats to Delhi on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 24,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book eight seats to Delhi on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 24,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book eight seats to Deli on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 24,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book eight seats to Delhi on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 24,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book eight seats to Deli on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 24,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book eight seats to Deli on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 24,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 8 seats to Delling on Thursday.",
+   "destination": null
+  },
+  {
+   "i": 24,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Both eight seats to go in on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 24,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book eight seats to Delhi on Thursday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 25,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Mumbai on Friday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 25,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 2 seats to Mumbai on Friday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 25,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to Mumbai on Friday",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 25,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Mumbai on Friday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 25,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 2 seats to Mumbai on Friday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 25,
+   "snr": 10,
+   "repeat": 1,
+   "text": "for two seats to Mumbai on Friday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 25,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Mumbai on Friday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 25,
+   "snr": 0,
+   "repeat": 0,
+   "text": "But two seeks to combine, I'm fine.",
+   "destination": null
+  },
+  {
+   "i": 25,
+   "snr": 0,
+   "repeat": 1,
+   "text": "What do you think, do you want to buy or not?",
+   "destination": null
+  },
+  {
+   "i": 25,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to Mumbai on Friday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 26,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to go on Saturday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to go on Saturday",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to go on Saturday",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to go on Saturday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Look three seats to go on Saturday",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to go on Saturday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to go on Saturday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 0,
+   "repeat": 0,
+   "text": "But three seats to go on Saturday",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 0,
+   "repeat": 1,
+   "text": "What's the use of it to go on Saturday?",
+   "destination": "Goa"
+  },
+  {
+   "i": 26,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to go on Saturday",
+   "destination": "Goa"
+  },
+  {
+   "i": 27,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Chennai on Sunday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 27,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Chennai on Sunday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 27,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Chennai on Sunday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 27,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Chennai on Sunday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 27,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seeks to Chennai on Sunday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 27,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seeks to Chennai on Sunday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 27,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Chennai on Sunday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 27,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 156, the channel is on.",
+   "destination": null
+  },
+  {
+   "i": 27,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Hope you can see the channel in the summer.",
+   "destination": null
+  },
+  {
+   "i": 27,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Chennai on Sunday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 28,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 28,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 28,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 28,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 28,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 28,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 28,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 28,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 56 to hide a body.",
+   "destination": null
+  },
+  {
+   "i": 28,
+   "snr": 0,
+   "repeat": 1,
+   "text": "But this is the height of a mountain range.",
+   "destination": null
+  },
+  {
+   "i": 28,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to Hyderabad on Monday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 29,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 8, Seats to Poon on Tuesday",
+   "destination": "Pune"
+  },
+  {
+   "i": 29,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 8, Seats to Pune on Tuesday",
+   "destination": "Pune"
+  },
+  {
+   "i": 29,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 8, Seats to Pune on Tuesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 29,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 8, Seats to Poon on Tuesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 29,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 8 seeks to point on Tuesday.",
+   "destination": null
+  },
+  {
+   "i": 29,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 8, Seats to Pune on Tuesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 29,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 8, Seats to Poon on Tuesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 29,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Look eight, six, seven, nine, Tuesday.",
+   "destination": null
+  },
+  {
+   "i": 29,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Look at it. It's the camera.",
+   "destination": null
+  },
+  {
+   "i": 29,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 8, Seats to Poon on Tuesday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 30,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Delhi on Wednesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book two seats to Delhi on Wednesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to Delhi on Wednesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Deli on Wednesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book two seats to deli on Wednesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book two seats to deli on Wednesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Deli on Wednesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book two seats to deli on Wednesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book two seats to deli on Wednesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 30,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to deli on Wednesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 31,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 0,
+   "repeat": 1,
+   "text": "book 3 seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 31,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to Mumbai on Thursday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 32,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 Seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 Seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 Seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 Seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 Seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 15 seats to go on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Put 15 seats to go on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 32,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 Seats to Goa on Friday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 33,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 33,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 33,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 33,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 33,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 33,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 33,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 33,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 50 seats to Chenan on Saturday.",
+   "destination": null
+  },
+  {
+   "i": 33,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Book 50 Feet to Channel on Saturday.",
+   "destination": null
+  },
+  {
+   "i": 33,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to Chennai on Saturday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 34,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to Hyderabad on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book eight seats to Hyderabot on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book eight seats to Hyderabot on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book eight seats to Hyderabad on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book eight seats to hide a robot on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book eight seats to hide a robot on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book eight seats to Hyderabad on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 8 seats to Hyderabad on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 34,
+   "snr": 0,
+   "repeat": 1,
+   "text": "with eight seats to hide a lot on Sunday.",
+   "destination": null
+  },
+  {
+   "i": 34,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book eight seats to Hyderabad on Sunday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 35,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Pune on Monday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 35,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 2 seats to Puna on Monday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 35,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to Puna on Monday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 35,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Pune on Monday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 35,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 2 seats to Puna on Monday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 35,
+   "snr": 10,
+   "repeat": 1,
+   "text": "But two seats to put on Monday.",
+   "destination": null
+  },
+  {
+   "i": 35,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Pune on Monday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 35,
+   "snr": 0,
+   "repeat": 0,
+   "text": "What do you think's the phenomenon?",
+   "destination": null
+  },
+  {
+   "i": 35,
+   "snr": 0,
+   "repeat": 1,
+   "text": "What's this? It's a peanut.",
+   "destination": null
+  },
+  {
+   "i": 35,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 2 seats to Puna on Monday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 36,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to deli on Tuesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to deli on Tuesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to deli on Tuesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Delhi on Tuesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to deli on Tuesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to Daly on Tuesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to deli on Tuesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book three seats to dally on Tuesday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 36,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Put three seats to down and two seats.",
+   "destination": null
+  },
+  {
+   "i": 36,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to deli on Tuesday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 37,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 37,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 37,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 37,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 37,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seeks to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 37,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seeks to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 37,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 37,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Put 15 seats to the bottom on one side.",
+   "destination": null
+  },
+  {
+   "i": 37,
+   "snr": 0,
+   "repeat": 1,
+   "text": "But the team speaks to them by name.",
+   "destination": null
+  },
+  {
+   "i": 37,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Mumbai on Wednesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 38,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to go on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to go on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to go on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to go on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to go on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to go on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to go on Thursday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 0,
+   "repeat": 0,
+   "text": "What 50 seats to go on first?",
+   "destination": null
+  },
+  {
+   "i": 38,
+   "snr": 0,
+   "repeat": 1,
+   "text": "It's 50 feet to go on.",
+   "destination": "Goa"
+  },
+  {
+   "i": 38,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to go on Thursday",
+   "destination": "Goa"
+  },
+  {
+   "i": 39,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 8 Seats to Chennai on Friday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 39,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 8, Seats to Chennai on Friday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 39,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 8 seats to Chennai on Friday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 39,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 8 \u2013 Seats to Chennai on Friday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 39,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 8 seats to Chennai on Friday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 39,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 8, seats to Chennai on Friday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 39,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 8 Seats to Chennai on Friday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 39,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 8 seeks to turn on 1-5.",
+   "destination": null
+  },
+  {
+   "i": 39,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Okay",
+   "destination": null
+  },
+  {
+   "i": 39,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 8 seats to Chennai on Friday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 40,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Hyderabad on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book two seats to Hyderabad on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book two seats to Hyderabot on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Hyderabad on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book two seats to Hyderabot on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book two seats to hide a robot on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Hyderabad on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book two seats to Hyderabot on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Look two seats to hide or about on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 40,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to Hyderabad on Saturday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 41,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to Pune on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 0,
+   "repeat": 1,
+   "text": "book receipt to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 41,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to Puna on Sunday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 42,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15 seats to Deli on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Deli on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Deli on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Deli on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seats to Deli on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Deli on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 15 seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 42,
+   "snr": 0,
+   "repeat": 1,
+   "text": "for 15 seats to belly on Monday.",
+   "destination": null
+  },
+  {
+   "i": 42,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Delhi on Monday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 43,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Put the PC to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 43,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to Mumbai on Tuesday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 44,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Book 8 seats to go on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 0,
+   "repeat": 1,
+   "text": "But it seems to go on and on.",
+   "destination": "Goa"
+  },
+  {
+   "i": 44,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book eight seats to Goa on Wednesday.",
+   "destination": "Goa"
+  },
+  {
+   "i": 45,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book two seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 45,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 2 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 45,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 2 seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 45,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book two seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 45,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book two seeks to Chennai on Thursday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 45,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book two suites to Chennai on Thursday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 45,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book two seats to Chennai on Thursday.",
+   "destination": "Chennai"
+  },
+  {
+   "i": 45,
+   "snr": 0,
+   "repeat": 0,
+   "text": "button 6th channel on my browser",
+   "destination": null
+  },
+  {
+   "i": 45,
+   "snr": 0,
+   "repeat": 1,
+   "text": "I hope to see you soon on my next video.",
+   "destination": null
+  },
+  {
+   "i": 45,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book two seats to Chennai on Thursday",
+   "destination": "Chennai"
+  },
+  {
+   "i": 46,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book three seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 46,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book three seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 46,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book three seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 46,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book three seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 46,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book three seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 46,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book three seats to hide a robot on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 46,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book three seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 46,
+   "snr": 0,
+   "repeat": 0,
+   "text": "With three seats to hide or about in front.",
+   "destination": null
+  },
+  {
+   "i": 46,
+   "snr": 0,
+   "repeat": 1,
+   "text": "But three seats to hide over a long time.",
+   "destination": null
+  },
+  {
+   "i": 46,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book three seats to Hyderabad on Friday.",
+   "destination": "Hyderabad"
+  },
+  {
+   "i": 47,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 15, Seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 47,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 15 seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 47,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 15 seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 47,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 15 seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 47,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 15 seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 47,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 15 seeks to puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 47,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 15 seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 47,
+   "snr": 0,
+   "repeat": 0,
+   "text": "For 15 seats to clear on Saturday.",
+   "destination": null
+  },
+  {
+   "i": 47,
+   "snr": 0,
+   "repeat": 1,
+   "text": "for 15-60 minutes on Saturday.",
+   "destination": null
+  },
+  {
+   "i": 47,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 15 seats to Puna on Saturday.",
+   "destination": "Pune"
+  },
+  {
+   "i": 48,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book 50 seats to Delhi on Sunday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 48,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 50 seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 48,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 50 seats to Delhi on Sunday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 48,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 50 seats to Delhi on Sunday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 48,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 50 seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 48,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 50 seats to Dally on Sunday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 48,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 50 seats to Delhi on Sunday.",
+   "destination": "Delhi"
+  },
+  {
+   "i": 48,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Put 50 seats to down on Sunday.",
+   "destination": null
+  },
+  {
+   "i": 48,
+   "snr": 0,
+   "repeat": 1,
+   "text": "Cook 50 feet to go and find it.",
+   "destination": null
+  },
+  {
+   "i": 48,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 50 seats to deli on sunday",
+   "destination": "Delhi"
+  },
+  {
+   "i": 49,
+   "snr": null,
+   "repeat": 0,
+   "text": "Book eight seats to Mumbai on Monday",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 49,
+   "snr": 20,
+   "repeat": 0,
+   "text": "Book 8 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 49,
+   "snr": 20,
+   "repeat": 1,
+   "text": "Book 8 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 49,
+   "snr": 20,
+   "repeat": 2,
+   "text": "Book 8 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 49,
+   "snr": 10,
+   "repeat": 0,
+   "text": "Book 8 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 49,
+   "snr": 10,
+   "repeat": 1,
+   "text": "Book 8 seeks to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 49,
+   "snr": 10,
+   "repeat": 2,
+   "text": "Book 8 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  },
+  {
+   "i": 49,
+   "snr": 0,
+   "repeat": 0,
+   "text": "Look eight, six to me, darling.",
+   "destination": null
+  },
+  {
+   "i": 49,
+   "snr": 0,
+   "repeat": 1,
+   "text": "What's 8 o'clock in the morning?",
+   "destination": null
+  },
+  {
+   "i": 49,
+   "snr": 0,
+   "repeat": 2,
+   "text": "Book 8 seats to Mumbai on Monday.",
+   "destination": "Mumbai"
+  }
+ ]
+}
